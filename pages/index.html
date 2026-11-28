@@ -919,6 +919,27 @@ html { touch-action: manipulation; }
   #toast-root { top: calc(env(safe-area-inset-top) + 10px); }
 }
 @media (max-width: 699px) and (orientation: portrait) { .turn { min-height: 44px; } }
+
+.nextline { display: none; }
+@media (max-width: 699px) and (orientation: portrait) {
+  .turn { flex-wrap: wrap; row-gap: 2px; }
+  .turn-t { display: contents; }
+  .turn .now-name { order: 1; }
+  .state { order: 2; }
+  .nextline { order: 3; flex: 0 0 100%; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 17px; color: #fff; text-shadow: 0 2px 6px rgba(20,45,90,.45); min-height: 32px; }
+  .nextline b { font-weight: 800; font-size: 19px; }
+  .nextline i { font-style: normal; font-size: 12px; font-weight: 800; background: var(--inv); color: var(--inv-fg); border-radius: 999px; padding: 0 8px; text-shadow: none; }
+  .nextline .ava { width: 30px; height: 30px; flex: none; }
+  .nextline:empty { display: none; }
+}
+@media (max-width: 699px) and (orientation: portrait) {
+  .turn .now-name { color: var(--ink); text-shadow: 0 2px 0 rgba(255,255,255,.45); }
+  .nextline { color: var(--ink); text-shadow: none; }
+  :root[data-theme="night"] .turn .now-name { text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+  .game.mine .turn .now-name { color: var(--sun-d); text-shadow: 0 2px 0 rgba(255,255,255,.5); }
+  :root[data-theme="night"] .game.mine .turn .now-name { color: var(--sun); text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+}
+@media (max-width: 699px) and (orientation: portrait) { .turn .nextline .ava { display: block; } }
 </style>
 </head>
 <body>
@@ -2193,7 +2214,7 @@ function gameSkeleton() {
     <header class="bar"><div class="round-pill" id="g-round"></div><div class="bar-title" id="g-title"></div>
       <button class="icon" data-act="openLog" aria-label="Game log">${ico('log')}</button><button class="icon" data-act="openMenu" aria-label="Menu">${ico('dots')}</button></header>
     <div id="g-banner"></div>
-    <div class="turn" id="g-turn" data-act="openCur"><span class="ava" id="g-tava"></span><div class="turn-t"><div class="now-name" id="g-now"></div><div class="turn-sub" id="g-tsub"></div></div><span class="state" id="g-state"></span></div>
+    <div class="turn" id="g-turn" data-act="openCur"><span class="ava" id="g-tava"></span><div class="turn-t"><div class="now-name" id="g-now"></div><div class="turn-sub" id="g-tsub"></div><div class="nextline" id="g-nl"></div></div><span class="state" id="g-state"></span></div>
     <div class="wheel-wrap" id="g-wrap"><div class="wheel" id="wheel">
       <div class="dial" id="dial" data-act="dialTap"><svg class="ring" viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="prog" id="g-prog" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
         <div class="face"><div class="digits" id="g-digits"></div><div class="sub" id="g-sub"></div></div><div class="pause-tag">Paused</div></div>
@@ -2279,6 +2300,8 @@ function updateGame() {
   const nx = $('#g-next');
   const qh = n > 1 && up.length ? `<span class="q-l">Next</span>` + up.map((u, k) => { const p = P(s, u.pid); return `${u.newRound ? `<span class="q-r">Round ${s.round + 1}</span>` : ''}<span class="q ${k === 0 ? 'first' : ''}"><span class="ava">${blob(p, '', 'q' + k)}</span>${esc(myPlayers(s).some(m => m.id === p.id) && s.mode !== 'solo' ? 'You' : p.name)}</span>`; }).join('') : (s.rounds && s.round >= s.rounds && cur ? '<span class="q-l">Last turn of the game</span>' : '');
   if (nx._h !== qh) { nx._h = qh; nx.innerHTML = qh; }
+  const u0 = n > 1 ? upcoming(s, 1)[0] : null, np = u0 && P(s, u0.pid);
+  setHTML($('#g-nl'), np ? `<span class="ava">${blob(np, '', 'nl')}</span>Next up: <b>${esc(myPlayers(s).some(m => m.id === np.id) && s.mode !== 'solo' ? 'you' : np.name)}</b>${u0.newRound ? ` <i>round ${s.round + 1}</i>` : ''}` : (s.rounds && s.round >= s.rounds && cur ? 'Last turn of the game' : ''));
   $('#dial').classList.toggle('paused', s.status === 'paused');
   const side = $('#g-side');
   if (side && getComputedStyle(side).display !== 'none') side.innerHTML = sideHTML();
