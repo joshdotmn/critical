@@ -810,6 +810,90 @@ html { touch-action: manipulation; }
 @keyframes flash { 0% { opacity: 1; } 35% { opacity: .9; } 100% { opacity: 0; } }
 #flash b { font-family: 'Bagel Fat One', 'Baloo 2', sans-serif; font-weight: 800; font-synthesis: none; font-size: min(62vw, 46vh); line-height: 1; color: #fff; text-shadow: 0 8px 0 rgba(0,0,0,.22); }
 #flash.word b { font-size: min(17vw, 20vh); text-align: center; padding: 0 16px; }
+
+/* ============ usability: targets, small phones, tablets ============ */
+.chip { min-height: 44px; padding: 8px 16px; }
+.row .chip { min-height: 44px; font-size: 14px; padding: 6px 12px; }
+.icon.ghost { width: 44px; height: 44px; }
+.handle { width: 44px; height: 48px; }
+.toast-x { width: 44px; height: 44px; }
+.toast .btn { min-height: 44px; }
+.nm-in { min-height: 44px; }
+.who .nm-in, .row .nm { min-width: 0; }
+.row { flex-wrap: wrap; row-gap: 0; }
+.row .nm { flex: 1 1 96px; }
+.stepper .btn { min-width: 52px; flex: none; }
+.sw { height: 44px; width: 64px; background: none !important; box-shadow: none; }
+.sw::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; bottom: 5px; border-radius: 999px; background: var(--chip-d); box-shadow: inset 0 3px 0 rgba(29,53,87,.1); transition: background .2s; }
+:root[data-theme="night"] .sw::before { background: #4a5390; }
+.sw[aria-pressed="true"]::before { background: var(--leaf) !important; }
+.sw::after { top: 8px; left: 4px; }
+.sw[aria-pressed="true"]::after { transform: translateX(28px); }
+.sheet-body { padding-bottom: calc(env(safe-area-inset-bottom) + 24px + var(--kb, 0px)); scroll-padding-bottom: 80px; }
+.scr-setup .dock, .scr-lobby .dock { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; background: none; }
+.scr-setup .dock::before, .scr-lobby .dock::before { content: ''; position: absolute; left: -16px; right: -16px; top: 0; bottom: -40px; z-index: -1; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sky-c) 90%, transparent) 45%); pointer-events: none; }
+.dock { isolation: isolate; }
+.turn-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.turn .now-name { font-size: clamp(22px, 7.4vw, 30px); }
+
+/* the game always fits one screen in portrait */
+@media (orientation: portrait), (max-width: 619px) {
+  #app.scr-game { height: 100dvh; min-height: 0; overflow: hidden; }
+  .game { flex: 1; min-height: 0; height: 100%; }
+  .wheel-wrap { min-height: 0; overflow: visible; }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .turn { padding: 5px 10px 5px 4px; border-radius: 22px; }
+  .turn .ava { width: 40px; height: 40px; }
+  .turn-sub { display: none; }
+  .btn.huge { min-height: 66px; font-size: 23px; }
+  .game .dock { gap: 10px; padding-top: 2px; }
+  .game .dock-row .btn { min-height: 46px; }
+  .next { min-height: 34px; }
+  .bar { min-height: 46px; }
+}
+@media (max-width: 350px) {
+  #app { padding-left: 12px; padding-right: 12px; }
+  .wordmark { font-size: 72px; }
+  .lim-val { font-size: 38px; }
+  .slots { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .q:not(.first) { display: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .turn .now-name { font-size: 22px; }
+  .state { padding: 4px 10px; font-size: 14px; }
+  .turn .ava { margin: 0 6px; }
+}
+/* tablets: two columns for setup, roomier sheets */
+@media (min-width: 900px) {
+  #app.scr-setup { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); column-gap: 20px; align-items: start; align-content: start; }
+  .scr-setup > :is(.bar, .dock, .marquee, .slots) { grid-column: 1 / -1; }
+  .scr-setup > .room { grid-column: 1; }
+  .scr-setup > .p-players { grid-column: 1; grid-row: span 3; }
+  .scr-setup > .p-side { grid-column: 2; }
+  .scr-setup > .dock { max-width: 620px; width: 100%; justify-self: center; }
+  #app.scr-lobby, #app.scr-over { max-width: 860px; }
+  .sheet { max-width: 680px; border-radius: 36px; bottom: 4vh; max-height: 86dvh; }
+  #sheet-root.open .sheet { transform: translateY(0); }
+}
+@media (min-width: 700px) { .slots { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } .home { max-width: 520px; margin: 0 auto; width: 100%; } }
+
+.row > .chip { margin-left: auto; }
+.stepper .lim-val { min-width: 0; }
+.scr-setup .slots { display: flex; overflow-x: auto; gap: 12px; padding: 4px 4px 14px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.scr-setup .slots::-webkit-scrollbar { display: none; }
+.scr-setup .slot { flex: 0 0 132px; scroll-snap-align: start; padding: 28px 6px 10px; }
+.scr-setup .slot-stage { width: 80px; height: 80px; }
+.scr-setup .slot-stage .ava { width: 58px; height: 58px; }
+.scr-setup .slot-name { font-size: 16px; margin-top: 6px; }
+@media (max-width: 350px) { .lim-val.sm { font-size: 22px; } }
+@media (min-width: 900px) { .scr-setup .slots { margin: 0; padding-left: 4px; padding-right: 4px; } }
+
+.row { flex-wrap: nowrap; }
+.row .nm { flex: 1 1 0; }
+@media (min-width: 900px) { .scr-setup .dock::before { display: none; } }
+.game .now { flex: none; }
+@media (max-height: 700px) and (orientation: portrait) { .next { min-height: 46px; } }
 </style>
 </head>
 <body>
@@ -1233,6 +1317,7 @@ let netErr = '';
 let confirmEnd = 0, leaveAsk = 0;
 const lastNudgeBy = new Map();
 const now = () => Date.now() + skew;
+const setHTML = (el, h) => { if (el && el._h !== h) { el._h = h; el.innerHTML = h; } };
 let themePref = store.get('turnip:theme', 'auto');
 const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
 let powerPref = store.get('turnip:power', 'auto'), lowPower = false, batt = null;
@@ -1966,7 +2051,7 @@ function clockRow(key, label, sub, disabled) {
 }
 function limitPanel() {
   const L = S.limit, any = S.limit || S.bank || S.roundLimit;
-  return `<div class="panel"><h2>Time per go</h2>
+  return `<div class="panel p-side"><h2>Time per go</h2>
     <div class="stepper"><button class="btn paper" data-act="lim" data-d="-1" aria-label="Less time">${ico('minus')}</button>
     <button class="lim-val ${L ? '' : 'off'}" data-act="editTime" data-k="limit" aria-label="Type an exact time">${L ? fmt(L * 1000) : 'No limit'}</button>
     <button class="btn paper" data-act="lim" data-d="1" aria-label="More time">${ico('plus')}</button></div>
@@ -1983,7 +2068,7 @@ function limitPanel() {
 }
 function roundsPanel() {
   const n = S.rounds;
-  return `<div class="panel"><h2>Rounds</h2>
+  return `<div class="panel p-side"><h2>Rounds</h2>
     <div class="stepper"><button class="btn paper" data-act="rounds" data-d="-1" aria-label="Fewer rounds">${ico('minus')}</button>
     <div class="lim-val sm">${n ? `${n} round${n === 1 ? '' : 's'}` : 'Until we stop'}</div>
     <button class="btn paper" data-act="rounds" data-d="1" aria-label="More rounds">${ico('plus')}</button></div>
@@ -2006,20 +2091,19 @@ function vSetup() {
     <span class="handle" data-drag aria-label="Drag to reorder">${ico('grip')}</span>
     <button class="ava ava-btn" data-act="pickLook" data-pid="${p.id}" aria-label="Change ${esc(p.name)}'s look">${blob(p, '', 'r')}</button>
     <span class="nm"><input class="nm-in" id="rn-${p.id}" value="${esc(p.name)}" data-rename="${p.id}" maxlength="20" aria-label="Name">${claimTag(p)}</span>
-    ${host && !S.claims[p.id] ? `<button class="chip" data-act="claim" data-pid="${p.id}">That's me</button>` : ''}
     ${host && S.claims[p.id] === CID ? `<button class="chip" data-act="unclaim" data-pid="${p.id}">Not me</button>` : ''}
     <button class="icon ghost" data-act="remove" data-pid="${p.id}" aria-label="Remove ${esc(p.name)}">${ico('trash')}</button></li>`).join('');
   const need = S.players.length < 1;
   return `<header class="bar"><button class="icon" data-act="home" aria-label="Back">${ico('back')}</button><div class="bar-title">${host ? 'Host a table' : 'Set the table'}</div><span class="bar-spacer"></span></header>
   ${host ? roomPanel() : ''}
   ${host && S.players.length ? `<div class="marquee"><b>The lobby</b><span>${S.players.filter(p => S.ready?.[p.id]).length} of ${S.players.length} ready</span></div>${slotGrid(false)}` : ''}
-  <div class="panel"><div class="panel-head"><h2>${host ? 'Seats' : "Who's playing"}</h2>${S.players.length > 1 ? `<button class="chip" data-act="shuffle">${ico('shuffle')}Shuffle</button>` : ''}</div>
+  <div class="panel p-players"><div class="panel-head"><h2>${host ? 'Seats' : "Who's playing"}</h2>${S.players.length > 1 ? `<button class="chip" data-act="shuffle">${ico('shuffle')}Shuffle</button>` : ''}</div>
     ${rows ? `<ol class="roster">${rows}</ol>` : `<div class="empty-roster">Add everyone at the table. The first name goes first.</div>`}
     <form class="add" data-form="add"><input class="field" id="f-add" data-draft placeholder="Add a name" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add player">${ico('plus')}</button></form>
     <button class="chip alert-chip" data-act="openPicker" data-mode="add">${ico('plus')}Add from buddies</button>
     ${S.players.length > 1 ? `<p class="hint">Drag the handle to change who goes when. Tap a name to fix it.${host ? ' Friends can also add themselves when they join.' : ''}</p>` : ''}
   </div>
-  <div class="panel"><h2 style="margin-bottom:10px">What are we playing?</h2><input class="field" id="f-title" data-title value="${esc(S.title)}" placeholder="Optional" maxlength="40" autocomplete="off"></div>
+  <div class="panel p-side"><h2 style="margin-bottom:10px">What are we playing?</h2><input class="field" id="f-title" data-title value="${esc(S.title)}" placeholder="Optional" maxlength="40" autocomplete="off"></div>
   ${limitPanel()}
   ${roundsPanel()}
   <div class="dock"><button class="btn huge tomato" data-act="start" ${need ? 'disabled' : ''}>Start the game<small>${need ? 'Add at least one player' : `${esc(S.players[0].name)} goes first`}</small></button></div>`;
@@ -2052,7 +2136,7 @@ function slotGrid(canJoin) {
     return `<button class="slot ${fresh ? 'new' : ''} ${rdy ? 'rdy' : ''} ${mine ? 'mine' : ''}" style="--pc:${lookOf(p).color}" data-act="${mine ? 'pickLook' : c ? 'noop' : 'claim'}" data-pid="${p.id}">
       <span class="slot-n">P${i + 1}</span>${mine ? '<span class="slot-you">You</span>' : ''}
       <span class="slot-stage"><span class="ava">${blob(p, rdy ? 'on' : '', 'sl')}</span></span>
-      <span class="slot-name">${esc(p.name)}</span><span class="slot-st">${!c && canJoin ? "Tap if that's you" : status}</span>${rdy ? `<span class="stamp ${freshR ? 'new' : ''}">Ready!</span>` : ''}</button>`;
+      <span class="slot-name">${esc(p.name)}</span><span class="slot-st">${!c ? "Tap if that's you" : status}</span>${rdy ? `<span class="stamp ${freshR ? 'new' : ''}">Ready!</span>` : ''}</button>`;
   }).join('');
   const empty = canJoin && S.players.length < 16 ? `<button class="slot empty" data-act="openPicker" data-mode="addSelf"><span class="slot-n">P${S.players.length + 1}</span><span class="slot-stage"><span class="ava plus-ava">${ico('plus')}</span></span><span class="slot-name">Join</span><span class="slot-st">Pick a buddy</span></button>` : '';
   return `<div class="slots">${slots}${empty}</div>`;
@@ -2095,8 +2179,8 @@ function gameSkeleton() {
 function layoutWheel() {
   const wheel = $('#wheel'), wrap = $('#g-wrap'); if (!wheel || !wrap) return;
   const n = Math.max(1, S.players.length);
-  const avail = Math.min(wrap.clientWidth || 360, (wrap.clientHeight || 400) - 6, 640);
-  const W = Math.max(210, avail);
+  const avail = Math.min(wrap.clientWidth || 360, (wrap.clientHeight || 400) - 26, 640);
+  const W = Math.max(170, avail);
   const b = clamp(Math.floor((Math.PI * (W - 70)) / n * .62), 40, Math.max(64, Math.round(W * .15)));
   const R = W / 2 - b * .62;
   wheel.style.setProperty('--W', W + 'px');
@@ -2110,7 +2194,7 @@ function updateGame() {
   const s = S, wheel = $('#wheel'); if (!wheel) return;
   $('#g-round').textContent = s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`;
   $('#g-title').textContent = s.title || (s.mode === 'solo' ? '' : `Table ${s.room}`);
-  $('#g-banner').innerHTML = hostBanner() || unclaimedBanner() || offlineBanner();
+  setHTML($('#g-banner'), hostBanner() || unclaimedBanner() || offlineBanner());
   const pk = s.players.map(p => p.id).join(',');
   if (pk !== lastPlayersKey) { layoutWheel(); lastPlayersKey = pk; }
   const n = s.players.length, step = 360 / Math.max(1, n);
@@ -2148,28 +2232,30 @@ function updateGame() {
     lastIdx = idx; wheel._key = n * 1000 + idx;
   }
   const cur = P(s, s.turn?.pid);
-  const mine = !!cur && s.mode !== 'solo' && controllerOf(s, cur.id) === CID && (s.claims[cur.id] === CID || isHost());
+  const iCtl = !!cur && (s.mode === 'solo' || controllerOf(s, cur.id) === CID);
+  const mine = !!cur && s.mode !== 'solo' && s.claims[cur.id] === CID;
   const paused = s.status === 'paused';
-  $('#g-now').textContent = cur ? (mine && s.claims[cur.id] === CID ? 'Your turn' : `${cur.name}'s turn`) : 'Nobody is up';
+  $('#g-now').textContent = cur ? (mine ? 'Your turn' : `${cur.name}'s turn`) : 'Nobody is up';
   const game = $('.game');
   game.style.setProperty('--pc', cur ? lookOf(cur).color : '#ffc83d');
-  game.classList.toggle('mine', mine && s.claims[cur.id] === CID);
-  game.classList.toggle('waiting', !!cur && s.mode !== 'solo' && !mine);
-  $('#frame').className = mine && s.claims[cur.id] === CID && !paused ? 'on' : '';
+  game.classList.toggle('mine', mine);
+  game.classList.toggle('waiting', !!cur && !iCtl);
+  $('#frame').className = mine && !paused ? 'on' : '';
   const tava = $('#g-tava'), tk = cur ? cur.id + JSON.stringify(lookOf(cur)) + SPR.gen : '';
   if (tava._k !== tk) { tava._k = tk; tava.innerHTML = cur ? blob(cur, 'on', 'tc') : ''; }
   $('#g-tsub').textContent = cur ? `${s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`}, turn ${s.turn.n}` : '';
   const stEl = $('#g-state');
-  stEl.textContent = !cur ? '' : paused ? 'Paused' : s.mode === 'solo' ? 'Up now' : mine && s.claims[cur.id] === CID ? 'Go!' : 'Waiting';
-  stEl.className = 'state ' + (paused ? 'p' : mine || s.mode === 'solo' ? 'go' : 'w');
-  const up = upcoming(s, Math.min(innerWidth < 430 ? 2 : 3, Math.max(1, n - 1)));
+  stEl.textContent = !cur ? '' : paused ? 'Paused' : mine ? 'Go!' : iCtl ? 'Up now' : 'Waiting';
+  stEl.className = 'state ' + (paused ? 'p' : iCtl ? 'go' : 'w');
+  const up = upcoming(s, Math.min(innerWidth < 430 || (innerWidth > innerHeight && innerWidth < 1000) ? 2 : 3, Math.max(1, n - 1)));
   const nx = $('#g-next');
   const qh = n > 1 && up.length ? `<span class="q-l">Next</span>` + up.map((u, k) => { const p = P(s, u.pid); return `${u.newRound ? `<span class="q-r">Round ${s.round + 1}</span>` : ''}<span class="q ${k === 0 ? 'first' : ''}"><span class="ava">${blob(p, '', 'q' + k)}</span>${esc(myPlayers(s).some(m => m.id === p.id) && s.mode !== 'solo' ? 'You' : p.name)}</span>`; }).join('') : (s.rounds && s.round >= s.rounds && cur ? '<span class="q-l">Last turn of the game</span>' : '');
   if (nx._h !== qh) { nx._h = qh; nx.innerHTML = qh; }
   $('#dial').classList.toggle('paused', s.status === 'paused');
   const side = $('#g-side');
   if (side && getComputedStyle(side).display !== 'none') side.innerHTML = sideHTML();
-  $('#g-dock').innerHTML = dockHTML();
+  setHTML($('#g-dock'), dockHTML());
+  const wh = $('#g-wrap').clientHeight; if (wh !== wheel._wh) { wheel._wh = wh; layoutWheel(); }
   events();
   tickFrame();
 }
@@ -2628,7 +2714,7 @@ window.addEventListener('resize', () => { if (curScreen === 'game') { lastPlayer
 setInterval(() => {
   if (S && isHost() && S.status === 'running' && S.turn && !S.turn.expired) { const b = binding(S); if (b && b.rem <= 0) commit({ type: 'expire' }, null); }
   if (role === 'client' && S && !hostGoneSince && Date.now() - lastStateAt > 15000 && !(S.online || []).includes(S.hostId)) hostGoneSince = Date.now();
-  if (role === 'client' && hostGoneSince) { const b = $('#g-banner'); if (b) b.innerHTML = hostBanner() || unclaimedBanner(); }
+  if (role === 'client' && hostGoneSince) { const b = $('#g-banner'); if (b) setHTML(b, hostBanner() || unclaimedBanner() || offlineBanner()); }
   if (role === 'client' && !S && curScreen === 'join') render();
   if (role === 'host' && net && Date.now() % 5000 < 250) broadcast();
 }, 250);
@@ -2688,7 +2774,7 @@ const H = {
   skip: () => dispatch({ type: 'skip' }),
   pause: () => dispatch({ type: 'pause' }),
   resume: () => dispatch({ type: 'resume' }),
-  nudge: el => { dispatch({ type: 'nudge' }); el.disabled = true; },
+  nudge: el => { dispatch({ type: 'nudge' }); el.disabled = true; setTimeout(() => { el.disabled = false; }, 4000); },
   undo: () => { dispatch({ type: 'undo' }); $('#toast-root').innerHTML = ''; },
   gm: el => { dispatch({ type: 'gm', cid: el.dataset.cid }); closeSheet(); },
   end: () => {
@@ -2826,6 +2912,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.da
 document.addEventListener('input', e => {
   if (e.target.id === 'ed-color' && draft) { draft.look.color = e.target.value.toLowerCase(); const pv = $('.sheet .ed-prev'); if (pv) pv.innerHTML = blob({ id: 'draft', look: draft.look }, '', 'edc'); }
   if (e.target.id === 'ed-name' && draft) draft.name = e.target.value; if (e.target.id === 'f-code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
+
+document.addEventListener('focusin', e => {
+  if (!e.target.matches?.('input')) return;
+  setTimeout(() => { if (document.activeElement === e.target) e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 320);
+});
+window.visualViewport?.addEventListener('resize', () => {
+  const kb = Math.max(0, innerHeight - visualViewport.height);
+  document.documentElement.style.setProperty('--kb', kb + 'px');
+});
 
 /* swipe a sheet down to close it */
 let sheetDrag = null;
