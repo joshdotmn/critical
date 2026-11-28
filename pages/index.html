@@ -669,6 +669,93 @@ body { transition: background-color .4s; }
 .slot.empty .slot-stage::before { display: none; }
 .slot.empty .plus-ava { animation: pulse 1.4s ease-in-out infinite; }
 .slot.empty .slot-n { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+
+/* ============ storybook pass ============ */
+.blob.spr { position: relative; }
+.spr .sp { position: absolute; width: 152%; max-width: none; left: -26%; bottom: -13%; display: none; pointer-events: none; -webkit-user-drag: none; }
+.spr .sp-idle { display: block; }
+.spr.on .sp-idle { display: none; } .spr.on .sp-open { display: block; }
+.spr:is(.worry, .over) .sp { display: none; } .spr:is(.worry, .over) .sp-worry { display: block; }
+.spr.squish .sp { display: none !important; } .spr.squish .sp-flat { display: block !important; }
+.spr:not(.on):not(.worry):not(.over):not(.squish) .sp-blink { display: block; opacity: 0; animation: blinkf 5.5s infinite; animation-delay: var(--bd, 0s); }
+@keyframes blinkf { 0%, 95.4%, 98.6%, 100% { opacity: 0; } 96%, 98% { opacity: 1; } }
+.blob.spr::after { left: 4%; right: 4%; bottom: -5%; height: 16%; background: radial-gradient(ellipse, rgba(16,30,66,.5), rgba(16,30,66,0) 70%); }
+.mascot { width: 128px; height: 128px; margin: 34px auto 10px; }
+.mascot .blob { width: 100%; height: 100%; }
+.knock .mascot { width: 104px; height: 104px; }
+
+#scene::before { content: ''; position: absolute; inset: 0; z-index: 3; opacity: .09; mix-blend-mode: multiply; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .25 0 0 0 0 .4 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.orb::before { display: none; }
+:root[data-theme="night"] .orb::before { display: block; }
+.orb { top: -90px; right: -90px; width: 320px; height: 320px; background: radial-gradient(circle, #fffbe6 0 15%, #ffe680 19%, rgba(255,226,120,.4) 30%, rgba(255,226,120,.12) 50%, rgba(255,226,120,0) 70%); }
+.grove { position: absolute; width: 104px; }
+.grove.gl { left: 5%; bottom: calc(max(30vh, 170px) * .56); }
+.grove.gr { right: 3%; bottom: calc(max(30vh, 170px) * .36); width: 92px; }
+.cloud { filter: none; }
+.hills { filter: none; }
+
+/* matte clay controls, no fake gloss */
+.btn::before { display: none; }
+.btn { border-radius: 22px; text-shadow: none; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 88%, #fff) 0%, var(--c) 55%);
+  box-shadow: 0 6px 0 var(--d), 0 16px 18px -10px color-mix(in srgb, var(--d) 70%, transparent); }
+.btn.leaf, .btn.tomato, .btn.sky { text-shadow: none; }
+.btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--d), 0 6px 8px -6px color-mix(in srgb, var(--d) 70%, transparent); }
+.btn.big { border-radius: 26px; } .btn.huge { border-radius: 28px; }
+.panel, .me-card { background: var(--paper); box-shadow: 0 5px 0 var(--lip), 0 22px 26px -20px var(--shadow); border-radius: 26px; }
+:root[data-theme="night"] :is(.panel, .me-card) { box-shadow: 0 5px 0 var(--lip); }
+.row, .btile, .srow, .gm-item, .brow { background: var(--row); box-shadow: 0 3px 0 var(--row-lip); }
+:root[data-theme="night"] :is(.row, .btile, .srow, .gm-item, .brow) { box-shadow: 0 3px 0 var(--row-lip); }
+.btile.on, .srow.on { box-shadow: 0 0 0 4px var(--sun), 0 3px 0 var(--row-lip); }
+.icon { background: var(--paper); box-shadow: 0 4px 0 var(--lip); }
+:root[data-theme="night"] .icon { box-shadow: 0 4px 0 var(--lip); }
+.icon.lit { background: var(--leaf); color: #fff; box-shadow: 0 4px 0 var(--leaf-d); }
+.chip { background: var(--chip); box-shadow: 0 3px 0 var(--chip-d); }
+:root[data-theme="night"] .chip { box-shadow: 0 3px 0 var(--chip-d); }
+.chip.on { background: var(--inv); box-shadow: 0 3px 0 color-mix(in srgb, var(--inv) 70%, #000); }
+.round-pill { background: var(--inv); box-shadow: 0 4px 0 color-mix(in srgb, var(--inv) 65%, #000); }
+.sheet { background: var(--paper); }
+.toast { background: var(--navy); border-radius: 20px; padding: 6px 6px 6px 16px; box-shadow: 0 5px 0 #12233e, 0 18px 22px -12px rgba(0,0,0,.5); font-size: 16px; }
+.toast .btn { min-height: 38px; box-shadow: 0 3px 0 var(--d); }
+.home-top { display: flex; gap: 8px; }
+
+/* type */
+.digits { font-family: 'Baloo 2', sans-serif; font-size: calc(var(--D) * .31); letter-spacing: -1px; text-shadow: none; }
+.digits i { width: .56em; } .digits i.c { width: .26em; } .digits i.s { width: .42em; }
+.lim-val { font-family: 'Baloo 2', sans-serif; }
+.lim-val.sm { font-size: 28px; white-space: nowrap; }
+.wordmark { font-size: 88px; margin-bottom: 6px; }
+.wordmark span { text-shadow: 0 4px 0 #ffcf4d, 0 8px 0 #e39a12, 0 18px 18px rgba(20,50,100,.35); }
+.tag { margin-top: 30px; }
+.marquee b { text-shadow: 0 3px 0 var(--sun-d), 0 8px 12px rgba(20,50,100,.3); }
+
+/* dial and turn */
+.dial::after { display: none; }
+.dial { background: var(--paper); box-shadow: inset 0 0 0 6px var(--paper-hi), 0 9px 0 var(--lip), 0 34px 36px -20px var(--shadow); }
+:root[data-theme="night"] .dial { box-shadow: inset 0 0 0 6px var(--paper-hi), 0 9px 0 var(--lip), 0 34px 36px -20px var(--shadow); }
+.ring { filter: none; }
+.ring .prog { transition: stroke .4s, stroke-dashoffset .12s linear; }
+#frame { box-shadow: inset 0 0 70px 6px rgba(255,200,61,.5); }
+#frame.on { animation: none; }
+.turn { box-shadow: 0 5px 0 color-mix(in srgb, var(--pc) 55%, var(--lip)), 0 20px 24px -18px var(--shadow); background: color-mix(in srgb, var(--pc) 30%, var(--paper)); border-radius: 26px; }
+.game.mine .turn { background: var(--sun); box-shadow: 0 5px 0 var(--sun-d), 0 0 34px 2px rgba(255,200,61,.55); }
+.turn .ava { width: 54px; height: 54px; margin: 0 10px 0 12px; }
+.seat.on .seat-in { transform: scale(1.34) translateY(-4%); }
+.next { flex-wrap: nowrap; overflow: hidden; }
+.slot { animation: none; background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 45%, var(--paper)) 0%, var(--paper) 70%); box-shadow: 0 6px 0 color-mix(in srgb, var(--pc) 55%, var(--lip)), 0 22px 24px -18px var(--shadow); }
+.slot.new { animation: slot-in .5s var(--spring) both; }
+.slot.rdy { box-shadow: 0 6px 0 var(--leaf-d), 0 0 0 4px var(--leaf); }
+.stamp { animation: none; } .stamp.new { animation: stamp .45s var(--spring) both; }
+.slot-stage .ava { width: 70px; height: 70px; }
+.scr-setup .dock, .scr-lobby .dock { padding-top: 26px; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sky-c) 85%, transparent) 40%); }
+
+/* low battery mode */
+:root[data-power="low"] :is(.cloud, .orb, .orb::before, .stars i, .flies i, .blob, .blob .sp, .mascot, .ed-prev, .slot-stage .ava, .state, .dial, .plus-ava, .wordmark span, .dot, .eyes) { animation: none !important; }
+:root[data-power="low"] :is(.flies, .cloud.c2, .cloud.c3) { display: none; }
+:root[data-power="low"] #scene::before { display: none; }
+:root[data-power="low"] .spr .sp-blink { display: none !important; }
+:root[data-power="low"] :is(.blob svg, .wheel) { filter: none !important; }
+:root[data-power="low"] :is(.wheel, .seat, .seat-in, .ring .prog) { transition: none !important; }
 </style>
 </head>
 <body>
@@ -756,6 +843,7 @@ const ICONS = {
   flag: '<path d="M5 21V4M5 4.5h11.5l-2.5 4 2.5 4H5" />',
   phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M11 18h2"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  batt: '<rect x="3" y="8" width="15" height="9" rx="2.5"/><path d="M21 11v3"/><path d="M6.5 11v3" stroke-width="3"/>',
   moon: '<path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="currentColor"/>',
   sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
@@ -854,7 +942,179 @@ function blobSVG(p, key = '') {
   ${hatSVG(k.hat, top, c)}
   <path class="sweat" d="M84 ${ey - 24} q6 9 0 13 q-6 -4 0 -13Z" fill="#8fd6ff"/></svg>`;
 }
-const blob = (p, cls = '', key = '') => { const k = lookOf(p); return `<div class="blob ${cls}" style="--bd:${(k.body * 1.3 + k.eyes * .7) % 5}s">${blobSVG(p, key)}</div>`; };
+const svgBlob = (p, cls = '', key = '') => { const k = lookOf(p); return `<div class="blob ${cls}" style="--bd:${(k.body * 1.3 + k.eyes * .7) % 5}s">${blobSVG(p, key)}</div>`; };
+const blob = (p, cls = '', key = '') => {
+  if (!SPR.ready) return svgBlob(p, cls, key);
+  try {
+    const k = lookOf(p), full = key[0] === 'w';
+    const exs = full ? ['idle', 'open', 'worry', 'flat', 'blink'] : /\bon\b/.test(cls) ? ['idle', 'open'] : ['idle'];
+    return `<div class="blob spr ${cls}" style="--bd:${(k.body * 1.3 + k.eyes * .7) % 5}s">${exs.map(e => `<img class="sp sp-${e}" src="${spriteURL(k, e)}" alt="" draggable="false">`).join('')}</div>`;
+  } catch (e) { SPR.ready = false; return svgBlob(p, cls, key); }
+};
+const mascot = () => { if (SPR.ready) { try { return `<div class="blob spr">${`<img class="sp sp-idle" src="${spriteURL({ turnip: true }, 'idle')}" alt="">`}</div>`; } catch {} } return TURNIP; };
+/* ---------------- 3D-rendered buddy sprites ---------------- */
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const SPR = { ready: false, gen: 0, cache: new Map(), T: null, r: null, scene: null, cam: null, mats: new Map() };
+const SHAPES = [
+  { a: 1, h: 1.05, c: .7, k: .12, n: 2.2, m: 2, e: .12 },
+  { a: 1, h: 1, c: .86, k: 0, n: 2, m: 2, e: .1 },
+  { a: .8, h: 1.32, c: .86, k: .05, n: 2.3, m: 2.2, e: .3 },
+  { a: 1.16, h: .8, c: .6, k: .22, n: 2.2, m: 2, e: .04 },
+  { a: .9, h: .92, c: .85, k: .03, n: 4, m: 3.4, e: .12 },
+  { a: .98, h: 1.15, c: .78, k: .36, n: 2, m: 2, e: -.08 },
+];
+const TURNIP_SHAPE = { a: 1, h: 1.05, c: 1, k: -.26, n: 2, m: 2.25, e: .1 };
+const pw = (v, p) => Math.sign(v) * Math.abs(v) ** p;
+const yOf = (sh, sp) => sp >= -sh.c ? sh.h * sp : sh.h * (-sh.c + (sp + sh.c) * .25);
+function surf(sh, x, y) {
+  let sp = y >= -sh.h * sh.c ? y / sh.h : -sh.c + (y + sh.h * sh.c) / (sh.h * .25);
+  sp = clamp(sp, -1, 1);
+  const s = pw(sp, sh.m / 2), cp = Math.sqrt(Math.max(0, 1 - s * s)) ** (2 / sh.m);
+  const r = sh.a * cp * (1 - sh.k * sp);
+  const v = r ** sh.n - Math.abs(x) ** sh.n;
+  return { z: v > 0 ? v ** (1 / sh.n) : 0, r };
+}
+function bodyGeo(T, sh, colorFn) {
+  const R = 46, S = 64, pos = [], idx = [], col = [];
+  for (let i = 0; i <= R; i++) {
+    const ph = -Math.PI / 2 + Math.PI * i / R, sp = pw(Math.sin(ph), 2 / sh.m), cp = Math.abs(Math.cos(ph)) ** (2 / sh.m);
+    const y = yOf(sh, sp), r = sh.a * cp * (1 - sh.k * sp);
+    for (let j = 0; j <= S; j++) {
+      const th = -Math.PI / 2 + 2 * Math.PI * j / S;
+      pos.push(r * pw(Math.cos(th), 2 / sh.n), y, r * pw(Math.sin(th), 2 / sh.n));
+      if (colorFn) col.push(...colorFn(y));
+    }
+  }
+  for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const a = i * (S + 1) + j, b = a + S + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+  if (colorFn) g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+function sprMat(key, make) { let m = SPR.mats.get(key); if (!m) { m = make(); SPR.mats.set(key, m); } return m; }
+function buildBuddy(look, ex) {
+  const T = SPR.T, g = new T.Group();
+  const turnip = !!look.turnip, sh = turnip ? TURNIP_SHAPE : SHAPES[look.body % SHAPES.length];
+  const C = new T.Color(turnip ? '#ee5f97' : look.color);
+  const skin = (c, extra = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: .52, clearcoat: .35, clearcoatRoughness: .45, sheen: 1, sheenRoughness: .55, sheenColor: new T.Color(c).lerp(new T.Color('#fff'), .55), emissive: c, emissiveIntensity: .1, ...extra });
+  const flat = (hex, rough = .6) => sprMat('f' + hex + rough, () => new T.MeshStandardMaterial({ color: hex, roughness: rough }));
+  const glow = hex => sprMat('g' + hex, () => new T.MeshBasicMaterial({ color: hex }));
+  const DARK = flat('#1d2440', .5);
+  const add = (geo, mat, x = 0, y = 0, z = 0, sx = 1, sy = sx, sz = sx) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.castShadow = true; g.add(m); return m; };
+  const sph = r => new T.SphereGeometry(r, 28, 20);
+  const arc = (R, tube, len, mid, mat, x, y, z) => { const m = add(new T.TorusGeometry(R, tube, 10, 28, len), mat, x, y, z); m.rotation.z = mid - len / 2; for (const a of [m.rotation.z, m.rotation.z + len]) add(sph(tube), mat, x + Math.cos(a) * R, y + Math.sin(a) * R, z); return m; };
+
+  let bodyMat;
+  if (turnip) {
+    const top = new T.Color('#e8408a'), mid = new T.Color('#f79abf'), bot = new T.Color('#fff3e6');
+    bodyMat = skin('#ffffff', { vertexColors: true, emissive: '#f79abf', emissiveIntensity: .06 });
+    const body = add(bodyGeo(T, sh, y => { const t = clamp((y + .25) / .9, 0, 1), c = t > .5 ? mid.clone().lerp(top, (t - .5) * 2) : bot.clone().lerp(mid, t * 2); return [c.r, c.g, c.b]; }), bodyMat);
+    body.receiveShadow = true;
+    const tip = add(new T.ConeGeometry(.1, .5, 16), skin('#f3dcc6'), .03, -sh.h - .12, 0); tip.rotation.z = Math.PI + .25;
+    const leaf = skin('#4cba58');
+    [[-.42, .5, -.5, 1], [.05, .72, 0, 1.15], [.5, .46, .55, 1]].forEach(([x, y, rz, s]) => { const m = add(sph(.3), leaf, x, sh.h + y * .8, -.05, .42 * s, 1.15 * s, .22 * s); m.rotation.z = -rz; });
+  } else {
+    bodyMat = skin(C);
+    add(bodyGeo(T, sh), bodyMat).receiveShadow = true;
+  }
+  const ey = sh.e * sh.h + (turnip ? .05 : 0), sEye = surf(sh, 0, ey), exX = .34 * sEye.r, my = ey - .44;
+  const eyeT = turnip ? 0 : look.eyes, closed = ex === 'blink' || ex === 'flat';
+  const er = eyeT === 1 ? .27 : eyeT === 5 ? .1 : eyeT === 4 ? .34 : .215;
+  const eyeAt = x => { const z = surf(sh, x, ey).z; return { x, z }; };
+  const irisC = turnip ? '#3a2130' : '#' + C.clone().lerp(new T.Color('#000'), .62).getHexString();
+  const drawEye = x => {
+    const { z } = eyeAt(x);
+    if (closed || eyeT === 3) { arc(er * .8, .034, 2.3, closed ? -Math.PI / 2 : Math.PI / 2, DARK, x, ey + (closed ? .06 : -.04), z + .03); return; }
+    if (eyeT === 5) { add(sph(er), DARK, x, ey, z + .02, 1, 1, .6); add(sph(er * .3), glow('#ffffff'), x + er * .3, ey + er * .35, z + er * .6); return; }
+    const k = ex === 'worry' ? 1.12 : 1;
+    add(sph(er * k), flat('#ffffff', .25), x, ey, z - er * .42, 1, 1, .72).receiveShadow = true;
+    add(sph(er * .64), flat(irisC, .3), x + er * .06, ey - er * .02, z + er * .12, 1, 1, .42);
+    add(sph(er * (ex === 'worry' ? .3 : .4)), flat('#0c0f1f', .2), x + er * .06, ey - er * .02, z + er * .3, 1, 1, .3);
+    add(sph(er * .17), glow('#ffffff'), x + er * .3, ey + er * .3, z + er * .42);
+    add(sph(er * .08), glow('#ffffff'), x - er * .18, ey - er * .26, z + er * .42);
+    if (eyeT === 2 && ex !== 'worry') { const lid = add(new T.SphereGeometry(er * 1.07, 28, 14, 0, Math.PI * 2, 0, Math.PI * .46), bodyMat, x, ey, z - er * .42, 1, 1, .74); lid.rotation.x = .25; }
+    if (ex === 'worry') { const b = add(new T.CapsuleGeometry(.032, er * .9, 4, 10), DARK, x, ey + er * 1.25, z + .02); b.rotation.z = Math.PI / 2 + (x < 0 ? -.42 : .42) * (x === 0 ? 0 : 1); }
+  };
+  if (eyeT === 4) drawEye(0); else { drawEye(-exX); drawEye(exX); }
+
+  const mz = surf(sh, 0, my).z + .015, PINK = flat('#ff7a96', .5);
+  const mEx = ex === 'blink' ? 'idle' : ex;
+  if (mEx === 'open') { add(sph(.15), flat('#141833', .7), 0, my - .02, mz - .02, 1, 1.12, .3); add(sph(.085), PINK, 0, my - .09, mz + .01, 1.1, .7, .3); }
+  else if (mEx === 'worry') { arc(.13, .034, 1.9, Math.PI / 2, DARK, 0, my - .13, mz); }
+  else if (mEx === 'flat') { add(new T.CapsuleGeometry(.034, .26, 4, 10), DARK, 0, my, mz).rotation.z = Math.PI / 2; }
+  else {
+    const mo = turnip ? 0 : look.mouth;
+    if (mo === 1) { const d = add(new T.CircleGeometry(.2, 28, Math.PI, Math.PI), flat('#141833', .7), 0, my + .07, mz + .01); d.castShadow = false; add(new T.BoxGeometry(.3, .06, .02), flat('#ffffff', .3), 0, my + .04, mz + .015).castShadow = false; }
+    else if (mo === 2) { arc(.075, .03, 2.6, -Math.PI / 2, DARK, -.075, my + .03, mz); arc(.075, .03, 2.6, -Math.PI / 2, DARK, .075, my + .03, mz); }
+    else if (mo === 3) { arc(.16, .034, 2.3, -Math.PI / 2, DARK, 0, my + .1, mz); add(sph(.07), PINK, .05, my - .09, mz + .01, 1, 1.15, .35); }
+    else if (mo === 4) { arc(.17, .034, 1.5, -Math.PI / 2 + .55, DARK, .02, my + .12, mz); }
+    else if (mo === 5) { add(sph(.07), flat('#141833', .7), 0, my, mz - .01, 1, 1.15, .3); }
+    else arc(.16, .036, 2.3, -Math.PI / 2, DARK, 0, my + .1, mz);
+  }
+  const xt = turnip ? 0 : look.extra;
+  const blushR = xt === 5 ? .2 : .13, bx = Math.min(exX * 1.95, sEye.r * .78), bz = surf(sh, bx, ey - .24).z;
+  const blush = sprMat('blush', () => new T.MeshStandardMaterial({ color: '#ff5c8a', transparent: true, opacity: .42, roughness: .8, depthWrite: false }));
+  for (const s of [-1, 1]) { const m = add(sph(blushR), blush, s * bx, ey - .24, bz - .02, 1, .62, .14); m.castShadow = false; m.rotation.y = s * .5; }
+  if (xt === 1) { for (const s of [-1, 1]) add(new T.TorusGeometry(er + .075, .024, 10, 36), DARK, s * exX, ey, eyeAt(exX).z + er * .2); add(new T.CapsuleGeometry(.02, exX * 2 - (er + .075) * 2, 4, 8), DARK, 0, ey + .02, eyeAt(0).z + .02).rotation.z = Math.PI / 2; }
+  if (xt === 2) { const sm = sprMat('shade', () => new T.MeshPhysicalMaterial({ color: '#12152a', roughness: .15, clearcoat: 1 })); for (const s of [-1, 1]) add(sph(er * 1.2), sm, s * exX, ey + .01, eyeAt(exX).z + er * .12, 1.12, .82, .4); add(new T.CapsuleGeometry(.03, exX * 2, 4, 8), sm, 0, ey + er * .55, eyeAt(0).z + .04).rotation.z = Math.PI / 2; }
+  if (xt === 3) for (const s of [-1, 1]) { const m = add(sph(.1), flat('#5a3a26', .8), s * .14, my + .2, surf(sh, .14, my + .2).z + .03, 1.7, .6, .6); m.rotation.z = s * -.35; }
+  if (xt === 4) for (const s of [-1, 1]) [[0, 0], [.09, .06], [-.07, .08]].forEach(([dx, dy]) => { const fx = s * (bx + dx * s), fy = ey - .2 + dy; add(sph(.022), flat('#a8623c', .8), fx, fy, surf(sh, Math.abs(fx), fy).z + .003).castShadow = false; });
+
+  const top = sh.h, hat = turnip ? 0 : look.hat, rTop = y => surf(sh, 0, y).r;
+  if (hat === 1) { add(new T.CylinderGeometry(.03, .04, .22, 10), flat('#2c8a40'), 0, top + .06, 0); for (const s of [-1, 1]) { const m = add(sph(.2), skin('#4cba58'), s * .2, top + .24, 0, 1.05, .34, .6); m.rotation.z = s * .55; } }
+  if (hat === 2) { const c = add(new T.ConeGeometry(.36, .82, 28), skin('#ff86b6'), .05, top + .26, 0); c.rotation.z = -.1; for (const [y, r] of [[.1, .25], [.34, .14]]) { const t = add(new T.TorusGeometry(r, .03, 8, 28), flat('#ffffff', .4), .05 - y * .1, top + y, 0); t.rotation.x = Math.PI / 2; } add(sph(.09), skin('#ffc23d'), .01, top + .68, 0); }
+  if (hat === 3) { const y0 = top - .34, r = rTop(y0) * 1.04; add(new T.SphereGeometry(r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), skin('#3fa3ec'), 0, y0, 0, 1, (top - y0 + .12) / r, 1); const b = add(new T.TorusGeometry(r, .08, 12, 36), skin('#2278bf'), 0, y0, 0); b.rotation.x = Math.PI / 2; add(sph(.12), flat('#ffffff', .9), 0, top + .16, 0); }
+  if (hat === 4) { const y0 = top - .22, x0 = rTop(y0) * .62, z0 = surf(sh, x0, y0).z * .8; for (const s of [-1, 1]) { const c = add(new T.ConeGeometry(.17, .3, 18), skin('#e8452f'), x0 + s * .16, y0 + .04, z0); c.rotation.z = s * Math.PI / 2 + .3; } add(sph(.08), skin('#b52d1a'), x0, y0 + .04, z0 + .03); }
+  if (hat === 5) { const gold = sprMat('gold', () => new T.MeshPhysicalMaterial({ color: '#ffc23d', metalness: .55, roughness: .28, clearcoat: .6 })); add(new T.CylinderGeometry(.36, .31, .2, 28, 1, true), gold, 0, top, 0).material.side = T.DoubleSide; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; add(new T.ConeGeometry(.085, .22, 12), gold, Math.cos(a) * .34, top + .2, Math.sin(a) * .34); } add(sph(.05), skin('#e8452f'), 0, top + .02, .36); }
+  if (hat === 6) for (const s of [-1, 1]) { const st = add(new T.CylinderGeometry(.022, .022, .5, 8), flat('#' + C.clone().lerp(new T.Color('#000'), .35).getHexString()), s * .26, top + .14, 0); st.rotation.z = s * -.35; add(sph(.085), skin('#ffc23d'), s * .35, top + .4, 0); }
+  if (hat === 7) { const hm = skin('#2a2f45'); add(new T.CylinderGeometry(.5, .5, .05, 32), hm, 0, top - .05, 0); add(new T.CylinderGeometry(.31, .3, .55, 32), hm, 0, top + .24, 0); add(new T.CylinderGeometry(.318, .308, .12, 32), skin('#e8452f'), 0, top + .06, 0); }
+  g.rotation.y = -.12; g.rotation.x = .04;
+  return g;
+}
+function renderBuddy(look, ex) {
+  const T = SPR.T, g = buildBuddy(look, ex);
+  SPR.scene.add(g); SPR.r.render(SPR.scene, SPR.cam); SPR.scene.remove(g);
+  const d = SPR.r.domElement.toDataURL('image/png'), bin = atob(d.slice(d.indexOf(',') + 1)), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material && ![...SPR.mats.values()].includes(o.material)) o.material.dispose(); });
+  return URL.createObjectURL(new Blob([a], { type: 'image/png' }));
+}
+function spriteURL(look, ex) {
+  const key = JSON.stringify(look) + ex;
+  let u = SPR.cache.get(key);
+  if (!u) {
+    u = renderBuddy(look, ex);
+    if (SPR.cache.size > 500) { const k0 = SPR.cache.keys().next().value; URL.revokeObjectURL(SPR.cache.get(k0)); SPR.cache.delete(k0); }
+    SPR.cache.set(key, u);
+  }
+  return u;
+}
+async function initSprites() {
+  try {
+    const T = await import(THREE_URL);
+    const size = lowPower ? 160 : 320;
+    const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
+    r.setPixelRatio(1); r.setSize(size, size, false);
+    r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NeutralToneMapping ?? T.NoToneMapping; r.toneMappingExposure = 1.05;
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    const scene = new T.Scene();
+    scene.add(new T.HemisphereLight(0xfff6e6, 0x8ea2d8, 1.5));
+    const key = new T.DirectionalLight(0xfff1dc, 2.5); key.position.set(-3.2, 5.5, 5); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0015; key.shadow.normalBias = .04; key.shadow.radius = 5;
+    Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 3, bottom: -2, near: 1, far: 20 });
+    scene.add(key);
+    const rim = new T.DirectionalLight(0xcfe6ff, 2.6); rim.position.set(4.5, 2.5, -5); scene.add(rim);
+    const fill = new T.DirectionalLight(0xffe9f0, .55); fill.position.set(4, .5, 5); scene.add(fill);
+    const cam = new T.PerspectiveCamera(22, 1, .1, 50); cam.position.set(0, 1.5, 9.8); cam.lookAt(0, .72, 0);
+    Object.assign(SPR, { T, r, scene, cam });
+    renderBuddy(cleanLook({}), 'idle');
+    SPR.ready = true; SPR.gen++;
+    r.domElement.addEventListener('webglcontextlost', () => { SPR.ready = false; SPR.gen++; render(); });
+    curScreen = ''; render();
+  } catch (e) { SPR.ready = false; }
+}
+
 
 const PREMADE = [
   ['Pip', { body: 0, color: '#ff6b4a', eyes: 0, mouth: 0, hat: 1, extra: 0 }],
@@ -921,13 +1181,21 @@ const lastNudgeBy = new Map();
 const now = () => Date.now() + skew;
 let themePref = store.get('turnip:theme', 'auto');
 const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+let powerPref = store.get('turnip:power', 'auto'), lowPower = false, batt = null;
+const calmMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+function applyPower() {
+  lowPower = powerPref === 'on' || (powerPref === 'auto' && (calmMQ.matches || (!!batt && !batt.charging && batt.level <= .2)));
+  document.documentElement.dataset.power = lowPower ? 'low' : 'full';
+  applyTheme();
+}
+navigator.getBattery?.().then(b => { batt = b; b.addEventListener('levelchange', () => { applyPower(); render(); }); b.addEventListener('chargingchange', () => { applyPower(); render(); }); applyPower(); render(); }).catch(() => {});
 function applyTheme() {
-  const night = themePref === 'night' || (themePref === 'auto' && darkMQ.matches);
+  const night = themePref === 'night' || (themePref === 'auto' && (darkMQ.matches || lowPower));
   document.documentElement.dataset.theme = night ? 'night' : 'day';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#070b24' : '#3d9ff0');
 }
 darkMQ.addEventListener?.('change', applyTheme);
-applyTheme();
+applyPower();
 {
   const st = $('#stars'), fl = $('#flies'); let h = '';
   for (let i = 0; i < 46; i++) h += `<i style="left:${(i * 37.7) % 100}%;top:${(i * 53.3) % 62}%;animation-delay:${(i * .37) % 3.4}s;transform:scale(${.5 + (i % 4) * .28})"></i>`;
@@ -935,6 +1203,7 @@ applyTheme();
   for (let i = 0; i < 9; i++) h += `<i style="left:${8 + (i * 23) % 86}%;bottom:${4 + (i * 7) % 22}vh;animation-delay:${-i * 1.3}s;animation-duration:${7 + (i % 4) * 2}s"></i>`;
   fl.innerHTML = h;
 }
+const powerSeg = () => `<div class="seg theme-seg">${[['auto', 'Auto', 'When under 20%'], ['on', 'On', 'Always'], ['off', 'Off', 'Never']].map(([v, l, d]) => `<button class="${powerPref === v ? 'on' : ''}" data-act="power" data-v="${v}">${l}<small>${d}</small></button>`).join('')}</div><p class="hint">${lowPower ? 'Low battery mode is on: ' : ''}Stops background motion, slows the clock redraw and switches Auto look to night. The screen still stays awake during a game.</p>`;
 const themeSeg = () => `<div class="seg theme-seg">${[['auto', 'Auto', 'Follows the phone'], ['day', 'Day', 'Sunny'], ['night', 'Night', 'Dark mode']].map(([v, l, d]) => `<button class="${themePref === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}<small>${d}</small></button>`).join('')}</div>`;
 const multi = () => role === 'host' || role === 'client';
 const isHost = () => role === 'solo' || role === 'host';
@@ -1583,8 +1852,8 @@ function vHome() {
     resume = `<div class="panel resume"><div class="what"><b>Table ${esc(c.room)}</b><span>You were sitting here</span></div><button class="icon ghost" data-act="tossClient" aria-label="Forget this table">${ico('x')}</button><button class="btn leaf slim" data-act="rejoin">Rejoin</button></div>`;
   }
   const night = document.documentElement.dataset.theme === 'night';
-  return `<section class="home"><div class="home-top"><button class="icon" data-act="themeFlip" aria-label="${night ? 'Switch to day' : 'Switch to night'}">${ico(night ? 'sun' : 'moon')}</button></div>
-    <div class="hero"><div class="mascot">${TURNIP}</div>
+  return `<section class="home"><div class="home-top"><button class="icon ${lowPower ? 'lit' : ''}" data-act="powerFlip" aria-label="Low battery mode" aria-pressed="${lowPower}">${ico('batt')}</button><button class="icon" data-act="themeFlip" aria-label="${night ? 'Switch to day' : 'Switch to night'}">${ico(night ? 'sun' : 'moon')}</button></div>
+    <div class="hero"><div class="mascot">${mascot()}</div>
       <h1 class="wordmark" aria-label="Turnip">${[...'Turnip'].map((ch, i) => `<span style="animation-delay:${i * 60}ms">${ch}</span>`).join('')}</h1>
       <p class="tag">Keeps the game moving when someone is still "thinking."</p></div>
     ${meCard()}
@@ -1706,7 +1975,7 @@ function vJoin() {
   if (role === 'client') {
     const waited = Date.now() - (lastStateAt || joinStarted);
     return `<header class="bar"><button class="icon" data-act="home" aria-label="Back">${ico('back')}</button><div class="bar-title">Table ${esc(joinCode)}</div><span class="bar-spacer"></span></header>
-    <div class="panel knock"><div class="mascot">${TURNIP}</div><p>${netErr ? esc(netErr) : 'Knocking on the table'}</p>
+    <div class="panel knock"><div class="mascot">${mascot()}</div><p>${netErr ? esc(netErr) : 'Knocking on the table'}</p>
     ${waited > 12000 && !netErr ? `<p class="hint">Still looking. Make sure the host's screen is on and the code is right. Some cell networks block direct phone-to-phone links, so joining the same Wi-Fi usually fixes it.</p>` : ''}</div>
     ${netErr ? `<button class="btn" data-act="retry">Try again</button>` : ''}`;
   }
@@ -1718,15 +1987,18 @@ function vJoin() {
 }
 let joinStarted = Date.now();
 
+const seenSlots = new Set(), seenReady = new Set();
 function slotGrid(canJoin) {
   const slots = S.players.map((p, i) => {
     const c = S.claims[p.id], mine = c === CID, rdy = !!S.ready?.[p.id];
+    const fresh = !seenSlots.has(p.id); seenSlots.add(p.id);
+    const freshR = rdy && !seenReady.has(p.id); if (rdy) seenReady.add(p.id); else seenReady.delete(p.id);
     const on = c && ((S.online || []).includes(c) || mine);
     const status = rdy ? 'Ready!' : !c ? 'No phone yet' : on ? 'Getting ready' : 'Phone offline';
-    return `<button class="slot ${rdy ? 'rdy' : ''} ${mine ? 'mine' : ''}" style="--pc:${lookOf(p).color}" data-act="${mine ? 'pickLook' : c ? 'noop' : 'claim'}" data-pid="${p.id}">
+    return `<button class="slot ${fresh ? 'new' : ''} ${rdy ? 'rdy' : ''} ${mine ? 'mine' : ''}" style="--pc:${lookOf(p).color}" data-act="${mine ? 'pickLook' : c ? 'noop' : 'claim'}" data-pid="${p.id}">
       <span class="slot-n">P${i + 1}</span>${mine ? '<span class="slot-you">You</span>' : ''}
       <span class="slot-stage"><span class="ava">${blob(p, rdy ? 'on' : '', 'sl')}</span></span>
-      <span class="slot-name">${esc(p.name)}</span><span class="slot-st">${!c && canJoin ? "Tap if that's you" : status}</span>${rdy ? '<span class="stamp">Ready!</span>' : ''}</button>`;
+      <span class="slot-name">${esc(p.name)}</span><span class="slot-st">${!c && canJoin ? "Tap if that's you" : status}</span>${rdy ? `<span class="stamp ${freshR ? 'new' : ''}">Ready!</span>` : ''}</button>`;
   }).join('');
   const empty = canJoin && S.players.length < 16 ? `<button class="slot empty" data-act="openPicker" data-mode="addSelf"><span class="slot-n">P${S.players.length + 1}</span><span class="slot-stage"><span class="ava plus-ava">${ico('plus')}</span></span><span class="slot-name">Join</span><span class="slot-st">Pick a buddy</span></button>` : '';
   return `<div class="slots">${slots}${empty}</div>`;
@@ -1797,9 +2069,9 @@ function updateGame() {
       el.className = 'seat'; el.dataset.act = 'openPlayer'; el.dataset.pid = p.id;
       el.style.setProperty('--a', i * step + 'deg');
       el.innerHTML = `<div class="seat-in">${blob(p, '', 'w')}<span class="live"></span><div class="seat-name"></div></div>`;
-      wheel.appendChild(el); seats.set(p.id, el); el._sig = JSON.stringify(lookOf(p));
+      wheel.appendChild(el); seats.set(p.id, el); el._sig = JSON.stringify(lookOf(p)) + SPR.gen;
     }
-    const sig = JSON.stringify(lookOf(p));
+    const sig = JSON.stringify(lookOf(p)) + SPR.gen;
     if (el._sig !== sig) { el._sig = sig; const old = el.querySelector('.blob'); old.outerHTML = blob(p, '', 'w' + rnd(3)); }
     el.style.setProperty('--a', i * step + 'deg');
     const sn = el.querySelector('.seat-name'), bk = s.bank ? fmt(Math.max(0, bankOf(s, p.id)), true) : '';
@@ -1830,13 +2102,13 @@ function updateGame() {
   game.classList.toggle('mine', mine && s.claims[cur.id] === CID);
   game.classList.toggle('waiting', !!cur && s.mode !== 'solo' && !mine);
   $('#frame').className = mine && s.claims[cur.id] === CID && !paused ? 'on' : '';
-  const tava = $('#g-tava'), tk = cur ? cur.id + JSON.stringify(lookOf(cur)) : '';
+  const tava = $('#g-tava'), tk = cur ? cur.id + JSON.stringify(lookOf(cur)) + SPR.gen : '';
   if (tava._k !== tk) { tava._k = tk; tava.innerHTML = cur ? blob(cur, 'on', 'tc') : ''; }
   $('#g-tsub').textContent = cur ? `${s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`}, turn ${s.turn.n}` : '';
   const stEl = $('#g-state');
   stEl.textContent = !cur ? '' : paused ? 'Paused' : s.mode === 'solo' ? 'Up now' : mine && s.claims[cur.id] === CID ? 'Go!' : 'Waiting';
   stEl.className = 'state ' + (paused ? 'p' : mine || s.mode === 'solo' ? 'go' : 'w');
-  const up = upcoming(s, Math.min(3, Math.max(1, n - 1)));
+  const up = upcoming(s, Math.min(innerWidth < 430 ? 2 : 3, Math.max(1, n - 1)));
   const nx = $('#g-next');
   const qh = n > 1 && up.length ? `<span class="q-l">Next</span>` + up.map((u, k) => { const p = P(s, u.pid); return `${u.newRound ? `<span class="q-r">Round ${s.round + 1}</span>` : ''}<span class="q ${k === 0 ? 'first' : ''}"><span class="ava">${blob(p, '', 'q' + k)}</span>${esc(myPlayers(s).some(m => m.id === p.id) && s.mode !== 'solo' ? 'You' : p.name)}</span>`; }).join('') : (s.rounds && s.round >= s.rounds && cur ? '<span class="q-l">Last turn of the game</span>' : '');
   if (nx._h !== qh) { nx._h = qh; nx.innerHTML = qh; }
@@ -2121,6 +2393,7 @@ function sMenu() {
     ${gm && running ? `<button class="btn tomato" data-act="end">${ico('flag')}${Date.now() - confirmEnd < 3000 ? 'Tap again to end the game' : 'End the game'}</button>` : ''}
     ${multi() && running ? myPlayers(S).map(p => `<button class="btn paper" data-act="awaySet" data-pid="${p.id}" data-v="${p.away ? 0 : 1}" data-close="1">${ico(p.away ? 'play' : 'pause')}${p.away ? `Rejoin as ${esc(p.name)}` : `Drop out${myPlayers(S).length > 1 ? ` (${esc(p.name)})` : ''}`}</button>`).join('') : ''}
     <div><h3 style="margin:4px 0 8px">Look</h3>${themeSeg()}</div>
+    <div><h3 style="margin:4px 0 8px">Low battery mode</h3>${powerSeg()}</div>
     <button class="btn paper" data-act="home">${role === 'client' ? 'Leave this table' : 'Back to the start'}</button>
     ${role === 'client' ? '<p class="hint" style="text-align:center;margin-top:0">Leaving keeps your seat. Open the link again or tap Rejoin on the start screen to come back.</p>' : ''}
     ${role === 'client' ? `<p class="hint" style="text-align:center">${S.hostId === CID ? '' : `Game master: ${esc(deviceLabel(S, S.hostId))}`}</p>` : ''}
@@ -2283,7 +2556,11 @@ setInterval(() => {
   if (role === 'client' && !S && curScreen === 'join') render();
   if (role === 'host' && net && Date.now() % 5000 < 250) broadcast();
 }, 250);
-(function frame() {
+let lastFrame = 0;
+(function frame(ts = 0) {
+  requestAnimationFrame(frame);
+  if (ts - lastFrame < (lowPower ? 480 : 95)) return;
+  lastFrame = ts;
   tickFrame();
   if (sheet) document.querySelectorAll('[data-live="el"]').forEach(e => { const v = fmt(elapsed(S)); if (e.textContent !== v) e.textContent = v; });
   if (S?.turn && curScreen === 'game') {
@@ -2292,7 +2569,6 @@ setInterval(() => {
     document.querySelectorAll('#g-side [data-tot]').forEach(e => { const v = fmt(+e.dataset.tot + el); if (e.firstChild && e.firstChild.nodeValue !== v) e.firstChild.nodeValue = v; });
     document.querySelectorAll('#g-side [data-sbank]').forEach(e => { const v = 'bank ' + fmt(Math.max(0, +e.dataset.sbank - el), true); if (e.textContent !== v) e.textContent = v; });
   }
-  requestAnimationFrame(frame);
 })();
 
 /* ---------------- input handling ---------------- */
@@ -2347,6 +2623,8 @@ const H = {
   noop: () => {},
   readyAll: el => { ac(); sfx.chime(); myPlayers(S).forEach(p => dispatch({ type: 'ready', pid: p.id, v: el.dataset.v === '1' })); },
   openCur: () => { const pid = S?.turn?.pid; if (pid) H.openPlayer({ dataset: { pid } }); },
+  power: el => { powerPref = el.dataset.v; store.set('turnip:power', powerPref); applyPower(); renderSheet(); render(); },
+  powerFlip: () => { powerPref = lowPower ? 'off' : 'on'; store.set('turnip:power', powerPref); applyPower(); render(); toast(lowPower ? 'Low battery mode on' : 'Low battery mode off'); },
   theme: el => { themePref = el.dataset.v; store.set('turnip:theme', themePref); applyTheme(); renderSheet(); render(); },
   themeFlip: () => { themePref = document.documentElement.dataset.theme === 'night' ? 'day' : 'night'; store.set('turnip:theme', themePref); applyTheme(); render(); },
   awaySet: el => dispatch({ type: 'away', pid: el.dataset.pid, away: el.dataset.v === '1' }),
@@ -2514,6 +2792,7 @@ if (qp.get('join') && !SOLO_ONLY) {
   joinTable(code);
 } else render();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !SOLO_ONLY) navigator.serviceWorker.register('sw.js').catch(() => {});
+initSprites();
 window.__turnip = { get S() { return S; }, get role() { return role; }, dispatch };
 </script>
 </body>
