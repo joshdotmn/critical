@@ -1,4 +1,4 @@
-const CACHE = 'turnip-v11';
+const CACHE = 'turnip-v12';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const RUNTIME_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'esm.sh', 'cdn.jsdelivr.net'];
 

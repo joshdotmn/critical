@@ -894,6 +894,31 @@ html { touch-action: manipulation; }
 @media (min-width: 900px) { .scr-setup .dock::before { display: none; } }
 .game .now { flex: none; }
 @media (max-height: 700px) and (orientation: portrait) { .next { min-height: 46px; } }
+
+/* ============ calmer game screen ============ */
+.nx { display: none; position: absolute; left: 50%; top: -14%; transform: translateX(-50%); background: var(--inv); color: var(--inv-fg); font-weight: 800; font-size: 11px; line-height: 1.5; padding: 0 8px; border-radius: 999px; white-space: nowrap; z-index: 2; }
+.seat.nextup:not(.on) .nx { display: block; }
+.wheel.many .seat:not(.on):not(.nextup) .seat-name { display: none; }
+.seat:not(.on) .seat-in { transform: scale(.86); opacity: 1; }
+.seat.on .seat-name { font-size: 13px; }
+@media (max-width: 699px) and (orientation: portrait) {
+  .turn { background: none !important; box-shadow: none !important; padding: 2px 4px 0; justify-content: center; gap: 10px; border-radius: 0; }
+  .turn .ava { display: none; }
+  .turn-t { flex: 0 1 auto; text-align: center; }
+  .turn .now-name { text-align: center; font-size: clamp(26px, 8.6vw, 36px); color: #fff; text-shadow: 0 3px 0 rgba(20,45,90,.35), 0 10px 16px rgba(20,45,90,.3); }
+  .turn-sub { display: none; }
+  .game.mine .turn .now-name { color: var(--sun); text-shadow: 0 3px 0 var(--sun-d), 0 10px 16px rgba(20,45,90,.3); }
+  .state { padding: 3px 12px; font-size: 14px; }
+  .state.w { background: rgba(255,255,255,.75); color: var(--navy); }
+  .game .now { display: none; }
+  .game { gap: 4px; }
+  .game .bar-title { visibility: hidden; }
+  .game .dock { gap: 12px; }
+  .game .dock-row .btn { min-height: 48px; box-shadow: 0 4px 0 var(--d); font-size: 16px; }
+  .toast { min-height: 50px; padding: 3px 3px 3px 16px; border-radius: 18px; }
+  #toast-root { top: calc(env(safe-area-inset-top) + 10px); }
+}
+@media (max-width: 699px) and (orientation: portrait) { .turn { min-height: 44px; } }
 </style>
 </head>
 <body>
@@ -2198,6 +2223,8 @@ function updateGame() {
   const pk = s.players.map(p => p.id).join(',');
   if (pk !== lastPlayersKey) { layoutWheel(); lastPlayersKey = pk; }
   const n = s.players.length, step = 360 / Math.max(1, n);
+  const nextPid = upcoming(s, 1)[0]?.pid;
+  wheel.classList.toggle('many', n > 5);
   const live = new Set();
   s.players.forEach((p, i) => {
     live.add(p.id);
@@ -2206,7 +2233,7 @@ function updateGame() {
       el = document.createElement('div');
       el.className = 'seat'; el.dataset.act = 'openPlayer'; el.dataset.pid = p.id;
       el.style.setProperty('--a', i * step + 'deg');
-      el.innerHTML = `<div class="seat-in">${blob(p, '', 'w')}<span class="live"></span><div class="seat-name"></div></div>`;
+      el.innerHTML = `<div class="seat-in">${blob(p, '', 'w')}<span class="live"></span><span class="nx">Next</span><div class="seat-name"></div></div>`;
       wheel.appendChild(el); seats.set(p.id, el); el._sig = JSON.stringify(lookOf(p)) + SPR.gen;
     }
     const sig = JSON.stringify(lookOf(p)) + SPR.gen;
@@ -2217,6 +2244,7 @@ function updateGame() {
     if (sn._h !== want) { sn._h = want; sn.innerHTML = want; }
     el.classList.toggle('on', s.turn?.pid === p.id);
     el.classList.toggle('away', !!p.away);
+    el.classList.toggle('nextup', p.id === nextPid);
     const c = s.claims[p.id];
     el.classList.toggle('online', s.mode !== 'solo' && !!c && ((s.online || []).includes(c) || c === CID));
     el.setAttribute('aria-label', `${p.name}, open history`);
@@ -2385,8 +2413,8 @@ function events() {
     if (controllerOf(s, s.nudge.pid) === CID && s.mode !== 'solo') { vibe([60, 40, 60, 40, 60]); sfx.poke(); toast(`${esc(s.nudge.from)} is poking you`); }
   }
   if (!s.undo || now() > s.undo.until) { const u = $('#toast-root [data-act=undo]'); if (u) $('#toast-root').innerHTML = ''; }
-  if (s.undo && s.undo.n !== lastUndoN && (s.undo.by === CID || isHost()) && now() < s.undo.until) {
-    lastUndoN = s.undo.n;
+  if (s.undo && s.undo.until !== lastUndoN && (s.undo.by === CID || isHost()) && now() < s.undo.until) {
+    lastUndoN = s.undo.until;
     toast(esc(s.undo.label), { label: 'Undo', act: 'undo', ms: Math.min(4500, Math.max(1500, s.undo.until - now())) });
   }
 }
@@ -2704,7 +2732,7 @@ function render() {
   keepAwake(!!S && (S.status === 'running' || S.status === 'paused' || (multi() && S.status === 'setup')));
 }
 function onState() {
-  if (S && lastN === -1 && S.turn) { lastN = S.turn.n; lastTurnsLen = S.turns.length; lastNudge = S.nudge?.n || 0; lastUndoN = S.undo?.n ?? -1; }
+  if (S && lastN === -1 && S.turn) { lastN = S.turn.n; lastTurnsLen = S.turns.length; lastNudge = S.nudge?.n || 0; lastUndoN = S.undo?.until ?? -1; }
   if (S && lastTurnsLen === -1) lastTurnsLen = S.turns.length;
   render();
 }
