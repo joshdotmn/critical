@@ -9,6 +9,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="turnip-relay" content="auto">
 <title>Turnip</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Turnip">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1597,6 +1601,7 @@ if (qp.get('join') && !SOLO_ONLY) {
   history.replaceState(null, '', location.pathname + (qp.get('relay') ? `?relay=${encodeURIComponent(qp.get('relay'))}` : ''));
   joinTable(code);
 } else render();
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !SOLO_ONLY) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__turnip = { get S() { return S; }, get role() { return role; }, dispatch };
 </script>
 </body>
