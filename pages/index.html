@@ -36,6 +36,21 @@
   --sky-d: #1b67a8;
   --gum: #ff86b6;
   --spring: cubic-bezier(.34, 1.5, .5, 1);
+  --navy: #1d3557;
+  --paper-hi: #ffffff; --row: #ffffff; --row-lip: #ecdfc8; --chip: #f3e9d8; --chip-d: #e3d6bf; --field: #f6eee0; --dash: #eee3d1; --ph: #ab9f8c;
+  --inv: #1d3557; --inv-fg: #ffffff; --glass: rgba(255,255,255,.86); --shadow: rgba(24,48,92,.55);
+  --sky-a: #3d9ff0; --sky-b: #86cdfb; --sky-c: #d6f0ff; --sky-d: #fff1cf;
+  --h1a: #b6ea8c; --h1b: #8fd672; --h2a: #86d264; --h2b: #58b44c; --h3a: #5cbc4c; --h3b: #379a3e; --tree: #2f8f45; --tree2: #46ad55; --trunk: #8a5a3a;
+  --cloud-a: #ffffff; --cloud-b: #d3e9fb; --cloud-o: .95; --vig: rgba(30,70,140,.16); --over-bg: #ffe1d9; --tick: rgba(29,53,87,.22);
+}
+:root[data-theme="night"] {
+  --ink: #f6eedd; --ink2: #aab6d6; --paper: #262d55; --paper-hi: #313a6b; --lip: #141936; --track: #3a4377;
+  --row: #323b6c; --row-lip: #1a2045; --chip: #3b4580; --chip-d: #2a3162; --field: #1a2045; --dash: #3d4780; --ph: #7f8bb5;
+  --inv: #ffd45e; --inv-fg: #1b2143; --glass: rgba(49,58,107,.92); --shadow: rgba(3,6,24,.8);
+  --sky-a: #070b24; --sky-b: #141a4a; --sky-c: #2b2f72; --sky-d: #4b3f7c;
+  --h1a: #2c6a5c; --h1b: #1f5350; --h2a: #1f5550; --h2b: #154044; --h3a: #164244; --h3b: #0d2c33; --tree: #0f3336; --tree2: #174449; --trunk: #0c2428;
+  --cloud-a: #4b5596; --cloud-b: #2c3470; --cloud-o: .55; --vig: rgba(0,0,10,.45); --over-bg: #5a2233; --tick: rgba(246,238,221,.2);
+  --leaf: #2fa84c; --sky: #3b97e3;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; min-height: 100%; }
@@ -43,7 +58,7 @@ html, body { margin: 0; min-height: 100%; }
 body {
   font-family: 'Baloo 2', 'Arial Rounded MT Bold', system-ui, sans-serif;
   font-size: 17px; line-height: 1.35; color: var(--ink);
-  background: linear-gradient(180deg, #69bdf3 0%, #a4dafb 48%, #e2f5ff 100%) fixed;
+  background: linear-gradient(180deg, var(--sky-a) 0%, var(--sky-b) 42%, var(--sky-c) 80%, var(--sky-d) 100%) fixed;
   overscroll-behavior: none; -webkit-user-select: none; user-select: none;
   -webkit-font-smoothing: antialiased;
 }
@@ -65,7 +80,7 @@ button { font: inherit; color: inherit; }
 }
 
 .btn {
-  --c: var(--sun); --d: var(--sun-d); --t: var(--ink);
+  --c: var(--sun); --d: var(--sun-d); --t: var(--navy);
   appearance: none; border: 0; cursor: pointer; font-weight: 800; color: var(--t); background: var(--c);
   border-radius: 22px; padding: 13px 20px; min-height: 52px;
   display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center;
@@ -108,18 +123,18 @@ button { font: inherit; color: inherit; }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .hint { color: var(--ink2); font-size: 15px; margin: 10px 2px 0; font-weight: 500; }
 .field {
-  width: 100%; border: 0; border-radius: 16px; background: #f5eee1; padding: 12px 14px; font: inherit; font-weight: 700; color: var(--ink);
+  width: 100%; border: 0; border-radius: 16px; background: var(--field); padding: 12px 14px; font: inherit; font-weight: 700; color: var(--ink);
   box-shadow: inset 0 3px 0 rgba(29,53,87,.08); outline: none; font-size: 18px;
 }
 .field:focus { box-shadow: inset 0 3px 0 rgba(29,53,87,.08), 0 0 0 3px var(--sun); }
-.field::placeholder { color: #a99f8f; font-weight: 600; }
+.field::placeholder { color: var(--ph); font-weight: 600; }
 
 .chip {
   appearance: none; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 15px; cursor: pointer;
-  background: #f1e8d8; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; min-height: 38px;
+  background: var(--chip); color: var(--ink); display: inline-flex; align-items: center; gap: 6px; min-height: 38px;
 }
 .chip svg { width: 18px; height: 18px; }
-.chip.on { background: var(--ink); color: #fff; }
+.chip.on { background: var(--inv); color: var(--inv-fg); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* home */
@@ -147,17 +162,17 @@ button { font: inherit; color: inherit; }
 /* roster */
 .roster { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .row {
-  display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 18px; padding: 6px 6px 6px 4px; min-height: 60px;
-  box-shadow: 0 3px 0 #ece1cd; position: relative; transition: transform .18s var(--spring);
+  display: flex; align-items: center; gap: 8px; background: var(--row); border-radius: 18px; padding: 6px 6px 6px 4px; min-height: 60px;
+  box-shadow: 0 3px 0 var(--row-lip); position: relative; transition: transform .18s var(--spring);
 }
-.row.lift { z-index: 5; transition: none; box-shadow: 0 3px 0 #ece1cd, 0 18px 24px -10px rgba(29,53,87,.45); }
-.handle { width: 34px; height: 46px; display: grid; place-items: center; color: #b8ab95; touch-action: none; cursor: grab; flex: none; }
+.row.lift { z-index: 5; transition: none; box-shadow: 0 3px 0 var(--row-lip), 0 18px 24px -10px rgba(29,53,87,.45); }
+.handle { width: 34px; height: 46px; display: grid; place-items: center; color: var(--ph); touch-action: none; cursor: grab; flex: none; }
 .handle svg { width: 22px; height: 22px; }
 .ava { width: 46px; height: 46px; flex: none; }
 .ava svg { width: 100%; height: 100%; overflow: visible; }
 .row .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .nm-in { border: 0; background: transparent; font: inherit; font-weight: 800; font-size: 18px; color: var(--ink); padding: 2px 4px; border-radius: 10px; width: 100%; outline: none; }
-.nm-in:focus { background: #f5eee1; }
+.nm-in:focus { background: var(--field); }
 .nm small { font-size: 13px; font-weight: 600; color: var(--ink2); padding-left: 4px; display: flex; align-items: center; gap: 4px; }
 .nm small svg { width: 14px; height: 14px; color: var(--sun-d); }
 .row .chip { font-size: 14px; min-height: 34px; padding: 5px 11px; }
@@ -169,20 +184,20 @@ button { font: inherit; color: inherit; }
 .stepper .btn { width: 56px; padding: 0; }
 .lim-val { font-family: 'Bagel Fat One', sans-serif; font-size: 46px; line-height: 1; text-align: center; flex: 1; }
 .lim-val.off { font-size: 30px; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #f1e8d8; padding: 5px; border-radius: 18px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--chip); padding: 5px; border-radius: 18px; }
 .seg button { appearance: none; border: 0; background: transparent; border-radius: 14px; padding: 9px 6px; font-weight: 800; font-size: 15px; cursor: pointer; line-height: 1.15; }
 .seg button small { display: block; font-weight: 600; font-size: 12.5px; opacity: .75; }
-.seg button.on { background: #fff; box-shadow: 0 3px 0 #e2d4bb; }
+.seg button.on { background: var(--row); box-shadow: 0 3px 0 var(--row-lip); }
 
 .room { display: flex; align-items: center; gap: 14px; }
 .room .code { font-family: 'Bagel Fat One', sans-serif; font-size: 44px; line-height: 1; letter-spacing: 4px; }
 .room .lbl { font-weight: 700; color: var(--ink2); font-size: 15px; }
 .room .meta { flex: 1; min-width: 0; }
-.qr { width: 92px; height: 92px; flex: none; background: #fff; border-radius: 14px; padding: 7px; }
+.qr { width: 92px; height: 92px; flex: none; background: var(--row); border-radius: 14px; padding: 7px; }
 .qr svg { width: 100%; height: 100%; display: block; }
 button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
 .qrbig { position: fixed; inset: 0; z-index: 50; background: rgba(29,53,87,.55); display: grid; place-items: center; padding: 24px; animation: fadein .2s ease-out; }
-.qrbig-card { background: #fff; border-radius: 30px; padding: 22px 22px 18px; width: min(88vw, 420px); text-align: center; animation: pop-in .45s var(--spring) both; box-shadow: 0 30px 60px -20px rgba(29,53,87,.7); }
+.qrbig-card { background: var(--row); border-radius: 30px; padding: 22px 22px 18px; width: min(88vw, 420px); text-align: center; animation: pop-in .45s var(--spring) both; box-shadow: 0 30px 60px -20px rgba(29,53,87,.7); }
 .qrbig-card svg { width: 100%; height: auto; display: block; }
 .qrbig-card .code { font-family: 'Bagel Fat One', sans-serif; font-weight: 800; font-synthesis: none; font-size: 46px; letter-spacing: 6px; margin-top: 12px; line-height: 1; }
 .qrbig-card p { margin: 6px 0 0; color: var(--ink2); font-weight: 700; }
@@ -207,7 +222,7 @@ button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
 
 /* game */
 .game { flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px); }
-.round-pill { background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.round-pill { background: var(--inv); color: var(--inv-fg); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; white-space: nowrap; }
 .banner { background: var(--paper); border-radius: 18px; padding: 10px 12px 10px 14px; font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 0 var(--lip); }
 .banner > span { flex: 1; }
 .banner.warn { background: #fff1c9; box-shadow: 0 4px 0 #f0d58a; }
@@ -234,7 +249,7 @@ button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
 .digits i.s { width: .5em; }
 .sub { font-weight: 700; color: var(--ink2); font-size: 15px; margin-top: 4px; }
 .dial.low .digits, .dial.over .digits { color: var(--tomato); }
-.pause-tag { display: none; font-weight: 800; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: 14px; position: absolute; left: 50%; bottom: 21%; transform: translateX(-50%); }
+.pause-tag { display: none; font-weight: 800; background: var(--inv); color: var(--inv-fg); border-radius: 999px; padding: 2px 12px; font-size: 14px; position: absolute; left: 50%; bottom: 21%; transform: translateX(-50%); }
 .dial.paused .pause-tag { display: block; }
 
 .seat {
@@ -249,7 +264,7 @@ button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
   position: absolute; left: 50%; top: 92%; transform: translateX(-50%); max-width: calc(var(--b) * 1.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-weight: 800; font-size: 13px; background: var(--paper); border-radius: 999px; padding: 0 8px; box-shadow: 0 2px 0 var(--lip); line-height: 1.5;
 }
-.seat.on .seat-name { background: var(--ink); color: #fff; box-shadow: none; font-size: 11px; }
+.seat.on .seat-name { background: var(--inv); color: var(--inv-fg); box-shadow: none; font-size: 11px; }
 .seat .live { position: absolute; right: 4%; top: 4%; width: 22%; height: 22%; border-radius: 50%; background: var(--leaf); border: 2px solid #fff; display: none; }
 .seat.online .live { display: block; }
 
@@ -308,7 +323,7 @@ button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
 .who .ava { width: 74px; height: 74px; }
 .who .nm-in { font-size: 24px; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.stat { background: #f5eee1; border-radius: 16px; padding: 8px 4px; text-align: center; }
+.stat { background: var(--field); border-radius: 16px; padding: 8px 4px; text-align: center; }
 .stat b { display: block; font-family: 'Bagel Fat One', sans-serif; font-weight: 400; font-size: 21px; line-height: 1.1; }
 .stat span { font-size: 13px; font-weight: 700; color: var(--ink2); }
 .tally { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -317,9 +332,9 @@ button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
 .b-late { background: #ffefc2; color: #8a5a00; }
 .b-skipped { background: #dde8f5; color: #2c4f7c; }
 .b-expired { background: #ffd9d2; color: #a3260f; }
-.b-going { background: var(--ink); color: #fff; }
+.b-going { background: var(--inv); color: var(--inv-fg); }
 .hist { list-style: none; margin: 0; padding: 0; }
-.hist li { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 2px dashed #eee3d1; font-weight: 700; }
+.hist li { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 2px dashed var(--dash); font-weight: 700; }
 .hist li:last-child { border-bottom: 0; }
 .hist .r { width: 40px; color: var(--ink2); font-size: 14px; }
 .hist .dur { font-family: 'Bagel Fat One', sans-serif; font-weight: 400; font-size: 19px; min-width: 56px; }
@@ -336,16 +351,16 @@ button.qr { border: 0; cursor: zoom-in; box-shadow: 0 3px 0 var(--lip); }
 .ctrls { display: flex; gap: 10px; flex-wrap: wrap; }
 .ctrls .btn { flex: 1 1 40%; }
 .gm-list { display: flex; flex-direction: column; gap: 8px; }
-.gm-item { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 6px 8px; box-shadow: 0 3px 0 #ece1cd; font-weight: 800; }
+.gm-item { display: flex; align-items: center; gap: 10px; background: var(--row); border-radius: 16px; padding: 6px 8px; box-shadow: 0 3px 0 var(--row-lip); font-weight: 800; }
 .gm-item .ava { width: 40px; height: 40px; }
 .gm-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.crow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 2px; border-bottom: 2px dashed #eee3d1; font-weight: 800; }
+.crow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 2px; border-bottom: 2px dashed var(--dash); font-weight: 800; }
 .crow small { display: block; font-weight: 600; color: var(--ink2); font-size: 14px; line-height: 1.25; }
 .crow.dim { opacity: .55; }
 .crow .chip { min-width: 74px; justify-content: center; font-size: 16px; }
 button.lim-val { appearance: none; border: 0; background: transparent; color: var(--ink); cursor: pointer; border-radius: 16px; padding: 4px 0; }
-button.lim-val:active { background: #f1e8d8; }
+button.lim-val:active { background: var(--chip); }
 .tedit { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .tedit input { width: 96px; text-align: center; font-family: 'Bagel Fat One', sans-serif; font-size: 40px; font-weight: 800; font-synthesis: none; padding: 8px; }
 .tedit span { font-family: 'Bagel Fat One', sans-serif; font-size: 40px; }
@@ -364,7 +379,7 @@ button.lim-val:active { background: #f1e8d8; }
 .rnd-h b { font-family: 'Bagel Fat One', sans-serif; font-weight: 800; font-synthesis: none; font-size: 19px; }
 .rnd-h span { color: var(--ink2); font-size: 14px; font-weight: 700; }
 .rnd-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.rnd-row .pchip { display: inline-flex; align-items: center; gap: 4px; background: #fff; border-radius: 999px; padding: 2px 10px 2px 3px; font-weight: 800; font-size: 14px; box-shadow: 0 2px 0 #ece1cd; }
+.rnd-row .pchip { display: inline-flex; align-items: center; gap: 4px; background: var(--row); border-radius: 999px; padding: 2px 10px 2px 3px; font-weight: 800; font-size: 14px; box-shadow: 0 2px 0 var(--row-lip); }
 .pchip .ava { width: 24px; height: 24px; }
 .pchip.expired { background: #ffd9d2; } .pchip.skipped { background: #dde8f5; } .pchip.late { background: #ffefc2; }
 .hist-h { font-weight: 800; color: var(--ink2); font-size: 14px; padding: 10px 2px 2px; display: flex; justify-content: space-between; }
@@ -374,13 +389,13 @@ button.lim-val:active { background: #f1e8d8; }
 .ava-btn:active { transform: scale(.92); }
 .bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
 .bgrid.opt { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
-.btile { appearance: none; border: 0; background: #fff; border-radius: 18px; padding: 10px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #ece1cd; cursor: pointer; position: relative; color: var(--ink); min-width: 0; }
+.btile { appearance: none; border: 0; background: var(--row); border-radius: 18px; padding: 10px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 var(--row-lip); cursor: pointer; position: relative; color: var(--ink); min-width: 0; }
 .btile .ava { width: 58px; height: 58px; }
 .btile .bn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; }
-.btile.on { box-shadow: 0 0 0 3px var(--sun), 0 3px 0 #ece1cd; }
+.btile.on { box-shadow: 0 0 0 3px var(--sun), 0 3px 0 var(--row-lip); }
 .btile:active { transform: translateY(2px); }
-.me-tag { position: absolute; top: 5px; right: 6px; background: var(--ink); color: #fff; font-size: 11px; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
-.plus-ava { display: grid !important; place-items: center; background: #f1e8d8; border-radius: 50%; color: var(--ink2); }
+.me-tag { position: absolute; top: 5px; right: 6px; background: var(--inv); color: var(--inv-fg); font-size: 11px; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+.plus-ava { display: grid !important; place-items: center; background: var(--chip); border-radius: 50%; color: var(--ink2); }
 .plus-ava svg { width: 26px; height: 26px; }
 .me-card { appearance: none; display: flex; align-items: center; gap: 12px; background: var(--paper); border: 0; border-radius: 22px; padding: 8px 16px 8px 10px; box-shadow: 0 4px 0 var(--lip), 0 18px 26px -18px rgba(29,53,87,.6); text-align: left; width: 100%; cursor: pointer; color: var(--ink); }
 .me-card .ava { width: 58px; height: 58px; flex: none; }
@@ -392,16 +407,16 @@ button.lim-val:active { background: #f1e8d8; }
 .tabs { justify-content: center; }
 .swatches { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 4px 0; }
 .swatch { appearance: none; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 3px 0 rgba(29,53,87,.15); position: relative; overflow: hidden; }
-.swatch.on { outline: 4px solid var(--ink); outline-offset: 3px; }
+.swatch.on { outline: 4px solid var(--inv); outline-offset: 3px; }
 .swatch.custom { background: conic-gradient(#ff6b4a, #ffc23d, #3fb85a, #3fa3ec, #ff86b6, #ff6b4a); }
 .swatch.custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 
 /* landscape side panel */
 .col { display: contents; }
 .side { display: none; }
-.srow { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 5px 10px 5px 5px; box-shadow: 0 3px 0 #ece1cd; cursor: pointer; }
+.srow { display: flex; align-items: center; gap: 10px; background: var(--row); border-radius: 16px; padding: 5px 10px 5px 5px; box-shadow: 0 3px 0 var(--row-lip); cursor: pointer; }
 .srow + .srow { margin-top: 8px; }
-.srow.on { box-shadow: 0 0 0 3px var(--sun), 0 3px 0 #ece1cd; }
+.srow.on { box-shadow: 0 0 0 3px var(--sun), 0 3px 0 var(--row-lip); }
 .srow .ava { width: 40px; height: 40px; flex: none; }
 .srow .sn { flex: 1; min-width: 0; }
 .srow .sn b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -441,11 +456,11 @@ button.lim-val:active { background: #f1e8d8; }
 .k-away { background: var(--ink2) !important; } .k-net { background: #b9c6d8 !important; }
 
 /* alerts */
-.tog { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 2px dashed #eee3d1; font-weight: 800; font-size: 17px; }
+.tog { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 2px dashed var(--dash); font-weight: 800; font-size: 17px; }
 .tog:last-child { border-bottom: 0; }
 .tog small { display: block; font-weight: 600; color: var(--ink2); font-size: 14px; line-height: 1.25; }
-.sw { appearance: none; border: 0; width: 58px; height: 34px; border-radius: 999px; background: #e3d8c4; position: relative; cursor: pointer; flex: none; box-shadow: inset 0 3px 0 rgba(29,53,87,.1); transition: background .2s; }
-.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 rgba(29,53,87,.22); transition: transform .3s var(--spring); }
+.sw { appearance: none; border: 0; width: 58px; height: 34px; border-radius: 999px; background: var(--chip-d); position: relative; cursor: pointer; flex: none; box-shadow: inset 0 3px 0 rgba(29,53,87,.1); transition: background .2s; }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: var(--row); box-shadow: 0 2px 0 rgba(29,53,87,.22); transition: transform .3s var(--spring); }
 .sw[aria-pressed="true"] { background: var(--leaf); }
 .sw[aria-pressed="true"]::after { transform: translateX(24px); }
 .sw:focus-visible { outline: 4px solid var(--sun); outline-offset: 2px; }
@@ -457,7 +472,7 @@ button.lim-val:active { background: #f1e8d8; }
 /* toast */
 #toast-root { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 16px); z-index: 35; display: flex; justify-content: center; pointer-events: none; padding: 0 16px; }
 .toast {
-  pointer-events: auto; background: var(--ink); color: #fff; border-radius: 20px; padding: 10px 10px 10px 18px; font-weight: 700;
+  pointer-events: auto; background: var(--inv); color: var(--inv-fg); border-radius: 20px; padding: 10px 10px 10px 18px; font-weight: 700;
   display: flex; align-items: center; gap: 12px; max-width: 448px; width: 100%; box-shadow: 0 16px 30px -12px rgba(29,53,87,.7);
   animation: toast-in .4s var(--spring) both;
 }
@@ -469,7 +484,7 @@ button.lim-val:active { background: #f1e8d8; }
 
 /* wrap-up */
 .board { display: flex; flex-direction: column; gap: 10px; }
-.brow { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 18px; padding: 8px 12px 8px 8px; box-shadow: 0 3px 0 #ece1cd; }
+.brow { display: flex; align-items: center; gap: 12px; background: var(--row); border-radius: 18px; padding: 8px 12px 8px 8px; box-shadow: 0 3px 0 var(--row-lip); }
 .brow .ava { width: 52px; height: 52px; }
 .brow .info { flex: 1; min-width: 0; }
 .brow .info b { font-size: 18px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -485,22 +500,201 @@ button.lim-val:active { background: #f1e8d8; }
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
 }
 
+
+/* ============ skin: lighting, materials, scene ============ */
+body { transition: background-color .4s; }
+#scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 38%, transparent 45%, var(--vig) 100%); }
+.cloud { fill: url(#cloudg); opacity: var(--cloud-o); filter: drop-shadow(0 14px 12px rgba(40,90,160,.18)); }
+.orb { position: absolute; top: -70px; right: -70px; width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0 17%, #ffe98a 20%, rgba(255,226,120,.55) 30%, rgba(255,226,120,.18) 48%, rgba(255,226,120,0) 70%); }
+.orb::before { content: ''; position: absolute; inset: -60%; border-radius: 50%; background: repeating-conic-gradient(rgba(255,244,190,.2) 0 7deg, transparent 7deg 20deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 18%, #000 26%, transparent 66%); mask: radial-gradient(circle, transparent 0 18%, #000 26%, transparent 66%); animation: spin 140s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+:root[data-theme="night"] .orb { top: 44px; right: 34px; width: 92px; height: 92px; background: radial-gradient(circle at 36% 34%, #fffdf0 0 30%, #f3ecc8 62%, #d8cf9f 100%); box-shadow: 0 0 0 14px rgba(255,250,210,.07), 0 0 70px 26px rgba(255,246,190,.28); }
+:root[data-theme="night"] .orb::before { inset: 0; animation: none; -webkit-mask: none; mask: none; background: radial-gradient(circle at 68% 30%, rgba(170,160,120,.5) 0 9%, transparent 10%), radial-gradient(circle at 40% 66%, rgba(170,160,120,.4) 0 13%, transparent 14%), radial-gradient(circle at 72% 70%, rgba(170,160,120,.35) 0 6%, transparent 7%); }
+.stars, .flies { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
+:root[data-theme="night"] .stars, :root[data-theme="night"] .flies { opacity: 1; }
+.stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.7); animation: twinkle 3.4s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .25; transform: scale(.6); } }
+.flies i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #f6ff9a; box-shadow: 0 0 12px 5px rgba(230,255,120,.55); animation: fly 9s ease-in-out infinite alternate; }
+@keyframes fly { 0% { transform: translate(0, 0); opacity: .2; } 30% { opacity: 1; } 60% { transform: translate(34px, -46px); opacity: .5; } 100% { transform: translate(-28px, -84px); opacity: 1; } }
+.hills { height: 30vh; min-height: 170px; filter: drop-shadow(0 -6px 14px rgba(30,80,40,.12)); }
+
+/* panels and surfaces */
+.panel { border-radius: 30px; background: linear-gradient(180deg, var(--paper-hi) 0%, var(--paper) 46%); box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.035), 0 7px 0 var(--lip), 0 30px 36px -22px var(--shadow); }
+:root[data-theme="night"] .panel { box-shadow: inset 0 2px 0 rgba(255,255,255,.09), 0 7px 0 var(--lip), 0 30px 36px -20px var(--shadow); }
+.panel h2 { font-family: 'Bagel Fat One', 'Baloo 2', sans-serif; font-weight: 800; font-synthesis: none; font-size: 24px; letter-spacing: .2px; }
+.row, .btile, .srow, .gm-item, .brow { background: linear-gradient(180deg, var(--paper-hi), var(--row)); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 4px 0 var(--row-lip), 0 12px 14px -12px var(--shadow); }
+:root[data-theme="night"] :is(.row, .btile, .srow, .gm-item, .brow) { box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 4px 0 var(--row-lip); }
+.btile.on, .srow.on { box-shadow: 0 0 0 4px var(--sun), 0 4px 0 var(--row-lip), 0 0 26px 2px rgba(255,200,61,.45); }
+.field { border-radius: 18px; box-shadow: inset 0 4px 0 rgba(20,40,80,.1), inset 0 -2px 0 rgba(255,255,255,.5); color: var(--ink); }
+:root[data-theme="night"] .field { box-shadow: inset 0 4px 0 rgba(0,0,0,.3); }
+.nm-in, button.lim-val, .lim-val { color: var(--ink); }
+
+/* buttons: glossy clay */
+.btn { position: relative; isolation: isolate; border-radius: 24px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 76%, #fff) 0%, var(--c) 48%, color-mix(in srgb, var(--c) 86%, #000) 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.6), inset 0 -5px 0 rgba(0,0,0,.1), 0 7px 0 var(--d), 0 9px 0 color-mix(in srgb, var(--d) 70%, #000), 0 22px 24px -10px color-mix(in srgb, var(--d) 75%, transparent);
+  text-shadow: 0 1px 0 rgba(255,255,255,.25); }
+.btn::before { content: ''; position: absolute; z-index: -1; left: 7%; right: 7%; top: 5px; height: 42%; border-radius: 18px 18px 40px 40px / 16px 16px 22px 22px; background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events: none; }
+.btn.leaf, .btn.tomato, .btn.sky { text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.btn:active:not(:disabled) { transform: translateY(7px) scale(1.01, .97); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.1), 0 1px 0 var(--d), 0 2px 0 color-mix(in srgb, var(--d) 70%, #000), 0 8px 10px -6px color-mix(in srgb, var(--d) 75%, transparent); }
+.btn.big { border-radius: 30px; } .btn.huge { border-radius: 34px; }
+.btn.paper { --c: var(--paper-hi); --d: var(--lip); --t: var(--ink); text-shadow: none; }
+:root[data-theme="night"] .btn.paper::before { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0)); }
+.icon { background: linear-gradient(180deg, var(--paper-hi), var(--glass)); border-radius: 18px; box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 4px 0 rgba(20,45,90,.22), 0 12px 14px -8px var(--shadow); color: var(--ink); }
+:root[data-theme="night"] .icon { box-shadow: inset 0 2px 0 rgba(255,255,255,.1), 0 4px 0 rgba(0,0,0,.4); }
+.icon.ghost { background: transparent; box-shadow: none; }
+.chip { background: linear-gradient(180deg, color-mix(in srgb, var(--chip) 70%, var(--paper-hi)), var(--chip)); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 3px 0 var(--chip-d); color: var(--ink); }
+:root[data-theme="night"] .chip { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 3px 0 var(--chip-d); }
+.chip.on { background: linear-gradient(180deg, color-mix(in srgb, var(--inv) 82%, #fff), var(--inv)); color: var(--inv-fg); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 0 color-mix(in srgb, var(--inv) 70%, #000); }
+.chip:active { transform: translateY(2px); }
+.seg { background: var(--chip); box-shadow: inset 0 3px 0 rgba(20,40,80,.08); }
+.seg button { color: var(--ink); }
+.seg button.on { background: linear-gradient(180deg, var(--paper-hi), var(--row)); box-shadow: 0 3px 0 var(--row-lip); }
+.sw { background: var(--chip-d); }
+.sw[aria-pressed="true"] { background: linear-gradient(180deg, #4cc468, var(--leaf)); }
+.round-pill { background: linear-gradient(180deg, color-mix(in srgb, var(--inv) 80%, #fff), var(--inv)); color: var(--inv-fg); box-shadow: inset 0 2px 0 rgba(255,255,255,.2), 0 4px 0 color-mix(in srgb, var(--inv) 65%, #000), 0 12px 14px -8px var(--shadow); padding: 7px 16px; }
+
+/* text that sits on fixed light surfaces */
+.banner.warn, .award span, .pchip.expired, .pchip.skipped, .pchip.late, .mini span.neg, .qrbig-card { color: var(--navy); }
+.banner { background: linear-gradient(180deg, var(--paper-hi), var(--paper)); color: var(--ink); }
+.banner.warn { background: linear-gradient(180deg, #fff7dc, #ffeab0); }
+.stat { background: var(--field); }
+.dial.over { background: var(--over-bg) !important; }
+.wordmark span { text-shadow: 0 2px 0 #fff3b8, 0 5px 0 #ffcf4d, 0 9px 0 #f0a216, 0 13px 0 #c97a08, 0 26px 26px rgba(20,50,100,.45); }
+.tag { text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+:root[data-theme="night"] .tag { text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.now-name { text-shadow: 0 2px 0 rgba(255,255,255,.4); }
+:root[data-theme="night"] .now-name { text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+.bar-title { text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+:root[data-theme="night"] .bar-title { text-shadow: none; }
+
+/* the dial: a toy kitchen timer */
+.dial { background: radial-gradient(circle at 32% 22%, var(--paper-hi) 0%, var(--paper) 58%, color-mix(in srgb, var(--paper) 86%, #6b5a3a) 100%);
+  box-shadow: inset 0 6px 0 rgba(255,255,255,.7), inset 0 -14px 18px rgba(60,40,10,.09), 0 10px 0 var(--lip), 0 14px 0 color-mix(in srgb, var(--lip) 75%, #000), 0 44px 44px -20px var(--shadow); }
+:root[data-theme="night"] .dial { box-shadow: inset 0 5px 0 rgba(255,255,255,.12), inset 0 -14px 18px rgba(0,0,0,.25), 0 10px 0 var(--lip), 0 44px 44px -18px var(--shadow), 0 0 60px 0 rgba(255,214,110,.12); }
+.dial::before { content: ''; position: absolute; inset: 3.2%; border-radius: 50%; background: repeating-conic-gradient(from -.6deg, var(--tick) 0 1.2deg, transparent 1.2deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 91%, #000 92% 98%, transparent 99%); mask: radial-gradient(closest-side, transparent 91%, #000 92% 98%, transparent 99%); pointer-events: none; }
+.dial::after { content: ''; position: absolute; left: 12%; top: 7%; width: 46%; height: 26%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); transform: rotate(-28deg); pointer-events: none; }
+:root[data-theme="night"] .dial::after { opacity: .25; }
+.ring { inset: 11%; width: 78%; height: 78%; filter: drop-shadow(0 3px 0 rgba(0,0,0,.08)); }
+.ring circle { stroke-width: 9; }
+.ring .prog { filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 0%, transparent)); }
+.digits { text-shadow: 0 3px 0 rgba(255,255,255,.6); }
+:root[data-theme="night"] .digits { text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.seat-name { background: linear-gradient(180deg, var(--paper-hi), var(--paper)); color: var(--ink); box-shadow: 0 3px 0 var(--lip), 0 8px 10px -6px var(--shadow); }
+.seat.on .seat-name { background: var(--inv); color: var(--inv-fg); }
+.seat.on .blob::after { background: radial-gradient(ellipse, rgba(255,200,61,.75), rgba(255,200,61,0) 70%); left: -10%; right: -10%; height: 22%; bottom: -9%; }
+.blob::after { left: 8%; right: 8%; bottom: -6%; height: 14%; background: radial-gradient(ellipse, rgba(16,30,66,.42), rgba(16,30,66,0) 68%); }
+.blob svg { filter: drop-shadow(0 3px 2px rgba(20,30,70,.18)); }
+.mini span { background: linear-gradient(180deg, var(--paper-hi), var(--paper)); color: var(--ink); }
+
+/* sheets, toasts */
+.sheet { border-radius: 36px 36px 0 0; background: linear-gradient(180deg, var(--paper-hi), var(--paper) 120px); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 -20px 60px -10px rgba(10,20,50,.55); }
+.sheet::before { content: ''; width: 54px; height: 6px; border-radius: 999px; background: var(--chip-d); margin: 10px auto -6px; flex: none; }
+.sheet-top h2 { font-family: 'Bagel Fat One', 'Baloo 2', sans-serif; font-weight: 800; font-synthesis: none; font-size: 28px; }
+.scrim { background: radial-gradient(ellipse at 50% 30%, rgba(16,30,70,.35), rgba(8,14,40,.72)); }
+.toast { background: linear-gradient(180deg, #2c4672, #1d3557); color: #fff; border-radius: 24px; box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 6px 0 #12233e, 0 24px 30px -12px rgba(0,0,0,.6); }
+.hist li, .tog, .crow { border-bottom-color: var(--dash); }
+.me-card { background: linear-gradient(180deg, var(--paper-hi), var(--paper)); border-radius: 26px; box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 6px 0 var(--lip), 0 24px 28px -18px var(--shadow); }
+:root[data-theme="night"] .me-card { box-shadow: inset 0 2px 0 rgba(255,255,255,.09), 0 6px 0 var(--lip); }
+.home-top { position: absolute; top: calc(env(safe-area-inset-top) + 10px); right: 16px; z-index: 2; }
+.home { position: relative; }
+.theme-seg { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ============ whose turn ============ */
+#toast-root { bottom: auto; top: calc(env(safe-area-inset-top) + 10px); z-index: 60; }
+@keyframes toast-in { from { transform: translateY(-160%); } }
+@keyframes toast-out { to { transform: translateY(-180%); opacity: 0; } }
+.turn { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; border-radius: 28px; cursor: pointer; position: relative;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 26%, var(--paper-hi)), color-mix(in srgb, var(--pc) 40%, var(--paper)));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.5), 0 6px 0 color-mix(in srgb, var(--pc) 55%, var(--lip)), 0 24px 28px -16px color-mix(in srgb, var(--pc) 60%, var(--shadow)); transition: background .5s, box-shadow .5s; }
+.turn .ava { width: 68px; height: 68px; flex: none; }
+.turn-t { flex: 1; min-width: 0; }
+.turn .now-name { font-size: 30px; text-align: left; color: var(--ink); }
+.turn-sub { font-weight: 700; font-size: 14px; color: var(--ink2); }
+.state { flex: none; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.state.go { background: var(--sun); color: var(--navy); box-shadow: 0 3px 0 var(--sun-d); animation: pulse 1.1s ease-in-out infinite; }
+.state.w { background: var(--chip); color: var(--ink2); }
+.state.p { background: var(--inv); color: var(--inv-fg); }
+@keyframes pulse { 50% { transform: scale(1.09); } }
+.game.mine .turn { background: linear-gradient(180deg, #fff3b8, var(--sun)); box-shadow: inset 0 2px 0 rgba(255,255,255,.7), 0 6px 0 var(--sun-d), 0 0 40px 4px rgba(255,200,61,.6); }
+.game.mine .turn .now-name, .game.mine .turn-sub { color: var(--navy); }
+.game.mine .state.go { background: var(--navy); color: #fff; box-shadow: 0 3px 0 #0e1d33; }
+#frame { position: fixed; inset: 0; z-index: 25; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 7px var(--sun), inset 0 0 46px 10px rgba(255,200,61,.55); transition: opacity .4s; border-radius: 0; }
+#frame.on { opacity: 1; animation: framepulse 1.6s ease-in-out infinite; }
+@keyframes framepulse { 50% { box-shadow: inset 0 0 0 7px var(--sun), inset 0 0 80px 18px rgba(255,200,61,.75); } }
+.game.waiting .wheel { filter: saturate(.8); }
+.seat:not(.on) .seat-in { transform: scale(.9); opacity: .92; }
+.seat.on .seat-in { transform: scale(1.4) translateY(-6%); }
+.next { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; min-height: 40px; margin: 0; }
+.q-l { font-weight: 800; color: var(--ink2); font-size: 14px; }
+.q-r { font-weight: 800; font-size: 12px; background: var(--inv); color: var(--inv-fg); border-radius: 999px; padding: 1px 9px; }
+.q { display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(180deg, var(--paper-hi), var(--paper)); border-radius: 999px; padding: 3px 12px 3px 4px; font-weight: 800; font-size: 14px; color: var(--ink); box-shadow: 0 3px 0 var(--lip); opacity: .8; }
+.q.first { opacity: 1; font-size: 16px; }
+.q .ava { width: 26px; height: 26px; } .q.first .ava { width: 32px; height: 32px; }
+@media (orientation: landscape) and (min-width: 620px) {
+  .game { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+  .wheel-wrap { grid-row: 3 / 6; }
+  .turn { grid-column: 2; grid-row: 3; }
+  .col { grid-row: 4; }
+  .game .dock { grid-row: 5; }
+  .next { justify-content: flex-start; }
+}
+@media (orientation: landscape) and (max-height: 500px) { .turn .ava { width: 48px; height: 48px; } .turn .now-name { font-size: 24px; } }
+
+/* ============ lobby: choose your player ============ */
+.marquee { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 2px 6px 0; }
+.marquee b { font-family: 'Bagel Fat One', 'Baloo 2', sans-serif; font-weight: 800; font-synthesis: none; font-size: 28px; line-height: 1.05; color: #fff; text-shadow: 0 3px 0 var(--sun-d), 0 10px 14px rgba(20,50,100,.4); }
+.marquee span { font-weight: 800; font-size: 15px; background: var(--inv); color: var(--inv-fg); border-radius: 999px; padding: 2px 12px; white-space: nowrap; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.slot { appearance: none; border: 0; cursor: pointer; position: relative; border-radius: 28px; padding: 30px 8px 12px; display: flex; flex-direction: column; align-items: center; color: var(--ink); overflow: hidden; min-width: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 55%, var(--paper-hi)) 0%, color-mix(in srgb, var(--pc) 22%, var(--paper)) 58%, var(--paper) 100%);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.55), 0 7px 0 color-mix(in srgb, var(--pc) 60%, var(--lip)), 0 26px 28px -18px var(--shadow); animation: slot-in .5s var(--spring) both; }
+@keyframes slot-in { from { transform: translateY(26px) scale(.8); opacity: 0; } }
+.slot:active { transform: translateY(4px); }
+.slot-n { position: absolute; top: 8px; left: 10px; font-family: 'Bagel Fat One', sans-serif; font-weight: 800; font-synthesis: none; font-size: 20px; color: #fff; background: color-mix(in srgb, var(--pc) 70%, #000); border-radius: 12px; padding: 0 9px; line-height: 1.35; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.slot-you { position: absolute; top: 9px; right: 10px; font-weight: 800; font-size: 13px; background: var(--sun); color: var(--navy); border-radius: 999px; padding: 1px 10px; box-shadow: 0 2px 0 var(--sun-d); }
+.slot-stage { width: 96px; height: 96px; position: relative; display: grid; place-items: center; }
+.slot-stage::before { content: ''; position: absolute; left: -6px; right: -6px; bottom: -4px; height: 30px; border-radius: 50%; background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.75), color-mix(in srgb, var(--pc) 45%, #fff) 60%, color-mix(in srgb, var(--pc) 70%, #000) 100%); box-shadow: 0 4px 0 color-mix(in srgb, var(--pc) 60%, #000); }
+.slot-stage .ava { width: 84px; height: 84px; position: relative; animation: bob 2.6s ease-in-out infinite; }
+.slot-name { font-weight: 800; font-size: 19px; margin-top: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-st { font-weight: 700; font-size: 13px; color: var(--ink2); }
+.slot.mine { outline: 4px solid var(--sun); outline-offset: 2px; }
+.slot.rdy { box-shadow: inset 0 3px 0 rgba(255,255,255,.55), 0 7px 0 var(--leaf-d), 0 0 30px 2px rgba(60,200,100,.45); }
+.stamp { position: absolute; right: 6px; top: 44px; transform: rotate(12deg); font-family: 'Bagel Fat One', sans-serif; font-weight: 800; font-synthesis: none; font-size: 19px; color: #fff; background: var(--leaf); border-radius: 12px; padding: 1px 10px; box-shadow: 0 3px 0 var(--leaf-d); animation: stamp .45s var(--spring) both; }
+@keyframes stamp { from { transform: rotate(-20deg) scale(2.4); opacity: 0; } }
+.slot.empty { --pc: #9fb4d4; background: transparent; box-shadow: none; outline: 4px dashed color-mix(in srgb, var(--ink) 35%, transparent); outline-offset: -4px; animation: none; }
+.slot.empty .slot-stage::before { display: none; }
+.slot.empty .plus-ava { animation: pulse 1.4s ease-in-out infinite; }
+.slot.empty .slot-n { background: color-mix(in srgb, var(--ink) 45%, transparent); }
 </style>
 </head>
 <body>
 <div id="scene" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="cloudg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cloud-a)"/><stop offset=".55" style="stop-color:var(--cloud-a)"/><stop offset="1" style="stop-color:var(--cloud-b)"/></linearGradient>
+    <linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h1a)"/><stop offset="1" style="stop-color:var(--h1b)"/></linearGradient>
+    <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h2a)"/><stop offset="1" style="stop-color:var(--h2b)"/></linearGradient>
+    <linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h3a)"/><stop offset="1" style="stop-color:var(--h3b)"/></linearGradient>
+  </defs></svg>
+  <div class="stars" id="stars"></div>
+  <div class="orb"></div>
   <svg class="cloud c1" viewBox="0 0 170 70"><path d="M30 64C12 64 2 54 2 42c0-13 11-22 24-21C30 8 43 0 58 0c14 0 25 7 30 18 5-4 11-6 18-6 17 0 30 12 31 27 18 0 31 9 31 23 0 1 0 2-1 2Z"/></svg>
   <svg class="cloud c2" viewBox="0 0 170 70"><path d="M30 64C12 64 2 54 2 42c0-13 11-22 24-21C30 8 43 0 58 0c14 0 25 7 30 18 5-4 11-6 18-6 17 0 30 12 31 27 18 0 31 9 31 23 0 1 0 2-1 2Z"/></svg>
   <svg class="cloud c3" viewBox="0 0 170 70"><path d="M30 64C12 64 2 54 2 42c0-13 11-22 24-21C30 8 43 0 58 0c14 0 25 7 30 18 5-4 11-6 18-6 17 0 30 12 31 27 18 0 31 9 31 23 0 1 0 2-1 2Z"/></svg>
   <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none">
-    <path d="M0 90C70 40 150 50 220 85S340 120 400 70V200H0Z" fill="#9edc7f"/>
-    <path d="M0 130C90 95 170 110 250 135S360 150 400 125V200H0Z" fill="#6cc35a"/>
-    <path d="M0 165C100 145 200 150 300 170S380 178 400 172V200H0Z" fill="#4aa847"/>
+    <path d="M0 92C70 40 150 50 220 86S340 122 400 70V200H0Z" fill="url(#hg1)"/>
+    <path d="M0 132C90 96 170 110 250 136S360 152 400 126V200H0Z" fill="url(#hg2)"/>
+    <path d="M0 166C100 146 200 150 300 171S380 179 400 173V200H0Z" fill="url(#hg3)"/>
   </svg>
+  <div class="flies" id="flies"></div>
 </div>
 <main id="app"></main>
 <div id="sheet-root"></div>
 <div id="toast-root"></div>
+<div id="frame" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
 
 <script type="module">
@@ -562,6 +756,8 @@ const ICONS = {
   flag: '<path d="M5 21V4M5 4.5h11.5l-2.5 4 2.5 4H5" />',
   phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M11 18h2"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="currentColor"/>',
+  sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
 };
 const ico = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
@@ -603,7 +799,9 @@ function hatSVG(h, t, c) {
 }
 function eyesSVG(e, ey, c) {
   const L = 37, Rr = 63;
-  const pair = (er, pr, lid) => `<circle cx="${L}" cy="${ey}" r="${er}" fill="#fff"/><circle cx="${Rr}" cy="${ey}" r="${er}" fill="#fff"/><circle cx="${L + 1.5}" cy="${ey + 1.5}" r="${pr}" fill="${INK}"/><circle cx="${Rr + 1.5}" cy="${ey + 1.5}" r="${pr}" fill="${INK}"/><circle cx="${L + 3}" cy="${ey - 1}" r="1.6" fill="#fff"/><circle cx="${Rr + 3}" cy="${ey - 1}" r="1.6" fill="#fff"/>${lid ? `<path d="M${L - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z M${Rr - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z" fill="${shade(c, -.12)}"/>` : ''}`;
+  const iris = shade(c, -.5);
+  const one = (x, er, pr) => `<circle cx="${x}" cy="${ey + 1}" r="${er + .8}" fill="${shade(c, -.3)}" opacity=".5"/><circle cx="${x}" cy="${ey}" r="${er}" fill="#fff"/><circle cx="${x + 1.2}" cy="${ey + 1.4}" r="${pr + 1.6}" fill="${iris}"/><circle cx="${x + 1.2}" cy="${ey + 1.4}" r="${pr - .9}" fill="${INK}"/><circle cx="${x + 3.2}" cy="${ey - 1.6}" r="2" fill="#fff"/><circle cx="${x - .8}" cy="${ey + 3.4}" r=".9" fill="#fff" opacity=".8"/>`;
+  const pair = (er, pr, lid) => `${one(L, er + .8, pr)}${one(Rr, er + .8, pr)}${lid ? `<path d="M${L - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z M${Rr - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z" fill="${shade(c, -.12)}"/>` : ''}`;
   switch (e) {
     case 1: return pair(11, 5.5);
     case 2: return pair(8.5, 4.4, true);
@@ -639,9 +837,13 @@ function blobSVG(p, key = '') {
   const [d, ey, top] = BODIES[k.body % BODIES.length];
   const g = `g${p.id || 'x'}${key}`, my = ey + 21;
   const blush = k.extra === 5 ? 10 : 7;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${g}" cx="34%" cy="26%" r="80%"><stop offset="0" stop-color="${shade(c, .45)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, -.32)}"/></radialGradient></defs>
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${g}" cx="34%" cy="26%" r="80%"><stop offset="0" stop-color="${shade(c, .45)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, -.36)}"/></radialGradient><linearGradient id="${g}a" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#101a40" stop-opacity=".28"/></linearGradient></defs>
   <path d="${d}" fill="url(#${g})"/>
-  <ellipse cx="33" cy="${Math.max(top + 9, ey - 20)}" rx="11" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 33 ${Math.max(top + 9, ey - 20)})"/>
+  <path d="${d}" fill="url(#${g}a)"/>
+  <path d="${d}" fill="none" stroke="${shade(c, .55)}" stroke-width="1.6" opacity=".55" transform="translate(50 50) scale(.955) translate(-50 -50)"/>
+  <ellipse cx="50" cy="88" rx="24" ry="5" fill="${shade(c, .5)}" opacity=".35"/>
+  <ellipse cx="33" cy="${Math.max(top + 9, ey - 20)}" rx="12" ry="6.5" fill="#fff" opacity=".6" transform="rotate(-24 33 ${Math.max(top + 9, ey - 20)})"/>
+  <circle cx="46" cy="${Math.max(top + 5, ey - 25)}" r="2.2" fill="#fff" opacity=".7"/>
   <ellipse cx="26" cy="${ey + 14}" rx="${blush}" ry="${blush * .64}" fill="#ff5c8a" opacity="${k.extra === 5 ? .5 : .32}"/><ellipse cx="74" cy="${ey + 14}" rx="${blush}" ry="${blush * .64}" fill="#ff5c8a" opacity="${k.extra === 5 ? .5 : .32}"/>
   <g class="eyes">${eyesSVG(k.eyes, ey, c)}</g>
   ${extraSVG(k.extra, ey)}
@@ -717,6 +919,23 @@ let netErr = '';
 let confirmEnd = 0;
 const lastNudgeBy = new Map();
 const now = () => Date.now() + skew;
+let themePref = store.get('turnip:theme', 'auto');
+const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+  const night = themePref === 'night' || (themePref === 'auto' && darkMQ.matches);
+  document.documentElement.dataset.theme = night ? 'night' : 'day';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#070b24' : '#3d9ff0');
+}
+darkMQ.addEventListener?.('change', applyTheme);
+applyTheme();
+{
+  const st = $('#stars'), fl = $('#flies'); let h = '';
+  for (let i = 0; i < 46; i++) h += `<i style="left:${(i * 37.7) % 100}%;top:${(i * 53.3) % 62}%;animation-delay:${(i * .37) % 3.4}s;transform:scale(${.5 + (i % 4) * .28})"></i>`;
+  st.innerHTML = h; h = '';
+  for (let i = 0; i < 9; i++) h += `<i style="left:${8 + (i * 23) % 86}%;bottom:${4 + (i * 7) % 22}vh;animation-delay:${-i * 1.3}s;animation-duration:${7 + (i % 4) * 2}s"></i>`;
+  fl.innerHTML = h;
+}
+const themeSeg = () => `<div class="seg theme-seg">${[['auto', 'Auto', 'Follows the phone'], ['day', 'Day', 'Sunny'], ['night', 'Night', 'Dark mode']].map(([v, l, d]) => `<button class="${themePref === v ? 'on' : ''}" data-act="theme" data-v="${v}">${l}<small>${d}</small></button>`).join('')}</div>`;
 const multi = () => role === 'host' || role === 'client';
 const isHost = () => role === 'solo' || role === 'host';
 
@@ -752,6 +971,7 @@ function allowed(s, a, cid) {
   switch (a.type) {
     case 'add': return a.claim === cid;
     case 'look': return s.claims[a.pid] === cid;
+    case 'ready': return s.claims[a.pid] === cid;
     case 'away': return s.claims[a.pid] === cid;
     case 'claim': return true;
     case 'unclaim': return s.claims[a.pid] === cid;
@@ -858,6 +1078,14 @@ function apply(s, a, cid) {
         L('away', self || !by ? `${p.name} is back in` : `${p.name} was brought back by ${by}`, { pid: p.id });
         if (running() && !s.turn) { s.roundStarter = s.roundStarter || p.id; startTurn(s, p.id, t, L); }
       }
+      return true;
+    }
+    case 'ready': {
+      const p = P(s, a.pid); if (!p || s.status !== 'setup') return false;
+      s.ready ||= {};
+      if (!!s.ready[p.id] === !!a.v) return false;
+      if (a.v) s.ready[p.id] = true; else delete s.ready[p.id];
+      L('claim', a.v ? `${p.name} is ready` : `${p.name} is not ready yet`, { pid: p.id });
       return true;
     }
     case 'look': {
@@ -1023,7 +1251,7 @@ function apply(s, a, cid) {
     }
     case 'again': {
       s.status = 'setup'; s.turn = null; s.turns = []; s.round = 1; s.turnN = 0; s.nudge = null; s.undo = null;
-      s.roundsDone = []; s.banks = {}; s.rclock = null; s.roundStarter = null;
+      s.roundsDone = []; s.banks = {}; s.rclock = null; s.roundStarter = null; s.ready = {};
       s.log = [{ t, kind: 'start', text: 'New game, same crew' }];
       return true;
     }
@@ -1354,7 +1582,8 @@ function vHome() {
   } else if (c?.room && !SOLO_ONLY) {
     resume = `<div class="panel resume"><div class="what"><b>Table ${esc(c.room)}</b><span>You were sitting here</span></div><button class="icon ghost" data-act="tossClient" aria-label="Forget this table">${ico('x')}</button><button class="btn leaf slim" data-act="rejoin">Rejoin</button></div>`;
   }
-  return `<section class="home">
+  const night = document.documentElement.dataset.theme === 'night';
+  return `<section class="home"><div class="home-top"><button class="icon" data-act="themeFlip" aria-label="${night ? 'Switch to day' : 'Switch to night'}">${ico(night ? 'sun' : 'moon')}</button></div>
     <div class="hero"><div class="mascot">${TURNIP}</div>
       <h1 class="wordmark" aria-label="Turnip">${[...'Turnip'].map((ch, i) => `<span style="animation-delay:${i * 60}ms">${ch}</span>`).join('')}</h1>
       <p class="tag">Keeps the game moving when someone is still "thinking."</p></div>
@@ -1418,7 +1647,7 @@ function limitPanel() {
     <div class="stepper"><button class="btn paper" data-act="lim" data-d="-1" aria-label="Less time">${ico('minus')}</button>
     <button class="lim-val ${L ? '' : 'off'}" data-act="editTime" data-k="limit" aria-label="Type an exact time">${L ? fmt(L * 1000) : 'No limit'}</button>
     <button class="btn paper" data-act="lim" data-d="1" aria-label="More time">${ico('plus')}</button></div>
-    <div class="chips">${[[30, '30s'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [0, 'No limit']].map(([v, l]) => `<button class="chip ${L === v ? 'on' : ''}" data-act="limSet" data-v="${v}">${l}</button>`).join('')}<button class="chip ${L && ![30, 60, 120, 300].includes(L) ? 'on' : ''}" data-act="editTime" data-k="limit">Exact time</button></div>
+    <div class="chips">${[[30, '30s'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [0, 'No limit']].map(([v, l]) => `<button class="chip ${L === v ? 'on' : ''}" data-act="limSet" data-v="${v}">${l}</button>`).join('')}<button class="chip ${L && ![30, 60, 120, 300].includes(L) ? 'on' : ''}" data-act="editTime" data-k="limit">Custom time</button></div>
     <h3>More clocks</h3>
     ${clockRow('bank', 'Time bank', 'Each player gets this much for the whole game')}
     ${clockRow('bonus', 'Bonus per go', S.bank ? 'Added to their bank after each finished go' : 'Turn on a time bank first', !S.bank)}
@@ -1460,7 +1689,8 @@ function vSetup() {
   const need = S.players.length < 1;
   return `<header class="bar"><button class="icon" data-act="home" aria-label="Back">${ico('back')}</button><div class="bar-title">${host ? 'Host a table' : 'Set the table'}</div><span class="bar-spacer"></span></header>
   ${host ? roomPanel() : ''}
-  <div class="panel"><div class="panel-head"><h2>Who's playing</h2>${S.players.length > 1 ? `<button class="chip" data-act="shuffle">${ico('shuffle')}Shuffle</button>` : ''}</div>
+  ${host && S.players.length ? `<div class="marquee"><b>The lobby</b><span>${S.players.filter(p => S.ready?.[p.id]).length} of ${S.players.length} ready</span></div>${slotGrid(false)}` : ''}
+  <div class="panel"><div class="panel-head"><h2>${host ? 'Seats' : "Who's playing"}</h2>${S.players.length > 1 ? `<button class="chip" data-act="shuffle">${ico('shuffle')}Shuffle</button>` : ''}</div>
     ${rows ? `<ol class="roster">${rows}</ol>` : `<div class="empty-roster">Add everyone at the table. The first name goes first.</div>`}
     <form class="add" data-form="add"><input class="field" id="f-add" data-draft placeholder="Add a name" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add player">${ico('plus')}</button></form>
     <button class="chip alert-chip" data-act="openPicker" data-mode="add">${ico('plus')}Add from buddies</button>
@@ -1488,23 +1718,30 @@ function vJoin() {
 }
 let joinStarted = Date.now();
 
-function vLobby() {
-  const mine = myPlayers(S);
-  const rows = S.players.map(p => {
-    const c = S.claims[p.id];
-    const btn = c === CID ? `<button class="chip" data-act="unclaim" data-pid="${p.id}">Not me</button>` : c ? '' : `<button class="chip" data-act="claim" data-pid="${p.id}">That's me</button>`;
-    return `<li class="row" data-pid="${p.id}">${c === CID ? `<button class="ava ava-btn" style="margin-left:6px" data-act="pickLook" data-pid="${p.id}" aria-label="Change your look">${blob(p, '', 'l')}</button>` : `<span class="ava" style="margin-left:6px">${blob(p, '', 'l')}</span>`}<span class="nm">${c === CID ? `<input class="nm-in" id="rn-${p.id}" value="${esc(p.name)}" data-rename="${p.id}" maxlength="20" aria-label="Your name">` : `<span class="nm-in">${esc(p.name)}</span>`}${claimTag(p)}</span>${btn}</li>`;
+function slotGrid(canJoin) {
+  const slots = S.players.map((p, i) => {
+    const c = S.claims[p.id], mine = c === CID, rdy = !!S.ready?.[p.id];
+    const on = c && ((S.online || []).includes(c) || mine);
+    const status = rdy ? 'Ready!' : !c ? 'No phone yet' : on ? 'Getting ready' : 'Phone offline';
+    return `<button class="slot ${rdy ? 'rdy' : ''} ${mine ? 'mine' : ''}" style="--pc:${lookOf(p).color}" data-act="${mine ? 'pickLook' : c ? 'noop' : 'claim'}" data-pid="${p.id}">
+      <span class="slot-n">P${i + 1}</span>${mine ? '<span class="slot-you">You</span>' : ''}
+      <span class="slot-stage"><span class="ava">${blob(p, rdy ? 'on' : '', 'sl')}</span></span>
+      <span class="slot-name">${esc(p.name)}</span><span class="slot-st">${!c && canJoin ? "Tap if that's you" : status}</span>${rdy ? '<span class="stamp">Ready!</span>' : ''}</button>`;
   }).join('');
+  const empty = canJoin && S.players.length < 16 ? `<button class="slot empty" data-act="openPicker" data-mode="addSelf"><span class="slot-n">P${S.players.length + 1}</span><span class="slot-stage"><span class="ava plus-ava">${ico('plus')}</span></span><span class="slot-name">Join</span><span class="slot-st">Pick a buddy</span></button>` : '';
+  return `<div class="slots">${slots}${empty}</div>`;
+}
+function vLobby() {
+  const mine = myPlayers(S), allReady = mine.length && mine.every(p => S.ready?.[p.id]);
+  const nReady = S.players.filter(p => S.ready?.[p.id]).length;
   return `<header class="bar"><button class="icon" data-act="home" aria-label="Leave table">${ico('back')}</button><div class="bar-title">${esc(S.title || 'Table ' + S.room)}</div><span class="bar-spacer"></span></header>
   ${hostBanner()}
-  <div class="panel"><h2 style="margin-bottom:10px">${mine.length ? `You're ${esc(mine.map(p => p.name).join(' & '))}` : 'Which one are you?'}</h2>
-    ${rows ? `<ol class="roster">${rows}</ol>` : `<div class="empty-roster">Nobody's at the table yet. Add yourself below.</div>`}
-    <form class="add" data-form="addSelf"><input class="field" id="f-self" data-draft value="${mine.length ? '' : esc(meBuddy()?.name || '')}" placeholder="${mine.length ? 'Add another player on this phone' : 'Not listed? Add yourself'}" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add">${ico('plus')}</button></form>
-    <button class="chip alert-chip" data-act="openPicker" data-mode="addSelf">${ico('plus')}${mine.length ? 'Add another buddy on this phone' : 'Join as one of your buddies'}</button></div>
-  <div class="panel"><h2>${esc(clockSummary(S))}</h2><p class="hint" style="margin-top:4px">${esc(roundSummary(S))}. ${S.limit || S.bank || S.roundLimit ? (S.onExpire === 'pass' ? 'When time runs out, the turn moves on.' : 'When time runs out, the clock keeps counting into overtime.') : 'Take as long as you like. Everyone can see how long, though.'}</p>${S.limit || S.bank || S.roundLimit ? `<button class="chip alert-chip" data-act="openAlerts">${ico('bell')}${alertSummary()}</button>` : ''}</div>
-  <div class="knock" style="margin-top:auto"><p>Waiting for the game master to start</p></div>`;
+  <div class="marquee"><b>${mine.length ? `You're ${esc(mine.map(p => p.name).join(' & '))}` : 'Choose your player'}</b><span>${nReady} of ${S.players.length} ready</span></div>
+  ${slotGrid(true)}
+  <form class="add" data-form="addSelf" style="margin-top:0"><input class="field" id="f-self" data-draft value="${mine.length ? '' : esc(meBuddy()?.name || '')}" placeholder="${mine.length ? 'Add another player on this phone' : 'Or type your name'}" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add">${ico('plus')}</button></form>
+  <div class="panel"><h2>${esc(clockSummary(S))}</h2><p class="hint" style="margin-top:4px">${esc(roundSummary(S))}. ${S.limit || S.bank || S.roundLimit ? (S.onExpire === 'pass' ? 'When time runs out, the turn moves on.' : 'When time runs out, the clock keeps counting into overtime.') : 'Take as long as you like.'}</p>${S.limit || S.bank || S.roundLimit ? `<button class="chip alert-chip" data-act="openAlerts">${ico('bell')}${alertSummary()}</button>` : ''}</div>
+  <div class="dock">${mine.length ? `<button class="btn huge ${allReady ? 'paper' : 'leaf'}" data-act="readyAll" data-v="${allReady ? 0 : 1}">${allReady ? 'Not ready after all' : "I'm ready!"}<small>${allReady ? 'Waiting for the game master to start' : 'Tap your card to change your look first'}</small></button>` : `<button class="btn huge" data-act="openPicker" data-mode="addSelf">Join the table<small>Pick a buddy to play as</small></button>`}</div>`;
 }
-
 function hostBanner() {
   if (role !== 'client' || !S) return '';
   const hostOnline = (S.online || []).includes(S.hostId) && hostPeer;
@@ -1521,11 +1758,12 @@ function gameSkeleton() {
     <header class="bar"><div class="round-pill" id="g-round"></div><div class="bar-title" id="g-title"></div>
       <button class="icon" data-act="openLog" aria-label="Game log">${ico('log')}</button><button class="icon" data-act="openMenu" aria-label="Menu">${ico('dots')}</button></header>
     <div id="g-banner"></div>
+    <div class="turn" id="g-turn" data-act="openCur"><span class="ava" id="g-tava"></span><div class="turn-t"><div class="now-name" id="g-now"></div><div class="turn-sub" id="g-tsub"></div></div><span class="state" id="g-state"></span></div>
     <div class="wheel-wrap" id="g-wrap"><div class="wheel" id="wheel">
       <div class="dial" id="dial" data-act="dialTap"><svg class="ring" viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="prog" id="g-prog" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
         <div class="face"><div class="digits" id="g-digits"></div><div class="sub" id="g-sub"></div></div><div class="pause-tag">Paused</div></div>
     </div></div>
-    <div class="col"><div class="now"><div class="mini" id="g-mini"></div><div class="now-name" id="g-now"></div><div class="next" id="g-next"></div></div><div class="side" id="g-side"></div></div>
+    <div class="col"><div class="now"><div class="mini" id="g-mini"></div><div class="next" id="g-next"></div></div><div class="side" id="g-side"></div></div>
     <div class="dock" id="g-dock"></div></section>`;
 }
 function layoutWheel() {
@@ -1584,13 +1822,24 @@ function updateGame() {
     lastIdx = idx; wheel._key = n * 1000 + idx;
   }
   const cur = P(s, s.turn?.pid);
-  $('#g-now').textContent = cur ? (myPlayers(s).some(p => p.id === cur.id) && s.mode !== 'solo' ? 'Your go' : `${cur.name}'s go`) : 'Nobody is up';
-  const up = upcoming(s, Math.min(2, Math.max(1, n - 1)));
-  if (n > 1 && up.length) {
-    const nm = u => (u.newRound ? `${nameOf(s, u.pid)} (round ${s.round + 1})` : nameOf(s, u.pid));
-    $('#g-next').textContent = up.length > 1 ? `Then ${nm(up[0])}, then ${nm(up[1])}` : `Then ${nm(up[0])}`;
-  } else if (s.rounds && s.round >= s.rounds && !up.length) $('#g-next').textContent = 'Last go of the game';
-  else $('#g-next').textContent = up.length ? `Then round ${s.round + 1}` : '';
+  const mine = !!cur && s.mode !== 'solo' && controllerOf(s, cur.id) === CID && (s.claims[cur.id] === CID || isHost());
+  const paused = s.status === 'paused';
+  $('#g-now').textContent = cur ? (mine && s.claims[cur.id] === CID ? 'Your turn' : `${cur.name}'s turn`) : 'Nobody is up';
+  const game = $('.game');
+  game.style.setProperty('--pc', cur ? lookOf(cur).color : '#ffc83d');
+  game.classList.toggle('mine', mine && s.claims[cur.id] === CID);
+  game.classList.toggle('waiting', !!cur && s.mode !== 'solo' && !mine);
+  $('#frame').className = mine && s.claims[cur.id] === CID && !paused ? 'on' : '';
+  const tava = $('#g-tava'), tk = cur ? cur.id + JSON.stringify(lookOf(cur)) : '';
+  if (tava._k !== tk) { tava._k = tk; tava.innerHTML = cur ? blob(cur, 'on', 'tc') : ''; }
+  $('#g-tsub').textContent = cur ? `${s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`}, turn ${s.turn.n}` : '';
+  const stEl = $('#g-state');
+  stEl.textContent = !cur ? '' : paused ? 'Paused' : s.mode === 'solo' ? 'Up now' : mine && s.claims[cur.id] === CID ? 'Go!' : 'Waiting';
+  stEl.className = 'state ' + (paused ? 'p' : mine || s.mode === 'solo' ? 'go' : 'w');
+  const up = upcoming(s, Math.min(3, Math.max(1, n - 1)));
+  const nx = $('#g-next');
+  const qh = n > 1 && up.length ? `<span class="q-l">Next</span>` + up.map((u, k) => { const p = P(s, u.pid); return `${u.newRound ? `<span class="q-r">Round ${s.round + 1}</span>` : ''}<span class="q ${k === 0 ? 'first' : ''}"><span class="ava">${blob(p, '', 'q' + k)}</span>${esc(myPlayers(s).some(m => m.id === p.id) && s.mode !== 'solo' ? 'You' : p.name)}</span>`; }).join('') : (s.rounds && s.round >= s.rounds && cur ? '<span class="q-l">Last turn of the game</span>' : '');
+  if (nx._h !== qh) { nx._h = qh; nx.innerHTML = qh; }
   $('#dial').classList.toggle('paused', s.status === 'paused');
   const side = $('#g-side');
   if (side && getComputedStyle(side).display !== 'none') side.innerHTML = sideHTML();
@@ -1719,7 +1968,7 @@ function events() {
   if (!s.undo || now() > s.undo.until) { const u = $('#toast-root [data-act=undo]'); if (u) $('#toast-root').innerHTML = ''; }
   if (s.undo && s.undo.n !== lastUndoN && (s.undo.by === CID || isHost()) && now() < s.undo.until) {
     lastUndoN = s.undo.n;
-    toast(esc(s.undo.label), { label: 'Undo', act: 'undo', ms: Math.max(1500, s.undo.until - now()) });
+    toast(esc(s.undo.label), { label: 'Undo', act: 'undo', ms: Math.min(4500, Math.max(1500, s.undo.until - now())) });
   }
 }
 function flashScreen(color = 'rgba(232,69,47,.5)', dur = .45) {
@@ -1871,6 +2120,7 @@ function sMenu() {
     ${gm ? `<div>${limitPanel()}</div><div>${roundsPanel()}</div>` : ''}
     ${gm && running ? `<button class="btn tomato" data-act="end">${ico('flag')}${Date.now() - confirmEnd < 3000 ? 'Tap again to end the game' : 'End the game'}</button>` : ''}
     ${multi() && running ? myPlayers(S).map(p => `<button class="btn paper" data-act="awaySet" data-pid="${p.id}" data-v="${p.away ? 0 : 1}" data-close="1">${ico(p.away ? 'play' : 'pause')}${p.away ? `Rejoin as ${esc(p.name)}` : `Drop out${myPlayers(S).length > 1 ? ` (${esc(p.name)})` : ''}`}</button>`).join('') : ''}
+    <div><h3 style="margin:4px 0 8px">Look</h3>${themeSeg()}</div>
     <button class="btn paper" data-act="home">${role === 'client' ? 'Leave this table' : 'Back to the start'}</button>
     ${role === 'client' ? '<p class="hint" style="text-align:center;margin-top:0">Leaving keeps your seat. Open the link again or tap Rejoin on the start screen to come back.</p>' : ''}
     ${role === 'client' ? `<p class="hint" style="text-align:center">${S.hostId === CID ? '' : `Game master: ${esc(deviceLabel(S, S.hostId))}`}</p>` : ''}
@@ -2094,6 +2344,11 @@ const H = {
   mute: () => { muted = !muted; store.set('turnip:mute', muted); renderSheet(); },
   openAlerts: () => openSheet('Countdown alerts', sAlerts),
   openPicker: el => openPicker(el.dataset.mode),
+  noop: () => {},
+  readyAll: el => { ac(); sfx.chime(); myPlayers(S).forEach(p => dispatch({ type: 'ready', pid: p.id, v: el.dataset.v === '1' })); },
+  openCur: () => { const pid = S?.turn?.pid; if (pid) H.openPlayer({ dataset: { pid } }); },
+  theme: el => { themePref = el.dataset.v; store.set('turnip:theme', themePref); applyTheme(); renderSheet(); render(); },
+  themeFlip: () => { themePref = document.documentElement.dataset.theme === 'night' ? 'day' : 'night'; store.set('turnip:theme', themePref); applyTheme(); render(); },
   awaySet: el => dispatch({ type: 'away', pid: el.dataset.pid, away: el.dataset.v === '1' }),
   pickLook: el => openPicker('player', { pid: el.dataset.pid }),
   buddyTap: el => {
