@@ -333,6 +333,20 @@ button { font: inherit; color: inherit; }
 .gm-item .ava { width: 40px; height: 40px; }
 .gm-item span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* alerts */
+.tog { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 2px dashed #eee3d1; font-weight: 800; font-size: 17px; }
+.tog:last-child { border-bottom: 0; }
+.tog small { display: block; font-weight: 600; color: var(--ink2); font-size: 14px; line-height: 1.25; }
+.sw { appearance: none; border: 0; width: 58px; height: 34px; border-radius: 999px; background: #e3d8c4; position: relative; cursor: pointer; flex: none; box-shadow: inset 0 3px 0 rgba(29,53,87,.1); transition: background .2s; }
+.sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 rgba(29,53,87,.22); transition: transform .3s var(--spring); }
+.sw[aria-pressed="true"] { background: var(--leaf); }
+.sw[aria-pressed="true"]::after { transform: translateX(24px); }
+.sw:focus-visible { outline: 4px solid var(--sun); outline-offset: 2px; }
+.alert-chip { margin-top: 14px; }
+#flash { position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0) 35%, var(--fc) 100%); }
+#flash.go { animation: flash var(--fd, .45s) ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
 /* toast */
 #toast-root { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 16px); z-index: 35; display: flex; justify-content: center; pointer-events: none; padding: 0 16px; }
 .toast {
@@ -382,6 +396,7 @@ button { font: inherit; color: inherit; }
 <main id="app"></main>
 <div id="sheet-root"></div>
 <div id="toast-root"></div>
+<div id="flash" aria-hidden="true"></div>
 
 <script type="module">
 const TRYSTERO_URL = 'https://esm.sh/trystero@0.21.8/nostr';
@@ -496,6 +511,9 @@ let hostGoneSince = 0;
 let joinCode = '';
 let undoSnap = null;
 let muted = store.get('turnip:mute', false);
+const ALERT_DEFAULTS = { from: 5, beep: true, flash: true, buzz: true, who: 'mine', expire: true };
+let alerts = { ...ALERT_DEFAULTS, ...store.get('turnip:alerts', {}) };
+const saveAlerts = () => store.set('turnip:alerts', alerts);
 let qrSvg = '', qrFor = '';
 let netErr = '';
 let confirmEnd = 0;
@@ -944,7 +962,8 @@ function tone(f, dur, type = 'sine', vol = .15, slide = 0, delay = 0) {
   o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + .03);
 }
 const sfx = {
-  tick: () => tone(1250, .05, 'square', .04),
+  tick: () => tone(880, .07, 'square', .05),
+  tickHi: () => tone(1320, .09, 'square', .07),
   boing: () => { tone(520, .45, 'triangle', .28, 70); tone(260, .3, 'sine', .15, 60, .05); },
   chime: () => { tone(660, .18, 'sine', .2); tone(990, .32, 'sine', .2, 0, .12); },
   pop: () => tone(480, .09, 'sine', .14, 950),
@@ -1042,7 +1061,8 @@ function limitPanel() {
     <div class="chips">${[[30, '30s'], [60, '1 min'], [120, '2 min'], [300, '5 min'], [0, 'No limit']].map(([v, l]) => `<button class="chip ${L === v ? 'on' : ''}" data-act="limSet" data-v="${v}">${l}</button>`).join('')}</div>
     ${L ? `<h3>When time runs out</h3><div class="seg">
       <button class="${S.onExpire === 'pass' ? 'on' : ''}" data-act="exp" data-v="pass">Next player<small>Logged as expired</small></button>
-      <button class="${S.onExpire === 'overtime' ? 'on' : ''}" data-act="exp" data-v="overtime">Overtime<small>Keep counting up</small></button></div>` : ''}</div>`;
+      <button class="${S.onExpire === 'overtime' ? 'on' : ''}" data-act="exp" data-v="overtime">Overtime<small>Keep counting up</small></button></div>` : ''}
+    ${L ? `<button class="chip alert-chip" data-act="openAlerts">${ico('bell')}${alertSummary()}</button>` : ''}</div>`;
 }
 function vSetup() {
   const host = S.mode === 'host';
@@ -1094,7 +1114,7 @@ function vLobby() {
   <div class="panel"><h2 style="margin-bottom:10px">${mine.length ? `You're ${esc(mine.map(p => p.name).join(' & '))}` : 'Which one are you?'}</h2>
     ${rows ? `<ol class="roster">${rows}</ol>` : `<div class="empty-roster">Nobody's at the table yet. Add yourself below.</div>`}
     <form class="add" data-form="addSelf"><input class="field" id="f-self" data-draft placeholder="${mine.length ? 'Add another player on this phone' : 'Not listed? Add yourself'}" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add">${ico('plus')}</button></form></div>
-  <div class="panel"><h2>${S.limit ? `${fmt(S.limit * 1000)} per go` : 'No turn limit'}</h2><p class="hint" style="margin-top:4px">${S.limit ? (S.onExpire === 'pass' ? 'When time runs out, the turn moves on.' : 'When time runs out, the clock keeps counting into overtime.') : 'Take as long as you like. Everyone can see how long, though.'}</p></div>
+  <div class="panel"><h2>${S.limit ? `${fmt(S.limit * 1000)} per go` : 'No turn limit'}</h2><p class="hint" style="margin-top:4px">${S.limit ? (S.onExpire === 'pass' ? 'When time runs out, the turn moves on.' : 'When time runs out, the clock keeps counting into overtime.') : 'Take as long as you like. Everyone can see how long, though.'}</p>${S.limit ? `<button class="chip alert-chip" data-act="openAlerts">${ico('bell')}${alertSummary()}</button>` : ''}</div>
   <div class="knock" style="margin-top:auto"><p>Waiting for the game master to start</p></div>`;
 }
 
@@ -1242,7 +1262,7 @@ function tickFrame() {
   }
   if (lim && s.turn && !paused && !over) {
     const sec = Math.ceil((lim - el) / 1000);
-    if (sec !== lastTickSec) { lastTickSec = sec; if (sec <= 5 && sec > 0 && iControl()) { sfx.tick(); if (sec <= 3) vibe(30); } }
+    if (sec !== lastTickSec) { lastTickSec = sec; if (alerts.from && sec <= alerts.from && sec > 0 && alertsFor(s.turn.pid)) countdownAlert(sec); }
   }
 }
 const iControl = () => S && S.turn && (S.mode === 'solo' || controllerOf(S, S.turn.pid) === CID);
@@ -1262,7 +1282,7 @@ function events() {
     const prev = lastTurnsLen; lastTurnsLen = s.turns.length;
     const last = s.turns[s.turns.length - 1];
     if (prev !== -1 && last && s.turns.length > prev && last.outcome === 'expired') {
-      sfx.boing(); vibe([200, 80, 200]);
+      if (alertsFor(last.pid)) expireAlert();
       const b = seats.get(last.pid)?.querySelector('.blob');
       if (b) { b.classList.remove('on', 'worry', 'over'); b.classList.add('squish'); setTimeout(() => b.classList.remove('squish'), 1150); }
     }
@@ -1279,6 +1299,30 @@ function events() {
     toast(esc(s.undo.label), { label: 'Undo', act: 'undo', ms: Math.max(1500, s.undo.until - now()) });
   }
 }
+function flashScreen(color = 'rgba(232,69,47,.5)', dur = .45) {
+  const f = $('#flash'); if (!f) return;
+  f.style.setProperty('--fc', color); f.style.setProperty('--fd', dur + 's');
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+const alertsFor = pid => S && (S.mode === 'solo' || alerts.who === 'all' || controllerOf(S, pid) === CID);
+function countdownAlert(sec, preview = false) {
+  const final = sec <= 3;
+  if (alerts.beep) final ? sfx.tickHi() : sfx.tick();
+  if (alerts.flash) flashScreen(final ? 'rgba(232,69,47,.62)' : 'rgba(255,200,61,.55)', final ? .5 : .4);
+  if (alerts.buzz) vibe(final ? 60 : 25);
+}
+function expireAlert() {
+  if (!alerts.expire) return;
+  sfx.boing();
+  if (alerts.flash) flashScreen('rgba(232,69,47,.85)', 1.1);
+  if (alerts.buzz) vibe([200, 80, 200]);
+}
+const alertSummary = () => {
+  const on = [alerts.beep && 'beeps', alerts.flash && 'flashes', alerts.buzz && 'buzzes'].filter(Boolean);
+  if (!alerts.from || !on.length) return 'Countdown alerts off';
+  const list = on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on[on.length - 1] : on[0];
+  return `${list[0].toUpperCase() + list.slice(1)} for the last ${alerts.from}s`;
+};
 function yourGo(text) {
   const d = document.createElement('div');
   d.className = 'yourgo'; d.innerHTML = `<div>${esc(text)}</div>`;
@@ -1377,7 +1421,7 @@ function sMenu() {
     return `<div class="gm-item">${p ? `<span class="ava">${blob(p, '', 'g')}</span>` : `<span class="ava" style="display:grid;place-items:center">${ico('phone')}</span>`}<span>${esc(deviceLabel(S, c))}</span><button class="chip" data-act="gm" data-cid="${c}">${ico('crown')}Hand over</button></div>`;
   }).join('')}</div>` : `<p class="hint" style="margin-top:0">No other phones are linked yet.</p>`) : '';
   return `<div class="menu-list">
-    ${running ? `<div class="ctrls"><button class="btn ${paused ? 'leaf' : 'paper'}" data-act="${paused ? 'resume' : 'pause'}" data-close="1">${ico(paused ? 'play' : 'pause')}${paused ? 'Resume' : 'Pause'}</button><button class="btn paper" data-act="mute">${ico(muted ? 'mute' : 'sound')}${muted ? 'Sound off' : 'Sound on'}</button></div>` : ''}
+    ${running ? `<div class="ctrls"><button class="btn ${paused ? 'leaf' : 'paper'}" data-act="${paused ? 'resume' : 'pause'}" data-close="1">${ico(paused ? 'play' : 'pause')}${paused ? 'Resume' : 'Pause'}</button><button class="btn paper" data-act="openAlerts">${ico(muted ? 'mute' : 'bell')}Alerts</button></div>` : `<button class="btn paper" data-act="openAlerts">${ico(muted ? 'mute' : 'bell')}Alerts and sound</button>`}
     ${gm ? `<form class="add" data-form="add" style="margin-top:0"><input class="field" id="m-add" data-draft placeholder="Add a player" maxlength="20" autocomplete="off"><button class="btn leaf" aria-label="Add player">${ico('plus')}</button></form>` : ''}
     ${!solo && role === 'host' ? roomPanel() : ''}
     ${solo && gm && !SOLO_ONLY ? `<button class="btn sky" data-act="goMulti">${ico('phone')}Put everyone on their own phone</button>` : ''}
@@ -1387,6 +1431,23 @@ function sMenu() {
     <button class="btn paper" data-act="home">${role === 'client' ? 'Leave this table' : 'Back to the start'}</button>
     ${role === 'client' ? `<p class="hint" style="text-align:center">${S.hostId === CID ? '' : `Game master: ${esc(deviceLabel(S, S.hostId))}`}</p>` : ''}
   </div>`;
+}
+function sAlerts() {
+  const sw = (key, on, label, sub) => `<div class="tog"><div>${label}${sub ? `<small>${sub}</small>` : ''}</div><button class="sw" data-act="tog" data-k="${key}" aria-pressed="${on}" aria-label="${label}"></button></div>`;
+  const multiOn = S && S.mode !== 'solo';
+  return `<p class="hint" style="margin-top:0">These settings are just for this phone.</p>
+  <div><h3 style="margin:0 0 8px">Start the countdown</h3>
+    <div class="chips">${[[0, 'Off'], [3, '3s'], [5, '5s'], [10, '10s'], [15, '15s'], [30, '30s']].map(([v, l]) => `<button class="chip ${alerts.from === v ? 'on' : ''}" data-act="alertFrom" data-v="${v}">${l}</button>`).join('')}</div>
+    <p class="hint">${alertSummary()}. The last three seconds get louder and redder.</p></div>
+  <div>
+    ${sw('beep', alerts.beep, 'Beeps', 'A tick every second of the countdown')}
+    ${sw('flash', alerts.flash, 'Screen flash', 'The edges of the screen pulse each second')}
+    ${sw('buzz', alerts.buzz, 'Vibrate', 'Android only. iPhones ignore this')}
+    ${sw('expire', alerts.expire, 'Time-up alarm', 'A boing, a big flash and a buzz when time runs out')}
+    ${sw('sound', !muted, 'All sounds', 'Turn off to silence everything on this phone')}
+    ${multiOn ? sw('who', alerts.who === 'all', "Alert on everyone's turns", "Off means only turns played on this phone") : ''}
+  </div>
+  <button class="btn sky" data-act="alertTest">${ico('bell')}Try it</button>`;
 }
 function sClaim() {
   return `<ol class="roster">${S.players.map(p => {
@@ -1507,6 +1568,21 @@ const H = {
   },
   again: () => dispatch({ type: 'again' }),
   mute: () => { muted = !muted; store.set('turnip:mute', muted); renderSheet(); },
+  openAlerts: () => openSheet('Countdown alerts', sAlerts),
+  alertFrom: el => { alerts.from = +el.dataset.v; saveAlerts(); renderSheet(); render(); },
+  tog: el => {
+    const k = el.dataset.k;
+    if (k === 'sound') { muted = !muted; store.set('turnip:mute', muted); }
+    else if (k === 'who') alerts.who = alerts.who === 'all' ? 'mine' : 'all';
+    else alerts[k] = !alerts[k];
+    saveAlerts(); renderSheet(); render(); ac();
+  },
+  alertTest: () => {
+    ac();
+    const n = Math.min(alerts.from || 3, 5);
+    for (let i = 0; i < n; i++) setTimeout(() => countdownAlert(n - i), i * 1000);
+    setTimeout(() => { if (alerts.expire) { sfx.boing(); if (alerts.flash) flashScreen('rgba(232,69,47,.85)', 1.1); if (alerts.buzz) vibe([200, 80, 200]); } }, n * 1000);
+  },
   openPlayer: el => { const pid = el.dataset.pid; openSheet(() => { const i = S.players.findIndex(p => p.id === pid); return i < 0 ? '' : `Seat ${i + 1} of ${S.players.length}`; }, () => sPlayer(pid)); },
   openLog: () => openSheet('Game log', sLog),
   openMenu: () => openSheet(S.title || 'Table', sMenu),
