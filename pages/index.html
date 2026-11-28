@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#69bdf3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -756,6 +756,23 @@ body { transition: background-color .4s; }
 :root[data-power="low"] .spr .sp-blink { display: none !important; }
 :root[data-power="low"] :is(.blob svg, .wheel) { filter: none !important; }
 :root[data-power="low"] :is(.wheel, .seat, .seat-in, .ring .prog) { transition: none !important; }
+
+/* ============ polish ============ */
+html { touch-action: manipulation; }
+.icon.ghost { background: transparent !important; box-shadow: none !important; }
+.stat b, .hist .dur, .brow .tot, .rnd-h b, .tedit input, .tedit span { font-family: 'Baloo 2', sans-serif; }
+.seat-name { font-size: clamp(13px, calc(var(--b) * .2), 18px); }
+.sheet-top { touch-action: none; cursor: grab; }
+.sheet.drag { transition: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .side { display: none; }
+  .col { justify-content: center; }
+  #toast-root { left: auto; right: 0; width: min(420px, 50vw); }
+}
+.toast-x { appearance: none; border: 0; background: rgba(255,255,255,.14); color: #fff; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex: none; cursor: pointer; }
+.toast-x svg { width: 20px; height: 20px; }
+.toast { gap: 8px; }
+.spr .sp { image-rendering: auto; }
 </style>
 </head>
 <body>
@@ -1054,7 +1071,7 @@ function buildBuddy(look, ex) {
   }
   const xt = turnip ? 0 : look.extra;
   const blushR = xt === 5 ? .2 : .13, bx = Math.min(exX * 1.95, sEye.r * .78), bz = surf(sh, bx, ey - .24).z;
-  const blush = sprMat('blush', () => new T.MeshStandardMaterial({ color: '#ff5c8a', transparent: true, opacity: .42, roughness: .8, depthWrite: false }));
+  const blush = new T.MeshStandardMaterial({ color: (turnip ? new T.Color('#f79abf') : C.clone()).lerp(new T.Color('#ff4f86'), .5).lerp(new T.Color('#fff'), .12), transparent: true, opacity: .8, roughness: .9, depthWrite: false });
   for (const s of [-1, 1]) { const m = add(sph(blushR), blush, s * bx, ey - .24, bz - .02, 1, .62, .14); m.castShadow = false; m.rotation.y = s * .5; }
   if (xt === 1) { for (const s of [-1, 1]) add(new T.TorusGeometry(er + .075, .024, 10, 36), DARK, s * exX, ey, eyeAt(exX).z + er * .2); add(new T.CapsuleGeometry(.02, exX * 2 - (er + .075) * 2, 4, 8), DARK, 0, ey + .02, eyeAt(0).z + .02).rotation.z = Math.PI / 2; }
   if (xt === 2) { const sm = sprMat('shade', () => new T.MeshPhysicalMaterial({ color: '#12152a', roughness: .15, clearcoat: 1 })); for (const s of [-1, 1]) add(sph(er * 1.2), sm, s * exX, ey + .01, eyeAt(exX).z + er * .12, 1.12, .82, .4); add(new T.CapsuleGeometry(.03, exX * 2, 4, 8), sm, 0, ey + er * .55, eyeAt(0).z + .04).rotation.z = Math.PI / 2; }
@@ -1093,7 +1110,7 @@ function spriteURL(look, ex) {
 async function initSprites() {
   try {
     const T = await import(THREE_URL);
-    const size = lowPower ? 160 : 320;
+    const size = lowPower ? 352 : 480;
     const r = new T.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: 'low-power' });
     r.setPixelRatio(1); r.setSize(size, size, false);
     r.outputColorSpace = T.SRGBColorSpace; r.toneMapping = T.NeutralToneMapping ?? T.NoToneMapping; r.toneMappingExposure = 1.05;
@@ -2043,7 +2060,7 @@ function layoutWheel() {
   const n = Math.max(1, S.players.length);
   const avail = Math.min(wrap.clientWidth || 360, (wrap.clientHeight || 400) - 6, 640);
   const W = Math.max(210, avail);
-  const b = clamp(Math.floor((Math.PI * (W - 70)) / n * .62), 40, 64);
+  const b = clamp(Math.floor((Math.PI * (W - 70)) / n * .62), 40, Math.max(64, Math.round(W * .15)));
   const R = W / 2 - b * .62;
   wheel.style.setProperty('--W', W + 'px');
   wheel.style.setProperty('--b', b + 'px');
@@ -2503,7 +2520,7 @@ let toastTimer = null;
 function toast(html, opt = {}) {
   const root = $('#toast-root');
   clearTimeout(toastTimer);
-  root.innerHTML = `<div class="toast" role="status"><span>${html}</span>${opt.label ? `<button class="btn slim" data-act="${opt.act}">${ico('undo')}${opt.label}</button>` : ''}</div>`;
+  root.innerHTML = `<div class="toast" role="status"><span>${html}</span>${opt.label ? `<button class="btn slim" data-act="${opt.act}">${ico('undo')}${opt.label}</button>` : ''}<button class="toast-x" data-act="toastX" aria-label="Dismiss">${ico('x')}</button></div>`;
   toastTimer = setTimeout(() => {
     const t = root.firstElementChild; if (!t) return;
     t.classList.add('out'); setTimeout(() => { if (root.firstElementChild === t) root.innerHTML = ''; }, 260);
@@ -2621,6 +2638,7 @@ const H = {
   openAlerts: () => openSheet('Countdown alerts', sAlerts),
   openPicker: el => openPicker(el.dataset.mode),
   noop: () => {},
+  toastX: () => { clearTimeout(toastTimer); $('#toast-root').innerHTML = ''; },
   readyAll: el => { ac(); sfx.chime(); myPlayers(S).forEach(p => dispatch({ type: 'ready', pid: p.id, v: el.dataset.v === '1' })); },
   openCur: () => { const pid = S?.turn?.pid; if (pid) H.openPlayer({ dataset: { pid } }); },
   power: el => { powerPref = el.dataset.v; store.set('turnip:power', powerPref); applyPower(); renderSheet(); render(); },
@@ -2743,6 +2761,27 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.da
 document.addEventListener('input', e => {
   if (e.target.id === 'ed-color' && draft) { draft.look.color = e.target.value.toLowerCase(); const pv = $('.sheet .ed-prev'); if (pv) pv.innerHTML = blob({ id: 'draft', look: draft.look }, '', 'edc'); }
   if (e.target.id === 'ed-name' && draft) draft.name = e.target.value; if (e.target.id === 'f-code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
+
+/* swipe a sheet down to close it */
+let sheetDrag = null;
+document.addEventListener('pointerdown', e => {
+  const top = e.target.closest('.sheet-top'); if (!top || e.target.closest('button')) return;
+  sheetDrag = { y0: e.clientY, el: top.parentElement, id: e.pointerId, dy: 0 };
+  sheetDrag.el.classList.add('drag');
+});
+document.addEventListener('pointermove', e => {
+  const d = sheetDrag; if (!d || e.pointerId !== d.id) return;
+  d.dy = Math.max(0, e.clientY - d.y0);
+  d.el.style.transform = `translateY(${d.dy}px)`;
+});
+const endSheetDrag = e => {
+  const d = sheetDrag; if (!d || (e && e.pointerId !== d.id)) return;
+  sheetDrag = null; d.el.classList.remove('drag'); d.el.style.transform = '';
+  if (d.dy > 90) closeSheet();
+};
+document.addEventListener('pointerup', endSheetDrag);
+document.addEventListener('pointercancel', endSheetDrag);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
 
 /* drag to reorder */
 let dragJustEnded = false;
