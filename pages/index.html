@@ -369,6 +369,77 @@ button.lim-val:active { background: #f1e8d8; }
 .pchip.expired { background: #ffd9d2; } .pchip.skipped { background: #dde8f5; } .pchip.late { background: #ffefc2; }
 .hist-h { font-weight: 800; color: var(--ink2); font-size: 14px; padding: 10px 2px 2px; display: flex; justify-content: space-between; }
 
+/* buddies */
+.ava-btn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: block; }
+.ava-btn:active { transform: scale(.92); }
+.bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 10px; }
+.bgrid.opt { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+.btile { appearance: none; border: 0; background: #fff; border-radius: 18px; padding: 10px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #ece1cd; cursor: pointer; position: relative; color: var(--ink); min-width: 0; }
+.btile .ava { width: 58px; height: 58px; }
+.btile .bn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 4px; }
+.btile.on { box-shadow: 0 0 0 3px var(--sun), 0 3px 0 #ece1cd; }
+.btile:active { transform: translateY(2px); }
+.me-tag { position: absolute; top: 5px; right: 6px; background: var(--ink); color: #fff; font-size: 11px; border-radius: 999px; padding: 0 7px; line-height: 1.6; }
+.plus-ava { display: grid !important; place-items: center; background: #f1e8d8; border-radius: 50%; color: var(--ink2); }
+.plus-ava svg { width: 26px; height: 26px; }
+.me-card { appearance: none; display: flex; align-items: center; gap: 12px; background: var(--paper); border: 0; border-radius: 22px; padding: 8px 16px 8px 10px; box-shadow: 0 4px 0 var(--lip), 0 18px 26px -18px rgba(29,53,87,.6); text-align: left; width: 100%; cursor: pointer; color: var(--ink); }
+.me-card .ava { width: 58px; height: 58px; flex: none; }
+.me-card .plus-ava { width: 58px; height: 58px; }
+.me-txt b { display: block; font-size: 19px; line-height: 1.15; }
+.me-txt small { display: block; color: var(--ink2); font-weight: 600; font-size: 14px; }
+.ed-prev { width: 150px; height: 150px; margin: 8px auto 4px; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-7px) rotate(-2deg); } }
+.tabs { justify-content: center; }
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 4px 0; }
+.swatch { appearance: none; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), 0 3px 0 rgba(29,53,87,.15); position: relative; overflow: hidden; }
+.swatch.on { outline: 4px solid var(--ink); outline-offset: 3px; }
+.swatch.custom { background: conic-gradient(#ff6b4a, #ffc23d, #3fb85a, #3fa3ec, #ff86b6, #ff6b4a); }
+.swatch.custom input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+/* landscape side panel */
+.col { display: contents; }
+.side { display: none; }
+.srow { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 5px 10px 5px 5px; box-shadow: 0 3px 0 #ece1cd; cursor: pointer; }
+.srow + .srow { margin-top: 8px; }
+.srow.on { box-shadow: 0 0 0 3px var(--sun), 0 3px 0 #ece1cd; }
+.srow .ava { width: 40px; height: 40px; flex: none; }
+.srow .sn { flex: 1; min-width: 0; }
+.srow .sn b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow .sn small { color: var(--ink2); font-weight: 600; font-size: 13px; }
+.srow .st { text-align: right; font-weight: 800; font-size: 15px; white-space: nowrap; }
+.srow .st small { display: block; color: var(--ink2); font-weight: 600; font-size: 12px; }
+
+@media (min-width: 700px) {
+  #app { max-width: 620px; }
+  .sheet { max-width: 600px; }
+  .bgrid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+}
+@media (orientation: landscape) and (min-width: 620px) {
+  #app.scr-game { height: 100dvh; min-height: 0; overflow: hidden; max-width: 1200px; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .game { flex: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); grid-template-rows: auto auto minmax(0, 1fr) auto; column-gap: 24px; height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px); min-height: 0; }
+  .game > .bar, #g-banner { grid-column: 1 / -1; }
+  .wheel-wrap { grid-column: 1; grid-row: 3 / 5; position: relative; min-height: 0; }
+  .wheel-wrap .wheel { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+  .col { display: flex; flex-direction: column; grid-column: 2; grid-row: 3; min-height: 0; gap: 10px; }
+  .now { text-align: left; }
+  .mini { justify-content: flex-start; }
+  .side { display: block; overflow-y: auto; min-height: 0; padding: 4px 4px 8px; flex: 1; }
+  .game .dock { grid-column: 2; grid-row: 4; position: static; padding-top: 10px; }
+  .btn.huge { min-height: 72px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .now-name { font-size: 26px; }
+  .btn.huge { min-height: 60px; font-size: 22px; }
+  .dock { gap: 10px; }
+  .dock-row .btn { min-height: 44px; }
+}
+
+.seat.away .blob { opacity: .38; filter: grayscale(.7); }
+.seat.away .seat-name { opacity: .6; text-decoration: line-through; }
+.srow.away { opacity: .55; }
+.srow .sn small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.k-away { background: var(--ink2) !important; } .k-net { background: #b9c6d8 !important; }
+
 /* alerts */
 .tog { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 2px; border-bottom: 2px dashed #eee3d1; font-weight: 800; font-size: 17px; }
 .tog:last-child { border-bottom: 0; }
@@ -413,9 +484,7 @@ button.lim-val:active { background: #f1e8d8; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
 }
-@media (min-width: 700px) {
-  body::after { content: 'Turnip is made for phones. It works here, but it is happier in a pocket.'; position: fixed; left: 0; right: 0; top: 10px; text-align: center; font-weight: 700; color: var(--ink2); z-index: 0; }
-}
+
 </style>
 </head>
 <body>
@@ -498,30 +567,123 @@ const ICONS = {
 const ico = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
 const BODIES = [
-  ['M50 8C77 8 91 31 91 58C91 81 80 92 50 92C20 92 9 81 9 58C9 31 23 8 50 8Z', 46],
-  ['M50 9C76 9 93 28 93 52C93 77 75 93 50 93C25 93 7 77 7 52C7 28 24 9 50 9Z', 46],
-  ['M50 3C71 3 83 19 83 46L83 71C83 87 70 95 50 95C30 95 17 87 17 71L17 46C17 19 29 3 50 3Z', 40],
-  ['M50 22C81 22 95 40 95 63C95 83 80 93 50 93C20 93 5 83 5 63C5 40 19 22 50 22Z', 55],
+  ['M50 8C77 8 91 31 91 58C91 81 80 92 50 92C20 92 9 81 9 58C9 31 23 8 50 8Z', 46, 8],
+  ['M50 9C76 9 93 28 93 52C93 77 75 93 50 93C25 93 7 77 7 52C7 28 24 9 50 9Z', 46, 9],
+  ['M50 3C71 3 83 19 83 46L83 71C83 87 70 95 50 95C30 95 17 87 17 71L17 46C17 19 29 3 50 3Z', 40, 3],
+  ['M50 22C81 22 95 40 95 63C95 83 80 93 50 93C20 93 5 83 5 63C5 40 19 22 50 22Z', 55, 22],
+  ['M50 10C81 10 90 19 90 50C90 82 81 92 50 92C19 92 10 82 10 50C10 19 19 10 50 10Z', 46, 10],
+  ['M50 14C64 14 70 26 72 40C86 50 92 62 90 74C88 88 72 94 50 94C28 94 12 88 10 74C8 62 14 50 28 40C30 26 36 14 50 14Z', 52, 14],
 ];
+const LOOK_OPTS = { body: 6, eyes: 6, mouth: 6, hat: 8, extra: 6 };
+const LOOK_NAMES = {
+  body: ['Gumdrop', 'Ball', 'Bean', 'Pudding', 'Block', 'Pear'],
+  eyes: ['Bright', 'Googly', 'Sleepy', 'Happy', 'Cyclops', 'Beady'],
+  mouth: ['Smile', 'Grin', 'Cat', 'Blep', 'Smirk', 'Ooh'],
+  hat: ['None', 'Sprout', 'Party hat', 'Beanie', 'Bow', 'Crown', 'Antennae', 'Top hat'],
+  extra: ['None', 'Glasses', 'Shades', 'Mustache', 'Freckles', 'Big blush'],
+};
+const PALETTE = ['#ff6b4a', '#ff9a3c', '#ffc23d', '#a6d93f', '#3fb85a', '#22b8a8', '#7ab8ff', '#3fa3ec', '#ff86b6', '#e85d8a', '#b07a52', '#f4e3c8', '#8c8fa6', '#5b5f73'];
+function cleanLook(l = {}) {
+  const n = (v, k) => clamp(Math.floor(+v || 0), 0, LOOK_OPTS[k] - 1);
+  return { body: n(l.body, 'body'), eyes: n(l.eyes, 'eyes'), mouth: n(l.mouth, 'mouth'), hat: n(l.hat, 'hat'), extra: n(l.extra, 'extra'), color: /^#[0-9a-f]{6}$/i.test(l.color || '') ? l.color.toLowerCase() : '#ff6b4a' };
+}
+const lookOf = p => p.look || { body: p.shape || 0, eyes: p.eyes || 0, mouth: 0, hat: 0, extra: 0, color: p.color || '#ff6b4a' };
+const INK = '#1d2440';
+function hatSVG(h, t, c) {
+  switch (h) {
+    case 1: return `<path d="M50 ${t + 2}C46 ${t - 10} 36 ${t - 18} 30 ${t - 14}C28 ${t - 8} 40 ${t - 2} 50 ${t + 2}Z" fill="#3fb85a"/><path d="M50 ${t + 2}C54 ${t - 12} 64 ${t - 20} 70 ${t - 15}C72 ${t - 8} 60 ${t - 2} 50 ${t + 2}Z" fill="#5ccf6e"/><path d="M50 ${t + 3}V${t - 4}" stroke="#2c8a40" stroke-width="3" stroke-linecap="round"/>`;
+    case 2: return `<path d="M36 ${t + 6}L50 ${t - 28}L64 ${t + 6}Z" fill="#ff86b6"/><path d="M41.5 ${t - 7}L58.5 ${t - 7}M45.5 ${t - 17}L54.5 ${t - 17}" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="50" cy="${t - 29}" r="5" fill="#ffc23d"/>`;
+    case 3: return `<path d="M22 ${t + 16}C22 ${t - 14} 78 ${t - 14} 78 ${t + 16}Z" fill="#3fa3ec"/><rect x="20" y="${t + 10}" width="60" height="10" rx="5" fill="#2278bf"/><circle cx="50" cy="${t - 8}" r="6" fill="#fff"/>`;
+    case 4: return `<g transform="translate(70 ${t + 10}) rotate(18)"><path d="M0 0L-13 -9V9Z M0 0L13 -9V9Z" fill="#e8452f"/><circle r="4.2" fill="#b52d1a"/></g>`;
+    case 5: return `<path d="M33 ${t + 6}L31 ${t - 14}L41 ${t - 4}L50 ${t - 18}L59 ${t - 4}L69 ${t - 14}L67 ${t + 6}Z" fill="#ffc23d" stroke="#e0950f" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="${t - 5}" r="2.6" fill="#e8452f"/>`;
+    case 6: return `<path d="M42 ${t + 4}Q38 ${t - 10} 30 ${t - 18}M58 ${t + 4}Q62 ${t - 10} 70 ${t - 18}" fill="none" stroke="${shade(c, -.35)}" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="${t - 19}" r="5" fill="#ffc23d"/><circle cx="70" cy="${t - 19}" r="5" fill="#ffc23d"/>`;
+    case 7: return `<rect x="34" y="${t - 22}" width="32" height="26" rx="4" fill="#2a2f45"/><rect x="34" y="${t - 4}" width="32" height="6" fill="#e8452f"/><rect x="24" y="${t + 2}" width="52" height="7" rx="3.5" fill="#2a2f45"/>`;
+  }
+  return '';
+}
+function eyesSVG(e, ey, c) {
+  const L = 37, Rr = 63;
+  const pair = (er, pr, lid) => `<circle cx="${L}" cy="${ey}" r="${er}" fill="#fff"/><circle cx="${Rr}" cy="${ey}" r="${er}" fill="#fff"/><circle cx="${L + 1.5}" cy="${ey + 1.5}" r="${pr}" fill="${INK}"/><circle cx="${Rr + 1.5}" cy="${ey + 1.5}" r="${pr}" fill="${INK}"/><circle cx="${L + 3}" cy="${ey - 1}" r="1.6" fill="#fff"/><circle cx="${Rr + 3}" cy="${ey - 1}" r="1.6" fill="#fff"/>${lid ? `<path d="M${L - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z M${Rr - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z" fill="${shade(c, -.12)}"/>` : ''}`;
+  switch (e) {
+    case 1: return pair(11, 5.5);
+    case 2: return pair(8.5, 4.4, true);
+    case 3: return `<path d="M${L - 7} ${ey + 3}Q${L} ${ey - 7} ${L + 7} ${ey + 3}M${Rr - 7} ${ey + 3}Q${Rr} ${ey - 7} ${Rr + 7} ${ey + 3}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>`;
+    case 4: return `<circle cx="50" cy="${ey}" r="14" fill="#fff"/><circle cx="51.5" cy="${ey + 2}" r="7" fill="${INK}"/><circle cx="54" cy="${ey - 1.5}" r="2.4" fill="#fff"/>`;
+    case 5: return `<circle cx="${L + 1}" cy="${ey}" r="3.8" fill="${INK}"/><circle cx="${Rr - 1}" cy="${ey}" r="3.8" fill="${INK}"/>`;
+  }
+  return pair(8.5, 4.4);
+}
+function idleMouth(m, my) {
+  const st = `fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"`;
+  switch (m) {
+    case 1: return `<path d="M40 ${my - 4}Q50 ${my + 10} 60 ${my - 4}Z" fill="${INK}"/><path d="M43 ${my - 3}H57V${my}Q50 ${my + 2} 43 ${my}Z" fill="#fff"/>`;
+    case 2: return `<path d="M41 ${my - 2}q4.5 5 9 0q4.5 5 9 0" ${st}/>`;
+    case 3: return `<path d="M42 ${my - 3}Q50 ${my + 5} 58 ${my - 3}" ${st}/><path d="M50 ${my + 1}h6v3a3 3 0 0 1-6 0Z" fill="#ff7a96"/>`;
+    case 4: return `<path d="M43 ${my}Q52 ${my + 3} 58 ${my - 4}" ${st}/>`;
+    case 5: return `<ellipse cx="50" cy="${my}" rx="4" ry="4.6" fill="${INK}"/>`;
+  }
+  return `<path d="M42 ${my - 3}Q50 ${my + 5} 58 ${my - 3}" ${st}/>`;
+}
+function extraSVG(x, ey) {
+  const L = 37, Rr = 63;
+  switch (x) {
+    case 1: return `<g fill="none" stroke="${INK}" stroke-width="2.6"><circle cx="${L}" cy="${ey}" r="11.5"/><circle cx="${Rr}" cy="${ey}" r="11.5"/><path d="M48.5 ${ey - 1}Q50 ${ey - 3} 51.5 ${ey - 1}"/></g>`;
+    case 2: return `<path d="M24 ${ey - 8}H76V${ey - 2}Q74 ${ey + 10} 62 ${ey + 10}Q53 ${ey + 10} 52 ${ey}H48Q47 ${ey + 10} 38 ${ey + 10}Q26 ${ey + 10} 24 ${ey - 2}Z" fill="#20243a"/><path d="M30 ${ey - 4}L36 ${ey - 4}M56 ${ey - 4}L62 ${ey - 4}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>`;
+    case 3: return `<path d="M50 ${ey + 15}C44 ${ey + 11} 34 ${ey + 12} 33 ${ey + 18}C38 ${ey + 17} 44 ${ey + 20} 50 ${ey + 17}C56 ${ey + 20} 62 ${ey + 17} 67 ${ey + 18}C66 ${ey + 12} 56 ${ey + 11} 50 ${ey + 15}Z" fill="#5a3a26"/>`;
+    case 4: return `<g fill="#b0603a" opacity=".55">${[[24, 12], [29, 16], [22, 18], [76, 12], [71, 16], [78, 18]].map(([cx, d]) => `<circle cx="${cx}" cy="${ey + d}" r="1.7"/>`).join('')}</g>`;
+  }
+  return '';
+}
 function blobSVG(p, key = '') {
-  const [d, ey] = BODIES[p.shape % BODIES.length];
-  const g = `g${p.id}${key}`, big = p.eyes === 1, er = big ? 11 : 8.5, pr = big ? 5.5 : 4.4;
-  const lid = p.eyes === 2 ? `<path d="M${50 - 13 - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z M${50 + 13 - er} ${ey} a${er} ${er} 0 0 1 ${er * 2} 0Z" fill="${shade(p.color, -.12)}"/>` : '';
-  const my = ey + 21;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${g}" cx="34%" cy="26%" r="80%"><stop offset="0" stop-color="${shade(p.color, .45)}"/><stop offset=".5" stop-color="${p.color}"/><stop offset="1" stop-color="${shade(p.color, -.32)}"/></radialGradient></defs>
+  const k = lookOf(p), c = k.color;
+  const [d, ey, top] = BODIES[k.body % BODIES.length];
+  const g = `g${p.id || 'x'}${key}`, my = ey + 21;
+  const blush = k.extra === 5 ? 10 : 7;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${g}" cx="34%" cy="26%" r="80%"><stop offset="0" stop-color="${shade(c, .45)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c, -.32)}"/></radialGradient></defs>
   <path d="${d}" fill="url(#${g})"/>
-  <ellipse cx="33" cy="${ey - 20}" rx="11" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 33 ${ey - 20})"/>
-  <ellipse cx="27" cy="${ey + 14}" rx="7" ry="4.5" fill="#ff5c8a" opacity=".32"/><ellipse cx="73" cy="${ey + 14}" rx="7" ry="4.5" fill="#ff5c8a" opacity=".32"/>
-  <g class="eyes"><circle cx="37" cy="${ey}" r="${er}" fill="#fff"/><circle cx="63" cy="${ey}" r="${er}" fill="#fff"/>
-  <circle cx="${38.5}" cy="${ey + 1.5}" r="${pr}" fill="#1d2440"/><circle cx="${64.5}" cy="${ey + 1.5}" r="${pr}" fill="#1d2440"/>
-  <circle cx="${40}" cy="${ey - 1}" r="1.6" fill="#fff"/><circle cx="${66}" cy="${ey - 1}" r="1.6" fill="#fff"/>${lid}</g>
-  <path class="mo mo-smile" d="M42 ${my - 3} Q50 ${my + 5} 58 ${my - 3}" fill="none" stroke="#1d2440" stroke-width="3.6" stroke-linecap="round"/>
-  <g class="mo mo-open"><ellipse cx="50" cy="${my}" rx="7" ry="6.5" fill="#1d2440"/><ellipse cx="50" cy="${my + 3}" rx="4" ry="2.6" fill="#ff7a96"/></g>
-  <path class="mo mo-worry" d="M40 ${my + 1} q5 -5 10 0 t10 0" fill="none" stroke="#1d2440" stroke-width="3.4" stroke-linecap="round"/>
-  <path class="mo mo-flat" d="M41 ${my} h18" stroke="#1d2440" stroke-width="3.6" stroke-linecap="round"/>
+  <ellipse cx="33" cy="${Math.max(top + 9, ey - 20)}" rx="11" ry="6" fill="#fff" opacity=".45" transform="rotate(-24 33 ${Math.max(top + 9, ey - 20)})"/>
+  <ellipse cx="26" cy="${ey + 14}" rx="${blush}" ry="${blush * .64}" fill="#ff5c8a" opacity="${k.extra === 5 ? .5 : .32}"/><ellipse cx="74" cy="${ey + 14}" rx="${blush}" ry="${blush * .64}" fill="#ff5c8a" opacity="${k.extra === 5 ? .5 : .32}"/>
+  <g class="eyes">${eyesSVG(k.eyes, ey, c)}</g>
+  ${extraSVG(k.extra, ey)}
+  <g class="mo mo-smile">${idleMouth(k.mouth, my)}</g>
+  <g class="mo mo-open"><ellipse cx="50" cy="${my}" rx="7" ry="6.5" fill="${INK}"/><ellipse cx="50" cy="${my + 3}" rx="4" ry="2.6" fill="#ff7a96"/></g>
+  <path class="mo mo-worry" d="M40 ${my + 1} q5 -5 10 0 t10 0" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>
+  <path class="mo mo-flat" d="M41 ${my} h18" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>
+  ${hatSVG(k.hat, top, c)}
   <path class="sweat" d="M84 ${ey - 24} q6 9 0 13 q-6 -4 0 -13Z" fill="#8fd6ff"/></svg>`;
 }
-const blob = (p, cls = '', key = '') => `<div class="blob ${cls}" style="--bd:${(p.shape * 1.3 + p.eyes * .7) % 5}s">${blobSVG(p, key)}</div>`;
+const blob = (p, cls = '', key = '') => { const k = lookOf(p); return `<div class="blob ${cls}" style="--bd:${(k.body * 1.3 + k.eyes * .7) % 5}s">${blobSVG(p, key)}</div>`; };
+
+const PREMADE = [
+  ['Pip', { body: 0, color: '#ff6b4a', eyes: 0, mouth: 0, hat: 1, extra: 0 }],
+  ['Mochi', { body: 1, color: '#ff86b6', eyes: 3, mouth: 2, hat: 0, extra: 5 }],
+  ['Gus', { body: 3, color: '#b07a52', eyes: 5, mouth: 4, hat: 7, extra: 3 }],
+  ['Wren', { body: 2, color: '#7ab8ff', eyes: 1, mouth: 5, hat: 6, extra: 0 }],
+  ['Biscuit', { body: 4, color: '#ffc23d', eyes: 0, mouth: 1, hat: 3, extra: 4 }],
+  ['Nori', { body: 5, color: '#22b8a8', eyes: 2, mouth: 0, hat: 0, extra: 1 }],
+  ['Tater', { body: 3, color: '#f4e3c8', eyes: 4, mouth: 3, hat: 0, extra: 0 }],
+  ['Juniper', { body: 0, color: '#3fb85a', eyes: 3, mouth: 0, hat: 4, extra: 4 }],
+  ['Ziggy', { body: 1, color: '#e85d8a', eyes: 1, mouth: 1, hat: 2, extra: 0 }],
+  ['Duke', { body: 4, color: '#5b5f73', eyes: 0, mouth: 4, hat: 5, extra: 2 }],
+  ['Fig', { body: 5, color: '#ff9a3c', eyes: 5, mouth: 2, hat: 1, extra: 3 }],
+  ['Pebble', { body: 2, color: '#8c8fa6', eyes: 2, mouth: 5, hat: 3, extra: 1 }],
+].map(([name, look], i) => ({ id: 'pm' + i, name, look: cleanLook(look), premade: true }));
+const myBuddies = () => (store.get('turnip:buddies', []) || []).map(b => ({ ...b, look: cleanLook(b.look) }));
+const allBuddies = () => [...myBuddies(), ...PREMADE];
+const buddyById = id => allBuddies().find(b => b.id === id);
+const meBuddy = () => buddyById(store.get('turnip:me', ''));
+function saveBuddy(b) {
+  const list = myBuddies(), i = list.findIndex(x => x.id === b.id);
+  const rec = { id: b.id, name: String(b.name || 'Buddy').trim().slice(0, 20) || 'Buddy', look: cleanLook(b.look), updated: Date.now() };
+  if (i >= 0) list[i] = rec; else list.unshift(rec);
+  store.set('turnip:buddies', list);
+  return rec;
+}
+function deleteBuddy(id) {
+  store.set('turnip:buddies', myBuddies().filter(b => b.id !== id));
+  if (store.get('turnip:me') === id) store.del('turnip:me');
+}
+const randomLook = () => cleanLook({ body: rnd(1, '012345'), eyes: rnd(1, '012345'), mouth: rnd(1, '012345'), hat: rnd(1, '01234567'), extra: rnd(1, '0012345'), color: PALETTE[crypto.getRandomValues(new Uint8Array(1))[0] % PALETTE.length] });
 
 const TURNIP = `<svg viewBox="0 0 120 140" aria-hidden="true"><defs>
 <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e03f7c"/><stop offset=".42" stop-color="#f27fae"/><stop offset=".62" stop-color="#fff1e6"/><stop offset="1" stop-color="#f3dcc6"/></linearGradient>
@@ -565,7 +727,7 @@ function mkPlayer(s, name) {
   const used = new Set(s.players.map(p => p.color));
   const color = COLORS.find(c => !used.has(c)) || COLORS[s.players.length % COLORS.length];
   const i = s.players.length + Object.keys(s.claims).length;
-  return { id: rnd(6), name, color, shape: (s.players.length * 3 + 1) % 4, eyes: (i * 2 + s.players.length) % 3 };
+  return { id: rnd(6), name, color, look: cleanLook({ color, body: (s.players.length * 3 + 1) % 6, eyes: (i * 2 + s.players.length) % 4, mouth: i % 3 }) };
 }
 const P = (s, id) => s.players.find(p => p.id === id);
 const nameOf = (s, id) => P(s, id)?.name ?? 'Someone';
@@ -589,6 +751,8 @@ function allowed(s, a, cid) {
   const active = s.turn && s.claims[s.turn.pid] === cid;
   switch (a.type) {
     case 'add': return a.claim === cid;
+    case 'look': return s.claims[a.pid] === cid;
+    case 'away': return s.claims[a.pid] === cid;
     case 'claim': return true;
     case 'unclaim': return s.claims[a.pid] === cid;
     case 'rename': return s.claims[a.pid] === cid;
@@ -615,14 +779,18 @@ function clocks(s, t = now()) {
 }
 const binding = (s, t) => clocks(s, t).reduce((m, c) => (!m || c.rem < m.rem ? c : m), null);
 function nextInfo(s, pid) {
-  const n = s.players.length; if (!n) return null;
+  const n = s.players.length; if (!n || s.players.every(p => p.away)) return null;
   const i = s.players.findIndex(p => p.id === pid);
-  const cand = s.players[(i + 1) % n];
   const starterId = s.roundStarter ?? s.players[0].id;
-  if (n > 1 && cand.id !== starterId) return { pid: cand.id, newRound: false };
-  let starter = s.players[0];
-  if (s.rotate) { const si = s.players.findIndex(p => p.id === starterId); starter = s.players[((si < 0 ? 0 : si) + 1) % n]; }
-  return { pid: starter.id, newRound: true };
+  for (let k = 1; k < n; k++) {
+    const c = s.players[(i + k + n) % n];
+    if (c.id === starterId) break;
+    if (!c.away) return { pid: c.id, newRound: false };
+  }
+  let si = s.players.findIndex(p => p.id === starterId); if (si < 0) si = 0;
+  const base = s.rotate ? si + 1 : 0;
+  for (let k = 0; k < n; k++) { const c = s.players[(base + k) % n]; if (!c.away) return { pid: c.id, newRound: true }; }
+  return null;
 }
 function upcoming(s, count) {
   const out = []; let pid = s.turn?.pid, round = s.round;
@@ -644,6 +812,7 @@ function apply(s, a, cid) {
       const name = String(a.name || '').trim().slice(0, 20);
       if (!name || s.players.length >= 16) return false;
       const p = mkPlayer(s, name);
+      if (a.look) { p.look = cleanLook(a.look); p.color = p.look.color; }
       s.players.push(p);
       if (a.claim) s.claims[p.id] = a.claim;
       if (s.bank) s.banks[p.id] = s.bank * 1000;
@@ -668,6 +837,35 @@ function apply(s, a, cid) {
           startTurn(s, info.pid, t, L);
         }
       }
+      return true;
+    }
+    case 'away': {
+      const p = P(s, a.pid); if (!p || !!p.away === !!a.away) return false;
+      const self = s.claims[a.pid] === cid && s.mode !== 'solo';
+      if (a.away) {
+        const wasActive = running() && s.turn?.pid === p.id;
+        const info = wasActive ? nextInfo({ ...s, players: s.players.map(x => x.id === p.id ? { ...x, away: true } : x) }, p.id) : null;
+        if (wasActive) closeTurn(s, t, 'skipped', { by: self ? null : (by || null) });
+        p.away = true;
+        if (s.roundStarter === p.id && !wasActive) { /* keep seat order; nextInfo skips away starters */ }
+        L('away', self ? `${p.name} dropped out` : `${p.name} was dropped out${by ? ` by ${by}` : ''}`, { pid: p.id });
+        if (wasActive) {
+          if (!info) s.turn = null;
+          else { if (info.newRound) { if (endRound(s, t, L)) return true; s.roundStarter = info.pid; } startTurn(s, info.pid, t, L); }
+        }
+      } else {
+        p.away = false;
+        L('away', self || !by ? `${p.name} is back in` : `${p.name} was brought back by ${by}`, { pid: p.id });
+        if (running() && !s.turn) { s.roundStarter = s.roundStarter || p.id; startTurn(s, p.id, t, L); }
+      }
+      return true;
+    }
+    case 'look': {
+      const p = P(s, a.pid); if (!p) return false;
+      const nl = cleanLook(a.look);
+      if (JSON.stringify(nl) === JSON.stringify(lookOf(p))) return false;
+      p.look = nl; p.color = nl.color;
+      L('rename', `${p.name} got a new look`, { pid: p.id });
       return true;
     }
     case 'rename': {
@@ -977,6 +1175,7 @@ async function openNet(room) {
     },
     leave(peer) {
       const had = peers.delete(peer);
+      if (role === 'host' && had) setTimeout(netDiff, 1500);
       if (peer === hostPeer) { hostPeer = null; if (!hostGoneSince) hostGoneSince = Date.now(); }
       if (role === 'host' && had) broadcast();
       render();
@@ -984,7 +1183,7 @@ async function openNet(room) {
     msg(type, d, peer) {
       if (type === 'hi' && d?.cid) {
         peers.set(peer, d.cid);
-        if (role === 'host') broadcast();
+        if (role === 'host') { netDiff(); broadcast(); }
       } else if (type === 'act' && role === 'host' && d?.a) {
         if (d.cid) peers.set(peer, d.cid);
         commit(d.a, d.cid);
@@ -1002,7 +1201,23 @@ async function openNet(room) {
   }
   render();
 }
-function closeNet() { try { net?.close(); } catch {} net = null; peers = new Map(); hostPeer = null; }
+let lastOnline = null;
+function netDiff() {
+  if (role !== 'host' || !S) return;
+  const on = new Set([CID, ...peers.values()]);
+  if (lastOnline) {
+    const t = now(); let changed = false;
+    for (const p of S.players) {
+      const c = S.claims[p.id]; if (!c || c === CID) continue;
+      const was = lastOnline.has(c), is = on.has(c);
+      if (was !== is) { S.log.push({ t, kind: 'net', text: is ? `${p.name}'s phone reconnected` : `${p.name}'s phone disconnected`, pid: p.id }); changed = true; }
+    }
+    if (changed) { S.seq++; save(); }
+  }
+  lastOnline = on;
+  broadcast(); render();
+}
+function closeNet() { try { net?.close(); } catch {} net = null; peers = new Map(); hostPeer = null; lastOnline = null; }
 function receiveState(d, peer) {
   const inc = d.s;
   if (S && inc.id === S.id && inc.seq <= S.seq) {
@@ -1125,13 +1340,17 @@ const screenFor = () => {
   return view === 'join' ? 'join' : 'home';
 };
 
+function meCard() {
+  const me = meBuddy();
+  return `<button class="me-card" data-act="openPicker" data-mode="manage"><span class="ava">${me ? blob({ id: 'me', look: me.look }, '', 'h') : `<span class="plus-ava">${ico('plus')}</span>`}</span><span class="me-txt"><b>${me ? esc(me.name) : 'Make your buddy'}</b><small>${me ? 'Your buddy. Tap to change or make more' : 'A little character that follows you to every table'}</small></span></button>`;
+}
 function vHome() {
   const g = store.get('turnip:game'), c = store.get('turnip:client');
   let resume = '';
   if (g?.s && g.s.status !== 'over') {
     const s = g.s, what = s.title || (s.players.length ? s.players.map(p => p.name).slice(0, 3).join(', ') : 'Your last table');
     const where = s.status === 'setup' ? 'Still setting up' : `Round ${s.round}, ${nameOf(s, s.turn?.pid)} was up`;
-    resume = `<div class="panel resume"><div class="what"><b>${esc(what)}</b><span>${esc(where)}</span></div><button class="icon ghost" data-act="toss" aria-label="Forget this game">${ico('x')}</button><button class="btn leaf slim" data-act="resume">Resume</button></div>`;
+    resume = `<div class="panel resume"><div class="what"><b>${esc(what)}</b><span>${esc(where)}</span></div><button class="icon ghost" data-act="toss" aria-label="Forget this game">${ico('x')}</button><button class="btn leaf slim" data-act="resumeGame">Resume</button></div>`;
   } else if (c?.room && !SOLO_ONLY) {
     resume = `<div class="panel resume"><div class="what"><b>Table ${esc(c.room)}</b><span>You were sitting here</span></div><button class="icon ghost" data-act="tossClient" aria-label="Forget this table">${ico('x')}</button><button class="btn leaf slim" data-act="rejoin">Rejoin</button></div>`;
   }
@@ -1139,6 +1358,7 @@ function vHome() {
     <div class="hero"><div class="mascot">${TURNIP}</div>
       <h1 class="wordmark" aria-label="Turnip">${[...'Turnip'].map((ch, i) => `<span style="animation-delay:${i * 60}ms">${ch}</span>`).join('')}</h1>
       <p class="tag">Keeps the game moving when someone is still "thinking."</p></div>
+    ${meCard()}
     ${resume}
     <div class="stack">
       <button class="btn big" data-act="newSolo">Pass one phone<small>This phone runs the whole table</small></button>
@@ -1232,7 +1452,7 @@ function vSetup() {
   const host = S.mode === 'host';
   const rows = S.players.map(p => `<li class="row" data-pid="${p.id}">
     <span class="handle" data-drag aria-label="Drag to reorder">${ico('grip')}</span>
-    <span class="ava">${blob(p, '', 'r')}</span>
+    <button class="ava ava-btn" data-act="pickLook" data-pid="${p.id}" aria-label="Change ${esc(p.name)}'s look">${blob(p, '', 'r')}</button>
     <span class="nm"><input class="nm-in" id="rn-${p.id}" value="${esc(p.name)}" data-rename="${p.id}" maxlength="20" aria-label="Name">${claimTag(p)}</span>
     ${host && !S.claims[p.id] ? `<button class="chip" data-act="claim" data-pid="${p.id}">That's me</button>` : ''}
     ${host && S.claims[p.id] === CID ? `<button class="chip" data-act="unclaim" data-pid="${p.id}">Not me</button>` : ''}
@@ -1243,6 +1463,7 @@ function vSetup() {
   <div class="panel"><div class="panel-head"><h2>Who's playing</h2>${S.players.length > 1 ? `<button class="chip" data-act="shuffle">${ico('shuffle')}Shuffle</button>` : ''}</div>
     ${rows ? `<ol class="roster">${rows}</ol>` : `<div class="empty-roster">Add everyone at the table. The first name goes first.</div>`}
     <form class="add" data-form="add"><input class="field" id="f-add" data-draft placeholder="Add a name" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add player">${ico('plus')}</button></form>
+    <button class="chip alert-chip" data-act="openPicker" data-mode="add">${ico('plus')}Add from buddies</button>
     ${S.players.length > 1 ? `<p class="hint">Drag the handle to change who goes when. Tap a name to fix it.${host ? ' Friends can also add themselves when they join.' : ''}</p>` : ''}
   </div>
   <div class="panel"><h2 style="margin-bottom:10px">What are we playing?</h2><input class="field" id="f-title" data-title value="${esc(S.title)}" placeholder="Optional" maxlength="40" autocomplete="off"></div>
@@ -1272,13 +1493,14 @@ function vLobby() {
   const rows = S.players.map(p => {
     const c = S.claims[p.id];
     const btn = c === CID ? `<button class="chip" data-act="unclaim" data-pid="${p.id}">Not me</button>` : c ? '' : `<button class="chip" data-act="claim" data-pid="${p.id}">That's me</button>`;
-    return `<li class="row" data-pid="${p.id}"><span class="ava" style="margin-left:6px">${blob(p, '', 'l')}</span><span class="nm">${c === CID ? `<input class="nm-in" id="rn-${p.id}" value="${esc(p.name)}" data-rename="${p.id}" maxlength="20" aria-label="Your name">` : `<span class="nm-in">${esc(p.name)}</span>`}${claimTag(p)}</span>${btn}</li>`;
+    return `<li class="row" data-pid="${p.id}">${c === CID ? `<button class="ava ava-btn" style="margin-left:6px" data-act="pickLook" data-pid="${p.id}" aria-label="Change your look">${blob(p, '', 'l')}</button>` : `<span class="ava" style="margin-left:6px">${blob(p, '', 'l')}</span>`}<span class="nm">${c === CID ? `<input class="nm-in" id="rn-${p.id}" value="${esc(p.name)}" data-rename="${p.id}" maxlength="20" aria-label="Your name">` : `<span class="nm-in">${esc(p.name)}</span>`}${claimTag(p)}</span>${btn}</li>`;
   }).join('');
   return `<header class="bar"><button class="icon" data-act="home" aria-label="Leave table">${ico('back')}</button><div class="bar-title">${esc(S.title || 'Table ' + S.room)}</div><span class="bar-spacer"></span></header>
   ${hostBanner()}
   <div class="panel"><h2 style="margin-bottom:10px">${mine.length ? `You're ${esc(mine.map(p => p.name).join(' & '))}` : 'Which one are you?'}</h2>
     ${rows ? `<ol class="roster">${rows}</ol>` : `<div class="empty-roster">Nobody's at the table yet. Add yourself below.</div>`}
-    <form class="add" data-form="addSelf"><input class="field" id="f-self" data-draft placeholder="${mine.length ? 'Add another player on this phone' : 'Not listed? Add yourself'}" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add">${ico('plus')}</button></form></div>
+    <form class="add" data-form="addSelf"><input class="field" id="f-self" data-draft value="${mine.length ? '' : esc(meBuddy()?.name || '')}" placeholder="${mine.length ? 'Add another player on this phone' : 'Not listed? Add yourself'}" maxlength="20" enterkeyhint="done" autocomplete="off"><button class="btn leaf" aria-label="Add">${ico('plus')}</button></form>
+    <button class="chip alert-chip" data-act="openPicker" data-mode="addSelf">${ico('plus')}${mine.length ? 'Add another buddy on this phone' : 'Join as one of your buddies'}</button></div>
   <div class="panel"><h2>${esc(clockSummary(S))}</h2><p class="hint" style="margin-top:4px">${esc(roundSummary(S))}. ${S.limit || S.bank || S.roundLimit ? (S.onExpire === 'pass' ? 'When time runs out, the turn moves on.' : 'When time runs out, the clock keeps counting into overtime.') : 'Take as long as you like. Everyone can see how long, though.'}</p>${S.limit || S.bank || S.roundLimit ? `<button class="chip alert-chip" data-act="openAlerts">${ico('bell')}${alertSummary()}</button>` : ''}</div>
   <div class="knock" style="margin-top:auto"><p>Waiting for the game master to start</p></div>`;
 }
@@ -1303,14 +1525,14 @@ function gameSkeleton() {
       <div class="dial" id="dial" data-act="dialTap"><svg class="ring" viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="45"/><circle class="prog" id="g-prog" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
         <div class="face"><div class="digits" id="g-digits"></div><div class="sub" id="g-sub"></div></div><div class="pause-tag">Paused</div></div>
     </div></div>
-    <div class="now"><div class="mini" id="g-mini"></div><div class="now-name" id="g-now"></div><div class="next" id="g-next"></div></div>
+    <div class="col"><div class="now"><div class="mini" id="g-mini"></div><div class="now-name" id="g-now"></div><div class="next" id="g-next"></div></div><div class="side" id="g-side"></div></div>
     <div class="dock" id="g-dock"></div></section>`;
 }
 function layoutWheel() {
   const wheel = $('#wheel'), wrap = $('#g-wrap'); if (!wheel || !wrap) return;
   const n = Math.max(1, S.players.length);
-  const avail = Math.min(wrap.clientWidth || 360, (wrap.clientHeight || 400) - 6, 430);
-  const W = Math.max(250, avail);
+  const avail = Math.min(wrap.clientWidth || 360, (wrap.clientHeight || 400) - 6, 640);
+  const W = Math.max(210, avail);
   const b = clamp(Math.floor((Math.PI * (W - 70)) / n * .62), 40, 64);
   const R = W / 2 - b * .62;
   wheel.style.setProperty('--W', W + 'px');
@@ -1324,7 +1546,7 @@ function updateGame() {
   const s = S, wheel = $('#wheel'); if (!wheel) return;
   $('#g-round').textContent = s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`;
   $('#g-title').textContent = s.title || (s.mode === 'solo' ? '' : `Table ${s.room}`);
-  $('#g-banner').innerHTML = hostBanner() || unclaimedBanner();
+  $('#g-banner').innerHTML = hostBanner() || unclaimedBanner() || offlineBanner();
   const pk = s.players.map(p => p.id).join(',');
   if (pk !== lastPlayersKey) { layoutWheel(); lastPlayersKey = pk; }
   const n = s.players.length, step = 360 / Math.max(1, n);
@@ -1337,13 +1559,16 @@ function updateGame() {
       el.className = 'seat'; el.dataset.act = 'openPlayer'; el.dataset.pid = p.id;
       el.style.setProperty('--a', i * step + 'deg');
       el.innerHTML = `<div class="seat-in">${blob(p, '', 'w')}<span class="live"></span><div class="seat-name"></div></div>`;
-      wheel.appendChild(el); seats.set(p.id, el); el._sig = p.color + p.shape + p.eyes;
+      wheel.appendChild(el); seats.set(p.id, el); el._sig = JSON.stringify(lookOf(p));
     }
+    const sig = JSON.stringify(lookOf(p));
+    if (el._sig !== sig) { el._sig = sig; const old = el.querySelector('.blob'); old.outerHTML = blob(p, '', 'w' + rnd(3)); }
     el.style.setProperty('--a', i * step + 'deg');
     const sn = el.querySelector('.seat-name'), bk = s.bank ? fmt(Math.max(0, bankOf(s, p.id)), true) : '';
     const want = esc(p.name) + (bk ? `<small data-bank="${p.id}">${bk}</small>` : '');
     if (sn._h !== want) { sn._h = want; sn.innerHTML = want; }
     el.classList.toggle('on', s.turn?.pid === p.id);
+    el.classList.toggle('away', !!p.away);
     const c = s.claims[p.id];
     el.classList.toggle('online', s.mode !== 'solo' && !!c && ((s.online || []).includes(c) || c === CID));
     el.setAttribute('aria-label', `${p.name}, open history`);
@@ -1367,9 +1592,29 @@ function updateGame() {
   } else if (s.rounds && s.round >= s.rounds && !up.length) $('#g-next').textContent = 'Last go of the game';
   else $('#g-next').textContent = up.length ? `Then round ${s.round + 1}` : '';
   $('#dial').classList.toggle('paused', s.status === 'paused');
+  const side = $('#g-side');
+  if (side && getComputedStyle(side).display !== 'none') side.innerHTML = sideHTML();
   $('#g-dock').innerHTML = dockHTML();
   events();
   tickFrame();
+}
+function sideHTML() {
+  const s = S;
+  const played = new Set(s.turns.filter(t => t.round === s.round).map(t => t.pid));
+  return s.players.map(p => {
+    const st = stats(s, p.id), on = s.turn?.pid === p.id;
+    const last = st.ts[st.ts.length - 1];
+    const status = p.away ? 'Sitting out' : on ? `Up now, <b data-live="side">${fmt(elapsed(s))}</b>` : played.has(p.id) ? `Done this round${last ? `, ${fmt(last.ms)}` : ''}` : 'Waiting';
+    const extra = s.bank ? `<small ${on ? `data-sbank="${bankOf(s, p.id)}"` : ''}>bank ${fmt(Math.max(0, bankOf(s, p.id) - (on ? elapsed(s) : 0)), true)}</small>` : `<small>${st.n} go${st.n === 1 ? '' : 'es'}</small>`;
+    return `<div class="srow ${on ? 'on' : ''} ${p.away ? 'away' : ''}" data-act="openPlayer" data-pid="${p.id}"><span class="ava">${blob(p, '', 'sd')}</span><div class="sn"><b>${esc(p.name)}</b><small>${status}${st.expired ? `, ${st.expired} expired` : ''}${st.skipped ? `, ${st.skipped} skipped` : ''}</small></div><div class="st" ${on ? `data-tot="${st.total}"` : ''}>${fmt(st.total + (on ? elapsed(s) : 0))}${extra}</div></div>`;
+  }).join('');
+}
+function offlineBanner() {
+  const s = S; if (role !== 'host' || !s.turn) return '';
+  const c = s.claims[s.turn.pid];
+  if (!c || c === CID || (s.online || []).includes(c)) return '';
+  const nm = esc(nameOf(s, s.turn.pid));
+  return `<div class="banner warn"><span>${nm}'s phone dropped off.</span><button class="btn slim paper" data-act="skip">Skip</button><button class="btn slim" data-act="awaySet" data-pid="${s.turn.pid}" data-v="1">Drop out</button></div>`;
 }
 function unclaimedBanner() {
   if (role !== 'client' || myPlayers(S).length) return '';
@@ -1377,7 +1622,14 @@ function unclaimedBanner() {
 }
 function dockHTML() {
   const s = S, cur = P(s, s.turn?.pid);
-  if (!cur) return isHost() ? `<button class="btn huge" data-act="openMenu">Add a player</button>` : '';
+  const mineAway = s.mode !== 'solo' ? myPlayers(s).filter(p => p.away) : [];
+  const back = mineAway.length ? `<button class="btn huge leaf" data-act="awaySet" data-pid="${mineAway[0].id}" data-v="0">Rejoin the game<small>${esc(mineAway[0].name)} is sitting out</small></button>` : '';
+  if (!cur) {
+    if (back) return back;
+    if (s.players.length && s.players.every(p => p.away)) return isHost() ? `<button class="btn huge" data-act="openMenu">Everyone is sitting out<small>Bring someone back from their card</small></button>` : '';
+    return isHost() ? `<button class="btn huge" data-act="openMenu">Add a player</button>` : '';
+  }
+  if (back && controllerOf(s, cur.id) !== CID) return back;
   const paused = s.status === 'paused';
   const imGM = isHost();
   const mineActive = s.mode === 'solo' || controllerOf(s, cur.id) === CID;
@@ -1585,14 +1837,17 @@ function sPlayer(pid) {
     else if (!c) phone = `<button class="btn paper slim" data-act="claim" data-pid="${pid}">${ico('phone')}That's me</button>`;
     else if (gm) phone = `<button class="btn paper slim" data-act="unclaim" data-pid="${pid}">${ico('phone')}Unlink their phone</button>`;
   }
+  const canAway = (gm || c === CID) && S.status !== 'setup' && S.status !== 'over';
+  const awayBtn = canAway ? (p.away ? `<button class="btn leaf slim" data-act="awaySet" data-pid="${pid}" data-v="0" data-close="1">${ico('play')}Rejoin the game</button>` : `<button class="btn paper slim" data-act="awaySet" data-pid="${pid}" data-v="1" data-close="1">${ico('pause')}Drop out</button>`) : '';
   const gmBtn = gm && !solo && c && c !== CID && c !== S.hostId ? `<button class="btn paper slim" data-act="gm" data-cid="${c}">${ico('crown')}Make game master</button>` : '';
-  return `<div class="who"><span class="ava">${blob(p, going && S.status === 'running' ? 'on' : '', 's')}</span>
+  return `<div class="who">${canRename ? `<button class="ava ava-btn" data-act="pickLook" data-pid="${pid}" aria-label="Change look">${blob(p, '', 's')}</button>` : `<span class="ava">${blob(p, going && S.status === 'running' ? 'on' : '', 's')}</span>`}
     <div style="flex:1;min-width:0">${canRename ? `<input class="nm-in" id="sp-${pid}" value="${esc(p.name)}" data-rename="${pid}" maxlength="20" aria-label="Name">` : `<div class="nm-in">${esc(p.name)}</div>`}
     <div class="hint" style="margin:0 4px">${going ? `Up now, <b data-live="el">${fmt(elapsed(S))}</b> so far` : st.n ? `Last go ${fmt(st.ts[st.ts.length - 1].ms)}` : 'Waiting for a first go'}${!solo && c ? (c === S.hostId ? ', game master' : '') : ''}</div></div></div>
   ${S.bank && S.status !== 'setup' ? `<div class="crow" style="border:0;padding-top:0"><div>Time bank<small>${S.bonus ? `Gets ${fmt(S.bonus * 1000)} back after each finished go` : 'No bonus per go'}</small></div><span class="chip on">${fmt(Math.max(0, bankOf(S, pid) - (going ? elapsed(S) : 0)), true)}</span></div>` : ''}
   <div class="stats"><div class="stat"><b>${st.n}</b><span>goes</span></div><div class="stat"><b>${fmt(st.total)}</b><span>total</span></div><div class="stat"><b>${fmt(st.avg)}</b><span>average</span></div><div class="stat"><b>${fmt(st.max)}</b><span>longest</span></div></div>
   ${st.n ? `<div class="tally">${['done', 'late', 'skipped', 'expired'].filter(o => st[o]).map(o => `<span class="badge ${OUT[o][1]}">${st[o]} ${OUT[o][0].toLowerCase()}</span>`).join('')}</div>` : ''}
-  ${gm || phone ? `<div class="ctrls">${gm ? `<button class="btn paper slim" data-act="move" data-pid="${pid}" data-to="${i - 1}" ${i === 0 ? 'disabled' : ''}>${ico('up')}Earlier</button><button class="btn paper slim" data-act="move" data-pid="${pid}" data-to="${i + 1}" ${i === S.players.length - 1 ? 'disabled' : ''}>${ico('down')}Later</button>` : ''}${phone}${gmBtn}${gm ? `<button class="btn paper slim" data-act="remove" data-pid="${pid}" data-close="1">${ico('trash')}Remove</button>` : ''}</div>` : ''}
+  ${p.away ? `<div class="banner warn"><span>${esc(p.name)} is sitting out. Turns skip them until they rejoin.</span></div>` : ''}
+  ${gm || phone || awayBtn ? `<div class="ctrls">${awayBtn}${gm ? `<button class="btn paper slim" data-act="move" data-pid="${pid}" data-to="${i - 1}" ${i === 0 ? 'disabled' : ''}>${ico('up')}Earlier</button><button class="btn paper slim" data-act="move" data-pid="${pid}" data-to="${i + 1}" ${i === S.players.length - 1 ? 'disabled' : ''}>${ico('down')}Later</button>` : ''}${phone}${gmBtn}${gm ? `<button class="btn paper slim" data-act="remove" data-pid="${pid}" data-close="1">${ico('trash')}Remove</button>` : ''}</div>` : ''}
   <div><h3 style="margin:6px 0 2px">History</h3>${hist ? `<ol class="hist">${going && S.status !== 'setup' ? `<li><span class="dur" data-live="el">${fmt(elapsed(S))}</span><span class="badge b-going">Going now</span><span class="when">Round ${S.round}</span></li>` : ''}${hist}</ol>` : `<p class="hint" style="margin-top:4px">${going ? 'First go is happening right now.' : 'No goes yet.'}</p>`}</div>`;
 }
 function sLog() {
@@ -1615,7 +1870,9 @@ function sMenu() {
     ${gm && !solo ? `<div><h3 style="margin:4px 0 8px">Game master</h3><p class="hint" style="margin:-4px 0 8px">The game master's phone keeps the clock and the log. Hand it to a phone that will stay awake.</p>${gmList}</div>` : ''}
     ${gm ? `<div>${limitPanel()}</div><div>${roundsPanel()}</div>` : ''}
     ${gm && running ? `<button class="btn tomato" data-act="end">${ico('flag')}${Date.now() - confirmEnd < 3000 ? 'Tap again to end the game' : 'End the game'}</button>` : ''}
+    ${multi() && running ? myPlayers(S).map(p => `<button class="btn paper" data-act="awaySet" data-pid="${p.id}" data-v="${p.away ? 0 : 1}" data-close="1">${ico(p.away ? 'play' : 'pause')}${p.away ? `Rejoin as ${esc(p.name)}` : `Drop out${myPlayers(S).length > 1 ? ` (${esc(p.name)})` : ''}`}</button>`).join('') : ''}
     <button class="btn paper" data-act="home">${role === 'client' ? 'Leave this table' : 'Back to the start'}</button>
+    ${role === 'client' ? '<p class="hint" style="text-align:center;margin-top:0">Leaving keeps your seat. Open the link again or tap Rejoin on the start screen to come back.</p>' : ''}
     ${role === 'client' ? `<p class="hint" style="text-align:center">${S.hostId === CID ? '' : `Game master: ${esc(deviceLabel(S, S.hostId))}`}</p>` : ''}
   </div>`;
 }
@@ -1635,6 +1892,64 @@ function sAlerts() {
     ${multiOn ? sw('who', alerts.who === 'all', "Alert on everyone's turns", "Off means only turns played on this phone") : ''}
   </div>
   <button class="btn sky" data-act="alertTest">${ico('bell')}Try it</button>`;
+}
+let pickFor = { mode: 'manage' };
+let draft = null, edTab = 'body', delConfirm = '';
+const PICK_SUB = {
+  manage: 'Tap one to use it as you, edit it, or copy it.',
+  player: 'Pick a look for this player.',
+  add: 'Pick a buddy to seat at the table.',
+  addSelf: 'Pick who you are. Their name comes along too.',
+};
+const PICK_TITLE = { manage: 'Buddies', player: 'Pick a look', add: 'Add from buddies', addSelf: 'Join as a buddy' };
+function buddyTile(b) {
+  const me = store.get('turnip:me', '') === b.id;
+  return `<button class="btile ${me ? 'on' : ''}" data-act="buddyTap" data-id="${b.id}"><span class="ava">${blob({ id: 't' + b.id, look: b.look }, '', 'bt')}</span><span class="bn">${esc(b.name)}</span>${me ? '<span class="me-tag">You</span>' : ''}</button>`;
+}
+function sBuddies() {
+  const mine = myBuddies();
+  return `<p class="hint" style="margin-top:0">${PICK_SUB[pickFor.mode]}</p>
+  <div><h3 style="margin:0 0 8px">Yours</h3><div class="bgrid"><button class="btile" data-act="buddyNew"><span class="ava plus-ava">${ico('plus')}</span><span class="bn">Make one</span></button>${mine.map(buddyTile).join('')}</div></div>
+  <div><h3 style="margin:4px 0 8px">Ready-made</h3><div class="bgrid">${PREMADE.map(buddyTile).join('')}</div></div>
+  ${pickFor.mode !== 'manage' ? `<button class="btn paper slim" data-act="openPicker" data-mode="manage">Edit my buddies</button>` : ''}`;
+}
+function sBuddy() {
+  const b = buddyById(pickFor.id); if (!b) return null;
+  const me = store.get('turnip:me', '') === b.id;
+  return `<div class="ed-prev">${blob({ id: 'pv' + b.id, look: b.look }, '', 'pv')}</div>
+  <h2 style="text-align:center;margin:0">${esc(b.name)}</h2>
+  <div class="ctrls">
+    <button class="btn ${me ? 'paper' : 'leaf'}" data-act="buddyUse" ${me ? 'disabled' : ''}>${me ? 'This is you' : 'Use as me'}</button>
+    ${b.premade ? `<button class="btn paper" data-act="buddyEdit" data-copy="1">Copy and edit</button>` : `<button class="btn paper" data-act="buddyEdit">Edit</button><button class="btn paper" data-act="buddyEdit" data-copy="1">Make a copy</button><button class="btn tomato" data-act="buddyDel">${delConfirm === b.id ? 'Tap again to delete' : 'Delete'}</button>`}
+  </div>
+  <button class="btn paper slim" data-act="openPicker" data-mode="manage">Back to all buddies</button>`;
+}
+function sEditor() {
+  const L = draft.look;
+  const tabs = [['body', 'Body'], ['color', 'Color'], ['eyes', 'Eyes'], ['mouth', 'Mouth'], ['hat', 'Hat'], ['extra', 'Extras']];
+  let opts;
+  if (edTab === 'color') {
+    opts = `<div class="swatches">${PALETTE.map(c => `<button class="swatch ${L.color === c ? 'on' : ''}" style="background:${c}" data-act="edPick" data-k="color" data-v="${c}" aria-label="Color ${c}"></button>`).join('')}
+      <label class="swatch custom" aria-label="Any color"><input type="color" id="ed-color" value="${L.color}"></label></div>`;
+  } else {
+    opts = `<div class="bgrid opt">${Array.from({ length: LOOK_OPTS[edTab] }, (_, i) => `<button class="btile ${L[edTab] === i ? 'on' : ''}" data-act="edPick" data-k="${edTab}" data-v="${i}"><span class="ava">${blob({ id: 'o' + edTab + i, look: { ...L, [edTab]: i } }, '', 'op')}</span><span class="bn">${LOOK_NAMES[edTab][i]}</span></button>`).join('')}</div>`;
+  }
+  return `<div class="ed-prev">${blob({ id: 'draft', look: L }, '', 'ed' + rnd(2))}</div>
+  <input class="field" id="ed-name" data-draft value="${esc(draft.name)}" placeholder="Name your buddy" maxlength="20" autocomplete="off" style="text-align:center">
+  <div class="chips tabs">${tabs.map(([k, l]) => `<button class="chip ${edTab === k ? 'on' : ''}" data-act="edTab" data-k="${k}">${l}</button>`).join('')}</div>
+  ${opts}
+  <div class="dock-row"><button class="btn paper" data-act="edShuffle">${ico('shuffle')}Surprise me</button><button class="btn leaf" data-act="edSave">${ico('check')}Save</button></div>`;
+}
+function openPicker(mode, extra = {}) {
+  pickFor = { mode, ...extra }; delConfirm = '';
+  openSheet(PICK_TITLE[mode], sBuddies);
+}
+function applyBuddy(b) {
+  const m = pickFor.mode;
+  if (m === 'player') dispatch({ type: 'look', pid: pickFor.pid, look: b.look });
+  else if (m === 'add') dispatch({ type: 'add', name: b.name, look: b.look });
+  else if (m === 'addSelf') { dispatch({ type: 'add', name: b.name, look: b.look, claim: CID }); if (!store.get('turnip:me')) store.set('turnip:me', b.id); }
+  closeSheet();
 }
 const TIME_META = {
   limit: ['Time per go', [15, 30, 45, 60, 90, 120, 180, 300, 600]],
@@ -1708,7 +2023,7 @@ function onState() {
   if (S && lastTurnsLen === -1) lastTurnsLen = S.turns.length;
   render();
 }
-window.addEventListener('resize', () => { if (curScreen === 'game') { layoutWheel(); } });
+window.addEventListener('resize', () => { if (curScreen === 'game') { lastPlayersKey = ''; updateGame(); } });
 
 /* host clock + frame loop */
 setInterval(() => {
@@ -1721,6 +2036,12 @@ setInterval(() => {
 (function frame() {
   tickFrame();
   if (sheet) document.querySelectorAll('[data-live="el"]').forEach(e => { const v = fmt(elapsed(S)); if (e.textContent !== v) e.textContent = v; });
+  if (S?.turn && curScreen === 'game') {
+    const el = elapsed(S);
+    document.querySelectorAll('#g-side [data-live="side"]').forEach(e => { const v = fmt(el); if (e.textContent !== v) e.textContent = v; });
+    document.querySelectorAll('#g-side [data-tot]').forEach(e => { const v = fmt(+e.dataset.tot + el); if (e.firstChild && e.firstChild.nodeValue !== v) e.firstChild.nodeValue = v; });
+    document.querySelectorAll('#g-side [data-sbank]').forEach(e => { const v = 'bank ' + fmt(Math.max(0, +e.dataset.sbank - el), true); if (e.textContent !== v) e.textContent = v; });
+  }
   requestAnimationFrame(frame);
 })();
 
@@ -1730,7 +2051,7 @@ const H = {
   newSolo: startSolo,
   newHost: startHost,
   goJoin: () => { view = 'join'; render(); setTimeout(() => $('#f-code')?.focus(), 60); },
-  resume: resumeSaved,
+  resumeGame: resumeSaved,
   rejoin: () => joinTable(store.get('turnip:client')?.room),
   toss: () => { store.del('turnip:game'); render(); },
   tossClient: () => { store.del('turnip:client'); render(); },
@@ -1745,7 +2066,7 @@ const H = {
   },
   remove: el => { dispatch({ type: 'remove', pid: el.dataset.pid }); },
   shuffle: () => dispatch({ type: 'shuffle' }),
-  claim: el => dispatch({ type: 'claim', pid: el.dataset.pid }),
+  claim: el => { const pid = el.dataset.pid; dispatch({ type: 'claim', pid }); const me = meBuddy(); if (me) setTimeout(() => dispatch({ type: 'look', pid, look: me.look }), role === 'client' ? 250 : 0); },
   unclaim: el => dispatch({ type: 'unclaim', pid: el.dataset.pid }),
   move: el => dispatch({ type: 'move', pid: el.dataset.pid, to: +el.dataset.to }),
   lim: el => {
@@ -1772,6 +2093,44 @@ const H = {
   again: () => dispatch({ type: 'again' }),
   mute: () => { muted = !muted; store.set('turnip:mute', muted); renderSheet(); },
   openAlerts: () => openSheet('Countdown alerts', sAlerts),
+  openPicker: el => openPicker(el.dataset.mode),
+  awaySet: el => dispatch({ type: 'away', pid: el.dataset.pid, away: el.dataset.v === '1' }),
+  pickLook: el => openPicker('player', { pid: el.dataset.pid }),
+  buddyTap: el => {
+    const b = buddyById(el.dataset.id); if (!b) return;
+    if (pickFor.mode === 'manage') { pickFor = { mode: 'manage', id: b.id }; delConfirm = ''; openSheet('Buddy', sBuddy); }
+    else applyBuddy(b);
+  },
+  buddyNew: () => { draft = { id: 'u' + rnd(7), name: '', look: randomLook(), back: { ...pickFor } }; edTab = 'body'; openSheet('Make a buddy', sEditor); },
+  buddyEdit: el => {
+    const b = buddyById(pickFor.id); if (!b) return;
+    const copy = !!el.dataset.copy;
+    draft = { id: copy ? 'u' + rnd(7) : b.id, name: b.name, look: { ...b.look }, back: { mode: 'manage' } };
+    edTab = 'body'; openSheet(copy ? 'Copy a buddy' : 'Edit buddy', sEditor);
+  },
+  buddyUse: () => {
+    const b = buddyById(pickFor.id); if (!b) return;
+    store.set('turnip:me', b.id);
+    if (S && multi()) myPlayers(S).forEach(p => dispatch({ type: 'look', pid: p.id, look: b.look }));
+    toast(`You're ${esc(b.name)} now`); renderSheet(); render();
+  },
+  buddyDel: () => {
+    if (delConfirm !== pickFor.id) { delConfirm = pickFor.id; renderSheet(); return; }
+    deleteBuddy(pickFor.id); openPicker('manage'); render();
+  },
+  edTab: el => { draft.name = $('#ed-name')?.value ?? draft.name; edTab = el.dataset.k; renderSheet(); },
+  edPick: el => { draft.name = $('#ed-name')?.value ?? draft.name; const k = el.dataset.k; draft.look[k] = k === 'color' ? el.dataset.v : +el.dataset.v; renderSheet(); },
+  edShuffle: () => { draft.name = $('#ed-name')?.value ?? draft.name; draft.look = randomLook(); renderSheet(); },
+  edSave: () => {
+    draft.name = ($('#ed-name')?.value || '').trim() || PREMADE[crypto.getRandomValues(new Uint8Array(1))[0] % PREMADE.length].name;
+    const rec = saveBuddy(draft);
+    if (!store.get('turnip:me')) store.set('turnip:me', rec.id);
+    const back = draft.back || { mode: 'manage' };
+    draft = null;
+    if (back.mode === 'manage') { pickFor = { mode: 'manage', id: rec.id }; openSheet('Buddy', sBuddy); }
+    else { pickFor = back; applyBuddy(rec); }
+    render();
+  },
   qrBig: () => {
     if (!qrSvg || !S?.room) return;
     const d = document.createElement('div');
@@ -1838,16 +2197,19 @@ document.addEventListener('submit', e => {
   if (!v) return;
   inp.value = '';
   if (kind === 'add') dispatch({ type: 'add', name: v });
-  if (kind === 'addSelf') dispatch({ type: 'add', name: v, claim: CID });
+  if (kind === 'addSelf') dispatch({ type: 'add', name: v, claim: CID, look: meBuddy()?.look });
   if (kind === 'addSelf' && sheet) closeSheet();
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset.rename) { const v = t.value.trim(); if (v) dispatch({ type: 'rename', pid: t.dataset.rename, name: v }); else t.value = nameOf(S, t.dataset.rename); }
+  if (t.id === 'ed-color' && draft) { draft.look.color = t.value.toLowerCase(); renderSheet(); }
   if (t.hasAttribute('data-title')) dispatch({ type: 'settings', title: t.value.trim() });
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.rename) e.target.blur(); });
-document.addEventListener('input', e => { if (e.target.id === 'f-code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
+document.addEventListener('input', e => {
+  if (e.target.id === 'ed-color' && draft) { draft.look.color = e.target.value.toLowerCase(); const pv = $('.sheet .ed-prev'); if (pv) pv.innerHTML = blob({ id: 'draft', look: draft.look }, '', 'edc'); }
+  if (e.target.id === 'ed-name' && draft) draft.name = e.target.value; if (e.target.id === 'f-code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
 
 /* drag to reorder */
 let dragJustEnded = false;
