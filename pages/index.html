@@ -1408,7 +1408,7 @@ let hostGoneSince = 0;
 let joinCode = '';
 let undoSnap = null;
 let muted = store.get('turnip:mute', false);
-const ALERT_DEFAULTS = { from: 5, beep: true, flash: true, buzz: true, who: 'mine', expire: true, marks: [] };
+const ALERT_DEFAULTS = { from: 5, beep: true, flash: true, buzz: true, who: 'mine', expire: true, marks: [], style: 'count' };
 let alerts = { ...ALERT_DEFAULTS, ...store.get('turnip:alerts', {}) };
 const saveAlerts = () => store.set('turnip:alerts', alerts);
 let qrSvg = '', qrFor = '';
@@ -2147,7 +2147,7 @@ function goHome() {
   closeNet();
   if (role === 'client') store.del('turnip:client');
   S = null; role = null; view = 'home'; undoSnap = null;
-  lastN = -1; lastTurnsLen = -1; lastNudge = 0; lastUndoN = -1; qrFor = ''; qrSvg = '';
+  lastExpN = -1; lastN = -1; lastTurnsLen = -1; lastNudge = 0; lastUndoN = -1; qrFor = ''; qrSvg = '';
   closeSheet(); render();
 }
 
@@ -2170,6 +2170,28 @@ function tone(f, dur, type = 'sine', vol = .15, slide = 0, delay = 0) {
 const sfx = {
   tick: () => tone(880, .1, 'square', .16),
   tickHi: () => { tone(1320, .14, 'square', .22); tone(1980, .1, 'sine', .12, 0, .02); },
+  horn: () => {
+    if (muted) return;
+    const a = ac(); if (!a) return;
+    const t0 = a.currentTime + .02, out = a.createGain(), ws = a.createWaveShaper(), lp = a.createBiquadFilter(), curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(x * 3.2); }
+    ws.curve = curve; lp.type = 'lowpass'; lp.frequency.value = 2600;
+    const blasts = [[0, .42], [.55, 1.45]];
+    out.gain.setValueAtTime(.0001, t0);
+    for (const [st, len] of blasts) {
+      out.gain.setValueAtTime(.0001, t0 + st);
+      out.gain.exponentialRampToValueAtTime(.55, t0 + st + .035);
+      out.gain.setValueAtTime(.55, t0 + st + len - .08);
+      out.gain.exponentialRampToValueAtTime(.0001, t0 + st + len);
+    }
+    for (const f of [233.08, 293.66, 349.23, 466.16]) for (const d of [-8, 7]) {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = 'sawtooth'; o.detune.value = d;
+      for (const [st] of blasts) { o.frequency.setValueAtTime(f * .94, t0 + st); o.frequency.linearRampToValueAtTime(f, t0 + st + .09); }
+      g.gain.value = .11; o.connect(g).connect(ws); o.start(t0); o.stop(t0 + 2.05);
+    }
+    ws.connect(lp).connect(out).connect(a.destination);
+  },
   boing: () => { for (let i = 0; i < 3; i++) tone(1100, .16, 'square', .22, 0, i * .22); tone(520, .5, 'triangle', .3, 70, .66); },
   chime: () => { tone(660, .18, 'sine', .2); tone(990, .32, 'sine', .2, 0, .12); },
   pop: () => tone(480, .09, 'sine', .14, 950),
@@ -2392,7 +2414,7 @@ function hostBanner() {
 
 /* game screen: persistent skeleton + patching */
 const seats = new Map();
-let wheelRot = 0, lastIdx = -1, lastN = -1, lastPlayersKey = '', lastTurnsLen = -1, lastNudge = 0, lastUndoN = -1, lastTickSec = -1;
+let lastExpN = -1, wheelRot = 0, lastIdx = -1, lastN = -1, lastPlayersKey = '', lastTurnsLen = -1, lastNudge = 0, lastUndoN = -1, lastTickSec = -1;
 function gameSkeleton() {
   return `<section class="game">
     <header class="bar"><div class="round-pill" id="g-round"></div><div class="bar-title" id="g-title"></div>
@@ -2607,7 +2629,7 @@ function tickFrame() {
     if (sec !== lastTickSec) {
       const prev = lastTickSec; lastTickSec = sec;
       if (sec > 0 && alertsFor(s.turn.pid)) {
-        if (alerts.from && sec <= alerts.from) countdownAlert(sec);
+        if (alerts.style !== 'horn' && alerts.from && sec <= alerts.from) countdownAlert(sec);
         else if (prev === sec + 1 && (alerts.marks || []).some(m => (m === 'half' ? Math.ceil(b.total / 2000) : m) === sec)) headsUp(sec);
       }
     }
@@ -2631,10 +2653,15 @@ function events() {
     const prev = lastTurnsLen; lastTurnsLen = s.turns.length;
     const last = s.turns[s.turns.length - 1];
     if (prev !== -1 && last && s.turns.length > prev && last.outcome === 'expired') {
-      if (alertsFor(last.pid)) expireAlert();
+      if (alertsFor(last.pid) && lastExpN !== last.n) expireAlert();
+      lastExpN = last.n;
       const b = seats.get(last.pid)?.querySelector('.blob');
       if (b) { b.classList.remove('on', 'worry', 'over'); b.classList.add('squish'); setTimeout(() => b.classList.remove('squish'), 1150); }
     }
+  }
+  if (s.turn?.expired && lastExpN !== s.turn.n) {
+    lastExpN = s.turn.n;
+    if (alertsFor(s.turn.pid) && lastN !== -1) expireAlert();
   }
   if (s.nudge && s.nudge.n !== lastNudge) {
     lastNudge = s.nudge.n;
@@ -2670,12 +2697,14 @@ function headsUp(sec) {
 }
 const markLabel = v => v === 'half' ? 'Halfway' : v >= 60 && v % 60 === 0 ? `${v / 60} min left` : `${v}s left`;
 function expireAlert() {
-  if (!alerts.expire) return;
-  sfx.boing();
+  const horn = alerts.style === 'horn';
+  if (!alerts.expire && !horn) return;
+  horn ? sfx.horn() : sfx.boing();
   if (alerts.flash) flashScreen('rgba(232,69,47,.95)', .5, "Time's up!", 3);
   if (alerts.buzz) vibe([200, 80, 200, 80, 300]);
 }
 const alertSummary = () => {
+  if (alerts.style === 'horn') return 'Air horn when time runs out';
   const on = [alerts.beep && 'beeps', alerts.flash && 'flashes', alerts.buzz && 'buzzes'].filter(Boolean);
   if (!alerts.from || !on.length) return 'Countdown alerts off';
   const list = on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on[on.length - 1] : on[0];
@@ -2821,10 +2850,12 @@ function sAlerts() {
   const sw = (key, on, label, sub) => `<div class="tog"><div>${label}${sub ? `<small>${sub}</small>` : ''}</div><button class="sw" data-act="tog" data-k="${key}" aria-pressed="${on}" aria-label="${label}"></button></div>`;
   const multiOn = S && S.mode !== 'solo';
   return `<p class="hint" style="margin-top:0">These settings are just for this phone.</p>
-  <div><h3 style="margin:0 0 8px">Start the countdown</h3>
+  <div><h3 style="margin:0 0 8px">Sound at the end</h3>
+    <div class="seg"><button class="${alerts.style !== 'horn' ? 'on' : ''}" data-act="alertStyle" data-v="count">Countdown<small>Ticks, then an alarm</small></button><button class="${alerts.style === 'horn' ? 'on' : ''}" data-act="alertStyle" data-v="horn">Air horn<small>Quiet until time is up</small></button></div></div>
+  ${alerts.style === 'horn' ? '' : `<div><h3 style="margin:0 0 8px">Start the countdown</h3>
     <div class="chips">${[[0, 'Off'], [3, '3s'], [5, '5s'], [10, '10s'], [15, '15s'], [30, '30s']].map(([v, l]) => `<button class="chip ${alerts.from === v ? 'on' : ''}" data-act="alertFrom" data-v="${v}">${l}</button>`).join('')}${![0, 3, 5, 10, 15, 30].includes(alerts.from) ? `<span class="chip on">${alerts.from}s</span>` : ''}</div>
     <form class="add" data-form="alertFrom"><input class="field" id="al-from" data-draft type="number" inputmode="numeric" min="0" max="600" placeholder="Custom: seconds before the end" aria-label="Custom countdown start in seconds"><button class="btn leaf" aria-label="Set">${ico('check')}</button></form>
-    <p class="hint">${alertSummary()}. The last three seconds get louder and redder.</p></div>
+    <p class="hint">${alertSummary()}. The last three seconds get louder and redder.</p></div>`}
   <div><h3 style="margin:0 0 8px">Heads-up warnings</h3>
     <div class="chips">${[120, 60, 30, 15, 'half'].map(v => `<button class="chip ${(alerts.marks || []).includes(v) ? 'on' : ''}" data-act="markTog" data-v="${v}">${markLabel(v)}</button>`).join('')}${(alerts.marks || []).filter(v => ![120, 60, 30, 15, 'half'].includes(v)).map(v => `<button class="chip on" data-act="markTog" data-v="${v}">${markLabel(v)} ${ico('x')}</button>`).join('')}</div>
     <form class="add" data-form="mark"><input class="field" id="al-mark" data-draft type="number" inputmode="numeric" min="1" max="3600" placeholder="Custom: seconds left" aria-label="Custom warning, seconds left"><button class="btn leaf" aria-label="Add warning">${ico('plus')}</button></form>
@@ -2987,7 +3018,7 @@ function render() {
   keepAwake(!!S && (S.status === 'running' || S.status === 'paused' || (multi() && S.status === 'setup')));
 }
 function onState() {
-  if (S && lastN === -1 && S.turn) { lastN = S.turn.n; lastTurnsLen = S.turns.length; lastNudge = S.nudge?.n || 0; lastUndoN = S.undo?.until ?? -1; }
+  if (S && lastN === -1 && S.turn) { lastExpN = S.turn.expired ? S.turn.n : -1; lastN = S.turn.n; lastTurnsLen = S.turns.length; lastNudge = S.nudge?.n || 0; lastUndoN = S.undo?.until ?? -1; }
   if (S && lastTurnsLen === -1) lastTurnsLen = S.turns.length;
   render();
 }
@@ -3158,8 +3189,10 @@ const H = {
     else alerts[k] = !alerts[k];
     saveAlerts(); renderSheet(); render(); ac();
   },
+  alertStyle: el => { alerts.style = el.dataset.v; saveAlerts(); renderSheet(); render(); if (alerts.style === 'horn') { ac(); sfx.horn(); } },
   alertTest: () => {
     ac();
+    if (alerts.style === 'horn') { sfx.horn(); if (alerts.flash) flashScreen('rgba(232,69,47,.95)', .5, "Time's up!", 3); if (alerts.buzz) vibe([200, 80, 200, 80, 300]); return; }
     const n = Math.min(alerts.from || 3, 5);
     for (let i = 0; i < n; i++) setTimeout(() => countdownAlert(n - i), i * 1000);
     setTimeout(() => { if (alerts.expire) { sfx.boing(); if (alerts.flash) flashScreen('rgba(232,69,47,.95)', .5, "Time's up!", 3); if (alerts.buzz) vibe([200, 80, 200, 80, 300]); } }, n * 1000);
