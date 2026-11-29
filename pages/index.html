@@ -1455,7 +1455,7 @@ const multi = () => role === 'host' || role === 'client';
 const isHost = () => role === 'solo' || role === 'host';
 
 function newGame(mode) {
-  return { v: 1, id: rnd(8), mode, room: null, title: '', players: [], limit: 60, bank: 0, bonus: 0, roundLimit: 0, rounds: 0, rotate: false, banks: {}, rclock: null, roundStarter: null, roundsDone: [], scoring: false, presets: null, scores: {}, points: [], onExpire: 'pass', status: 'setup', round: 1, turnN: 0, turn: null, turns: [], log: [], claims: {}, hostId: CID, seq: 0, nudge: null, undo: null, online: [], created: Date.now() };
+  return { v: 1, id: rnd(8), mode, room: null, title: '', players: [], limit: 60, bank: 0, bonus: 0, roundLimit: 0, rounds: 0, rotate: false, banks: {}, rclock: null, roundStarter: null, roundsDone: [], gate: false, scoring: false, presets: null, scores: {}, points: [], onExpire: 'pass', status: 'setup', round: 1, turnN: 0, turn: null, turns: [], log: [], claims: {}, hostId: CID, seq: 0, nudge: null, undo: null, online: [], created: Date.now() };
 }
 function mkPlayer(s, name) {
   const used = new Set(s.players.map(p => p.color));
@@ -1495,6 +1495,7 @@ function allowed(s, a, cid) {
     case 'rename': return s.claims[a.pid] === cid;
     case 'done': case 'skip': return active;
     case 'pause': case 'resume': case 'nudge': return true;
+    case 'begin': return !!s.turn && s.claims[s.turn.pid] === cid;
     case 'undo': return s.undo?.by === cid;
     default: return false;
   }
@@ -1676,6 +1677,7 @@ function apply(s, a, cid) {
       }
       if (a.scoring !== undefined && !!a.scoring !== !!s.scoring) { s.scoring = !!a.scoring; changed = true; L('settings', s.scoring ? 'Keeping score' : 'Score keeping turned off'); }
       if (a.presets !== undefined) { const ps = parsePresets(a.presets); if (JSON.stringify(ps) !== JSON.stringify(s.presets)) { s.presets = ps; changed = true; L('settings', `Point buttons: ${presetsOf(s).map(presetLabel).join(', ')}`); } }
+      if (a.gate !== undefined && !!a.gate !== !!s.gate) { s.gate = !!a.gate; changed = true; L('settings', s.gate ? 'Each turn now waits for a tap to start' : 'Turns now start right away'); }
       if (a.rotate !== undefined && !!a.rotate !== !!s.rotate) { s.rotate = !!a.rotate; changed = true; L('settings', s.rotate ? 'First player now rotates each round' : 'Same first player every round'); }
       if (a.onExpire !== undefined && a.onExpire !== s.onExpire) { s.onExpire = a.onExpire === 'overtime' ? 'overtime' : 'pass'; changed = true; L('settings', s.onExpire === 'pass' ? 'Running out now passes the turn' : 'Running out now goes to overtime'); }
       return changed;
@@ -1701,7 +1703,7 @@ function apply(s, a, cid) {
       s.rclock = { startedAt: t, pausedMs: 0, pausedAt: null };
       L('start', s.title ? `${s.title} is on` : 'Game on');
       L('round', s.rounds ? `Round 1 of ${s.rounds}` : 'Round 1');
-      startTurn(s, s.players[0].id, t, L);
+      startTurn(s, s.players[0].id, t, L, true);
       return true;
     }
     case 'done': {
@@ -1755,15 +1757,22 @@ function apply(s, a, cid) {
     }
     case 'pause': {
       if (s.status !== 'running') return false;
-      s.status = 'paused'; if (s.turn) s.turn.pausedAt = t; if (s.rclock) s.rclock.pausedAt = t;
+      s.status = 'paused'; if (s.turn && !s.turn.waiting) { s.turn.pausedAt = t; if (s.rclock) s.rclock.pausedAt = t; }
       L('pause', by ? `Paused by ${by}` : 'Paused');
       return true;
     }
     case 'resume': {
       if (s.status !== 'paused') return false;
       s.status = 'running';
-      for (const c of [s.turn, s.rclock]) if (c?.pausedAt != null) { c.pausedMs += t - c.pausedAt; c.pausedAt = null; }
+      if (!s.turn?.waiting) for (const c of [s.turn, s.rclock]) if (c?.pausedAt != null) { c.pausedMs += t - c.pausedAt; c.pausedAt = null; }
       L('pause', by ? `Resumed by ${by}` : 'Resumed');
+      return true;
+    }
+    case 'begin': {
+      const u = s.turn; if (!u || !u.waiting) return false;
+      u.waiting = false; u.startedAt = t; u.pausedMs = 0; u.pausedAt = s.status === 'paused' ? t : null;
+      if (s.rclock && s.status !== 'paused' && s.rclock.pausedAt != null) { s.rclock.pausedMs += t - s.rclock.pausedAt; s.rclock.pausedAt = null; }
+      L('turn', `${nameOf(s, u.pid)} started${by && s.claims[u.pid] !== cid && s.mode !== 'solo' ? `, started by ${by}` : ''}`, { pid: u.pid });
       return true;
     }
     case 'nudge': {
@@ -1842,10 +1851,12 @@ function endRound(s, t, L) {
   L('round', s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`);
   return false;
 }
-function startTurn(s, pid, t, L) {
+function startTurn(s, pid, t, L, first = false) {
   s.turnN = (s.turnN || 0) + 1;
-  s.turn = { n: s.turnN, pid, startedAt: t, pausedMs: 0, pausedAt: s.status === 'paused' ? t : null, expired: false };
-  L('turn', `${nameOf(s, pid)} is up`, { pid });
+  const wait = !!s.gate && !first;
+  s.turn = { n: s.turnN, pid, startedAt: t, pausedMs: 0, pausedAt: s.status === 'paused' || wait ? t : null, expired: false, waiting: wait };
+  if (wait && s.rclock && s.rclock.pausedAt == null) s.rclock.pausedAt = t;
+  L('turn', wait ? `${nameOf(s, pid)} is up next, waiting to start` : `${nameOf(s, pid)} is up`, { pid });
 }
 function advance(s, t, L) {
   const info = nextInfo(s, s.turn?.pid);
@@ -2282,7 +2293,8 @@ function roundsPanel() {
     <div class="lim-val sm">${n ? `${n} round${n === 1 ? '' : 's'}` : 'Until we stop'}</div>
     <button class="btn paper" data-act="rounds" data-d="1" aria-label="More rounds">${ico('plus')}</button></div>
     <p class="hint" style="margin-top:0">${n ? `The game wraps up by itself after round ${n}.` : 'Play as many rounds as you like, then end the game from the menu.'}</p>
-    <div class="tog"><div>Rotate who goes first<small>${S.players.length > 1 ? `Round 1 starts with ${esc(S.players[0].name)}, round 2 with ${esc(S.players[1].name)}, and so on` : 'The first seat moves one along each round'}</small></div><button class="sw" data-act="rotate" aria-pressed="${!!S.rotate}" aria-label="Rotate who goes first"></button></div></div>`;
+    <div class="tog"><div>Rotate who goes first<small>${S.players.length > 1 ? `Round 1 starts with ${esc(S.players[0].name)}, round 2 with ${esc(S.players[1].name)}, and so on` : 'The first seat moves one along each round'}</small></div><button class="sw" data-act="rotate" aria-pressed="${!!S.rotate}" aria-label="Rotate who goes first"></button></div>
+    <div class="tog"><div>Wait between turns<small>The clock holds until someone taps Start. Time to pass the phone and add points.</small></div><button class="sw" data-act="gate" aria-pressed="${!!S.gate}" aria-label="Wait between turns"></button></div></div>`;
 }
 function scorePanel() {
   return `<div class="panel p-side"><h2>Points</h2>
@@ -2300,7 +2312,7 @@ function clockSummary(s) {
   return parts.join(', ');
 }
 function roundSummary(s) {
-  return `${s.rounds ? `${s.rounds} round${s.rounds === 1 ? '' : 's'}` : 'No round limit'}${s.rotate ? ', first player rotates' : ''}`;
+  return `${s.rounds ? `${s.rounds} round${s.rounds === 1 ? '' : 's'}` : 'No round limit'}${s.rotate ? ', first player rotates' : ''}${s.gate ? ', each turn waits for a tap' : ''}`;
 }
 function vSetup() {
   const host = S.mode === 'host';
@@ -2461,14 +2473,14 @@ function updateGame() {
   $('#g-now').textContent = cur ? (mine ? 'Your turn' : `${cur.name}'s turn`) : 'Nobody is up';
   const game = $('.game');
   game.style.setProperty('--pc', cur ? lookOf(cur).color : '#ffc83d');
-  game.classList.toggle('mine', mine);
+  game.classList.toggle('mine', mine && !s.turn?.waiting);
   game.classList.toggle('waiting', !!cur && !iCtl);
-  $('#frame').className = mine && !paused ? 'on' : '';
+  $('#frame').className = mine && !paused && !s.turn?.waiting ? 'on' : '';
   const tava = $('#g-tava'), tk = cur ? cur.id + JSON.stringify(lookOf(cur)) + SPR.gen : '';
   if (tava._k !== tk) { tava._k = tk; tava.innerHTML = cur ? blob(cur, 'on', 'tc') : ''; }
   $('#g-tsub').textContent = cur ? `${s.rounds ? `Round ${s.round} of ${s.rounds}` : `Round ${s.round}`}, turn ${s.turn.n}` : '';
   const stEl = $('#g-state');
-  stEl.textContent = !cur ? '' : paused ? 'Paused' : mine ? 'Go!' : iCtl ? 'Up now' : 'Waiting';
+  stEl.textContent = !cur ? '' : paused ? 'Paused' : s.turn.waiting ? 'Get ready' : mine ? 'Go!' : iCtl ? 'Up now' : 'Waiting';
   stEl.className = 'state ' + (paused ? 'p' : iCtl ? 'go' : 'w');
   const up = upcoming(s, Math.min(innerWidth < 430 || (innerWidth > innerHeight && innerWidth < 1000) ? 2 : 3, Math.max(1, n - 1)));
   const nx = $('#g-next');
@@ -2476,7 +2488,8 @@ function updateGame() {
   if (nx._h !== qh) { nx._h = qh; nx.innerHTML = qh; }
   const u0 = n > 1 ? upcoming(s, 1)[0] : null, np = u0 && P(s, u0.pid);
   setHTML($('#g-nl'), np ? `<span class="ava">${blob(np, '', 'nl')}</span>Next up: <b>${esc(myPlayers(s).some(m => m.id === np.id) && s.mode !== 'solo' ? 'you' : np.name)}</b>${u0.newRound ? ` <i>round ${s.round + 1}</i>` : ''}` : (s.rounds && s.round >= s.rounds && cur ? 'Last turn of the game' : ''));
-  $('#dial').classList.toggle('paused', s.status === 'paused');
+  $('#dial').classList.toggle('paused', s.status === 'paused' || !!s.turn?.waiting);
+  const ptag = $('#dial .pause-tag'); if (ptag) ptag.textContent = s.status === 'paused' ? 'Paused' : 'Ready';
   const side = $('#g-side');
   if (side && getComputedStyle(side).display !== 'none') side.innerHTML = sideHTML();
   setHTML($('#g-dock'), dockHTML());
@@ -2509,7 +2522,7 @@ function unclaimedBanner() {
 function scoreTarget() {
   const s = S, cur = P(s, s.turn?.pid);
   if (!s.scoring || (s.status !== 'running' && s.status !== 'paused')) return null;
-  if (s.mode === 'solo' || isHost()) return cur || s.players[0] || null;
+  if (s.mode === 'solo' || isHost()) return (s.turn?.waiting && P(s, s.turns.at(-1)?.pid)) || cur || s.players[0] || null;
   const mine = myPlayers(s);
   return mine.find(p => p.id === cur?.id) || mine[0] || null;
 }
@@ -2529,6 +2542,13 @@ function dockMain() {
     return isHost() ? `<button class="btn huge" data-act="openMenu">Add a player</button>` : '';
   }
   if (back && controllerOf(s, cur.id) !== CID) return back;
+  if (s.turn?.waiting && s.status !== 'paused') {
+    const can = s.mode === 'solo' || isHost() || s.claims[cur.id] === CID;
+    const self = s.mode !== 'solo' && s.claims[cur.id] === CID;
+    const big = can ? `<button class="btn huge leaf" data-act="begin">${self ? 'Start my turn' : `Start ${esc(cur.name)}'s turn`}<small>The clock starts when you tap</small></button>`
+      : `<button class="btn huge paper" disabled>Waiting for ${esc(cur.name)}<small>They tap Start on their phone</small></button>`;
+    return `${big}${can || isHost() ? `<div class="dock-row"><button class="btn paper" data-act="skip">${ico('skip')}Skip ${esc(cur.name)}</button></div>` : ''}`;
+  }
   const paused = s.status === 'paused';
   const imGM = isHost();
   const mineActive = s.mode === 'solo' || controllerOf(s, cur.id) === CID;
@@ -3060,6 +3080,8 @@ const H = {
       <p class="hint">Your buddies and saved game come along, but on iPhone the home screen app keeps its own storage, so a game started in Safari won't show up there.</p>`);
   },
   scoring: () => dispatch({ type: 'settings', scoring: !S.scoring }),
+  gate: () => dispatch({ type: 'settings', gate: !S.gate }),
+  begin: () => { ac(); dispatch({ type: 'begin' }); },
   pts: el => addPoints(el.dataset.pid, +el.dataset.v, el.dataset.l || ''),
   scoreUndo: () => { if (lastScoreId) dispatch({ type: 'unscore', id: lastScoreId }); lastScoreId = ''; $('#toast-root').innerHTML = ''; },
   pad: el => { pad = { pid: el.dataset.pid, val: '', neg: false }; openSheet('Add points', sPad); },
