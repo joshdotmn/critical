@@ -987,6 +987,10 @@ html { touch-action: manipulation; }
 }
 .pad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; max-height: 38dvh; overflow-y: auto; padding: 2px 2px 6px; }
 .pad-grid .chip.pt { min-width: 0; padding: 8px 4px; }
+.fs-btn[hidden] { display: none; }
+.fs-steps { margin: 12px 0 0; padding-left: 22px; font-weight: 600; line-height: 1.5; }
+.fs-steps li + li { margin-top: 6px; }
+@media (max-width: 380px) { .game .bar { gap: 6px; } .game .bar .icon { width: 44px; } }
 </style>
 </head>
 <body>
@@ -1075,6 +1079,8 @@ const ICONS = {
   phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M11 18h2"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   batt: '<rect x="3" y="8" width="15" height="9" rx="2.5"/><path d="M21 11v3"/><path d="M6.5 11v3" stroke-width="3"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   moon: '<path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="currentColor"/>',
   sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',
@@ -1410,6 +1416,14 @@ let netErr = '';
 let confirmEnd = 0, leaveAsk = 0;
 const lastNudgeBy = new Map();
 const now = () => Date.now() + skew;
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const canFull = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+function syncFsBtn() {
+  document.querySelectorAll('.fs-btn').forEach(b => { b.innerHTML = ico(isFull() ? 'shrink' : 'expand'); b.setAttribute('aria-label', isFull() ? 'Exit full screen' : 'Full screen'); b.hidden = standalone() && !canFull(); });
+}
+document.addEventListener('fullscreenchange', syncFsBtn);
+document.addEventListener('webkitfullscreenchange', syncFsBtn);
 const setHTML = (el, h) => { if (el && el._h !== h) { el._h = h; el.innerHTML = h; } };
 let themePref = store.get('turnip:theme', 'auto');
 const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
@@ -2185,7 +2199,7 @@ function vHome() {
     resume = `<div class="panel resume"><div class="what"><b>Table ${esc(c.room)}</b><span>You were sitting here</span></div><button class="icon ghost" data-act="tossClient" aria-label="Forget this table">${ico('x')}</button><button class="btn leaf slim" data-act="rejoin">Rejoin</button></div>`;
   }
   const night = document.documentElement.dataset.theme === 'night';
-  return `<section class="home"><div class="home-top"><button class="icon ${lowPower ? 'lit' : ''}" data-act="powerFlip" aria-label="Low battery mode" aria-pressed="${lowPower}">${ico('batt')}</button><button class="icon" data-act="themeFlip" aria-label="${night ? 'Switch to day' : 'Switch to night'}">${ico(night ? 'sun' : 'moon')}</button></div>
+  return `<section class="home"><div class="home-top"><button class="icon fs-btn" data-act="fullscreen" aria-label="Full screen">${ico(isFull() ? 'shrink' : 'expand')}</button><button class="icon ${lowPower ? 'lit' : ''}" data-act="powerFlip" aria-label="Low battery mode" aria-pressed="${lowPower}">${ico('batt')}</button><button class="icon" data-act="themeFlip" aria-label="${night ? 'Switch to day' : 'Switch to night'}">${ico(night ? 'sun' : 'moon')}</button></div>
     <div class="hero"><div class="mascot">${mascot()}</div>
       <h1 class="wordmark" aria-label="Turnip">${[...'Turnip'].map((ch, i) => `<span style="animation-delay:${i * 60}ms">${ch}</span>`).join('')}</h1>
       <p class="tag">Keeps the game moving when someone is still "thinking."</p></div>
@@ -2370,7 +2384,7 @@ let wheelRot = 0, lastIdx = -1, lastN = -1, lastPlayersKey = '', lastTurnsLen = 
 function gameSkeleton() {
   return `<section class="game">
     <header class="bar"><div class="round-pill" id="g-round"></div><div class="bar-title" id="g-title"></div>
-      <button class="icon" data-act="openLog" aria-label="Game log">${ico('log')}</button><button class="icon" data-act="openMenu" aria-label="Menu">${ico('dots')}</button></header>
+      <button class="icon fs-btn" data-act="fullscreen" aria-label="Full screen">${ico('expand')}</button><button class="icon" data-act="openLog" aria-label="Game log">${ico('log')}</button><button class="icon" data-act="openMenu" aria-label="Menu">${ico('dots')}</button></header>
     <div id="g-banner"></div>
     <div class="turn" id="g-turn" data-act="openCur"><span class="ava" id="g-tava"></span><div class="turn-t"><div class="now-name" id="g-now"></div><div class="turn-sub" id="g-tsub"></div><div class="nextline" id="g-nl"></div></div><span class="state" id="g-state"></span></div>
     <div class="wheel-wrap" id="g-wrap"><div class="wheel" id="wheel">
@@ -2940,6 +2954,7 @@ function render() {
     window.scrollTo(0, 0);
     if (scr === 'join') joinStarted = Date.now();
   }
+  setTimeout(syncFsBtn, 0);
   if (scr === 'game') {
     if (!mounted) { app.innerHTML = gameSkeleton(); mounted = true; seats.clear(); lastIdx = -1; lastPlayersKey = ''; wheelRot = 0; }
     updateGame();
@@ -3034,6 +3049,16 @@ const H = {
   openAlerts: () => openSheet('Countdown alerts', sAlerts),
   openPicker: el => openPicker(el.dataset.mode),
   noop: () => {},
+  fullscreen: async () => {
+    const d = document, el = d.documentElement;
+    try {
+      if (isFull()) { await (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+      if (canFull()) { await (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }); keepAwake(true); return; }
+    } catch {}
+    openSheet('Full screen', () => `<p style="margin:0;font-weight:700">iPhone browsers can't go full screen from a web page, but the home screen app can.</p>
+      <ol class="fs-steps"><li>Tap the <b>Share</b> button in Safari's toolbar.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Turnip from its new icon. It runs full screen with no browser bars.</li></ol>
+      <p class="hint">Your buddies and saved game come along, but on iPhone the home screen app keeps its own storage, so a game started in Safari won't show up there.</p>`);
+  },
   scoring: () => dispatch({ type: 'settings', scoring: !S.scoring }),
   pts: el => addPoints(el.dataset.pid, +el.dataset.v, el.dataset.l || ''),
   scoreUndo: () => { if (lastScoreId) dispatch({ type: 'unscore', id: lastScoreId }); lastScoreId = ''; $('#toast-root').innerHTML = ''; },
