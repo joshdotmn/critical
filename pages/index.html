@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#69bdf3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="turnip-relay" content="auto">
 <title>Turnip</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1753,7 +1753,7 @@ const UNDOABLE = { done: 'finished', skip: 'got skipped', expire: 'ran out of ti
 /* ---------------- dispatch ---------------- */
 function dispatch(a) {
   if (!S) return;
-  if (role === 'client') { net?.send('act', { a, cid: CID }); return; }
+  if (role === 'client') { net?.send('act', { a, cid: CID, id: rnd(10) }); return; }
   commit(a, CID);
 }
 function commit(a, cid) {
@@ -1840,12 +1840,62 @@ async function p2pNet(room, h) {
   for (const name of ['state', 'act', 'hi']) {
     const [send, get] = r.makeAction(name);
     senders[name] = send;
-    get((d, peer) => h.msg(name, d, peer));
+    get((d, peer) => h.msg(name, d, 'p:' + peer));
   }
-  r.onPeerJoin(p => h.join(p));
-  r.onPeerLeave(p => h.leave(p));
-  return { kind: 'p2p', up: true, send(a, d, to) { try { senders[a](d, to ?? null); } catch {} }, close() { try { r.leave(); } catch {} } };
+  r.onPeerJoin(p => { api.up = true; h.join('p:' + p); });
+  r.onPeerLeave(p => h.leave('p:' + p));
+  const api = { kind: 'p2p', pfx: 'p:', up: false, send(a, d, to) { try { senders[a](d, to ? to.slice(2) : null); } catch {} }, close() { try { r.leave(); } catch {} } };
+  return api;
 }
+const MQTT_URL = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.esm.js';
+const MQ_OVERRIDE = new URLSearchParams(location.search).get('mq');
+const BROKERS = MQ_OVERRIDE ? MQ_OVERRIDE.split(',') : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+async function mqttNet(room, h) {
+  const mod = await import(MQTT_URL), connect = mod.connect || mod.default?.connect;
+  const te = new TextEncoder(), td = new TextDecoder();
+  const digest = async t => new Uint8Array(await crypto.subtle.digest('SHA-256', te.encode(t)));
+  const key = await crypto.subtle.importKey('raw', await digest('turnip-key:' + room), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const topic = 'turnip1/' + [...(await digest('turnip-room:' + room)).slice(0, 10)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const b64e = u => { let o = ''; for (let k = 0; k < u.length; k += 8192) o += String.fromCharCode.apply(null, u.subarray(k, k + 8192)); return btoa(o); };
+  const b64d = t => { const b = atob(t), u = new Uint8Array(b.length); for (let k = 0; k < b.length; k++) u[k] = b.charCodeAt(k); return u; };
+  const seal = async o => { const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, te.encode(JSON.stringify(o)))), out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return b64e(out); };
+  const unseal = async t => { const u = b64d(t); return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, key, u.slice(12)))); };
+  const me = rnd(8), seen = new Set(), last = new Map();
+  const bye = await seal({ f: me, i: 'bye' + me, a: '~bye' });
+  const pub = async o => { const msg = await seal({ f: me, i: rnd(10), ...o }); for (const c of clients) if (c.connected) { try { c.publish(topic, msg, { qos: 0 }); } catch {} } };
+  const handle = m => {
+    if (!m || m.f === me || seen.has(m.i)) return;
+    seen.add(m.i); if (seen.size > 4000) seen.clear();
+    if (m.t && m.t !== me) return;
+    const pid = 'm:' + m.f;
+    if (m.a === '~bye') { if (last.delete(pid)) h.leave(pid); return; }
+    const fresh = !last.has(pid); last.set(pid, Date.now());
+    if (fresh) { pub({ a: '~hi', t: m.f }); h.join(pid); }
+    if (m.a && m.a[0] !== '~') h.msg(m.a, m.d, pid);
+  };
+  const api = { kind: 'mqtt', pfx: 'm:', up: false, send(a, d, to) { pub({ a, d, t: to ? to.slice(2) : undefined }); }, close() { clearInterval(hb); clients.forEach(c => { try { if (c.connected) c.publish(topic, bye, { qos: 0 }); c.end(false); } catch {} }); } };
+  const clients = BROKERS.map(url => {
+    const c = connect(url, { clientId: 'turnip_' + rnd(12), keepalive: 30, reconnectPeriod: 3000, connectTimeout: 9000, clean: true, will: { topic, payload: bye, qos: 0 } });
+    c.on('connect', () => { c.subscribe(topic, { qos: 0 }); api.up = true; pub({ a: '~hi' }); render(); });
+    c.on('close', () => { api.up = clients.some(x => x.connected); });
+    c.on('message', async (_t, payload) => { try { handle(await unseal(payload.toString())); } catch {} });
+    c.on('error', () => {});
+    return c;
+  });
+  const hb = setInterval(() => {
+    pub({ a: '~hi' });
+    const t = Date.now();
+    for (const [pid, ts] of last) if (t - ts > 17000) { last.delete(pid); h.leave(pid); }
+  }, 5000);
+  return api;
+}
+function multiNet() {
+  const list = [];
+  return { kind: 'multi', list, get up() { return list.some(n => n.up); },
+    send(a, d, to) { for (const n of list) if (!to || to.startsWith(n.pfx)) n.send(a, d, to); },
+    close() { list.forEach(n => n.close()); list.length = 0; this.closed = true; } };
+}
+const seenActs = new Set();
 async function openNet(room) {
   closeNet();
   netErr = '';
@@ -1868,6 +1918,7 @@ async function openNet(room) {
         if (role === 'host') { netDiff(); broadcast(); }
       } else if (type === 'act' && role === 'host' && d?.a) {
         if (d.cid) peers.set(peer, d.cid);
+        if (d.id) { if (seenActs.has(d.id)) return; seenActs.add(d.id); if (seenActs.size > 3000) seenActs.clear(); }
         commit(d.a, d.cid);
       } else if (type === 'state' && d?.s) {
         receiveState(d, peer);
@@ -1875,8 +1926,13 @@ async function openNet(room) {
     },
   };
   try {
-    const relay = await findRelay();
-    net = relay ? relayNet(relay, room, handlers) : await p2pNet(room, handlers);
+    const relay = MQ_OVERRIDE ? null : await findRelay();
+    if (relay) net = relayNet(relay, room, handlers);
+    else {
+      const mine = net = multiNet(); let failed = 0;
+      for (const start of [mqttNet, p2pNet]) start(room, handlers).then(n => { if (mine.closed) n.close(); else { mine.list.push(n); if (role === 'client') n.send('hi', { cid: CID }); render(); } })
+        .catch(() => { if (++failed === 2 && net === mine) { netErr = 'Could not reach the connection services. Check that this phone is online, then try again.'; render(); } });
+    }
     if (role === 'client') setTimeout(() => net?.send('hi', { cid: CID }), 300);
   } catch (e) {
     netErr = 'Could not load the connection kit. Check that this phone is online, then try again.';
@@ -2053,6 +2109,7 @@ function vHome() {
 function netLine() {
   if (netErr) return `<div class="netline"><span class="dot"></span>${esc(netErr)}</div>`;
   if (!net) return `<div class="netline"><span class="dot wait"></span>Opening the table</div>`;
+  if (net.kind === 'multi' && !net.up) return `<div class="netline"><span class="dot wait"></span>Connecting</div>`;
   if (net.kind === 'relay' && !net.up) return `<div class="netline"><span class="dot wait"></span>Reconnecting to the relay</div>`;
   const n = new Set(peers.values()).size;
   return `<div class="netline"><span class="dot ${n ? 'ok' : 'wait'}"></span>${n ? `${n} other phone${n === 1 ? '' : 's'} linked` : 'Waiting for phones'}</div>`;
@@ -2159,8 +2216,8 @@ function vJoin() {
   if (role === 'client') {
     const waited = Date.now() - (lastStateAt || joinStarted);
     return `<header class="bar"><button class="icon" data-act="home" aria-label="Back">${ico('back')}</button><div class="bar-title">Table ${esc(joinCode)}</div><span class="bar-spacer"></span></header>
-    <div class="panel knock"><div class="mascot">${mascot()}</div><p>${netErr ? esc(netErr) : 'Knocking on the table'}</p>
-    ${waited > 12000 && !netErr ? `<p class="hint">Still looking. Make sure the host's screen is on and the code is right. Some cell networks block direct phone-to-phone links, so joining the same Wi-Fi usually fixes it.</p>` : ''}</div>
+    <div class="panel knock"><div class="mascot">${mascot()}</div><p>${netErr ? esc(netErr) : net?.up ? 'Connected. Looking for the table' : 'Connecting'}</p>
+    ${waited > 12000 && !netErr ? `<p class="hint">${net?.up ? `Connected, but nobody is hosting table ${esc(joinCode)} right now. Check the code, and make sure the host's phone has the game open with its screen on.` : 'Still connecting. Check that this phone is online.'}</p>` : ''}</div>
     ${netErr ? `<button class="btn" data-act="retry">Try again</button>` : ''}`;
   }
   return `<header class="bar"><button class="icon" data-act="home" aria-label="Back">${ico('back')}</button><div class="bar-title">Join a table</div><span class="bar-spacer"></span></header>
