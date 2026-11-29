@@ -2173,24 +2173,21 @@ const sfx = {
   horn: () => {
     if (muted) return;
     const a = ac(); if (!a) return;
-    const t0 = a.currentTime + .02, out = a.createGain(), ws = a.createWaveShaper(), lp = a.createBiquadFilter(), curve = new Float32Array(1024);
-    for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(x * 3.2); }
-    ws.curve = curve; lp.type = 'lowpass'; lp.frequency.value = 2600;
-    const blasts = [[0, .42], [.55, 1.45]];
+    const t0 = a.currentTime + .02, len = 1.9, out = a.createGain(), ws = a.createWaveShaper(), hp = a.createBiquadFilter(), lp = a.createBiquadFilter(), curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.max(-1, Math.min(1, x * 4)); }
+    ws.curve = curve; hp.type = 'highpass'; hp.frequency.value = 90; lp.type = 'lowpass'; lp.frequency.value = 3200;
     out.gain.setValueAtTime(.0001, t0);
-    for (const [st, len] of blasts) {
-      out.gain.setValueAtTime(.0001, t0 + st);
-      out.gain.exponentialRampToValueAtTime(.55, t0 + st + .035);
-      out.gain.setValueAtTime(.55, t0 + st + len - .08);
-      out.gain.exponentialRampToValueAtTime(.0001, t0 + st + len);
-    }
-    for (const f of [233.08, 293.66, 349.23, 466.16]) for (const d of [-8, 7]) {
+    out.gain.linearRampToValueAtTime(.5, t0 + .015);
+    out.gain.setValueAtTime(.5, t0 + len - .05);
+    out.gain.linearRampToValueAtTime(.0001, t0 + len);
+    const am = a.createGain(), lfo = a.createOscillator(), depth = a.createGain();
+    am.gain.value = .75; lfo.frequency.value = 60; depth.gain.value = .25; lfo.connect(depth).connect(am.gain);
+    for (const [f, type, g0] of [[120, 'square', .22], [240, 'sawtooth', .14], [361, 'square', .07], [119, 'sawtooth', .16]]) {
       const o = a.createOscillator(), g = a.createGain();
-      o.type = 'sawtooth'; o.detune.value = d;
-      for (const [st] of blasts) { o.frequency.setValueAtTime(f * .94, t0 + st); o.frequency.linearRampToValueAtTime(f, t0 + st + .09); }
-      g.gain.value = .11; o.connect(g).connect(ws); o.start(t0); o.stop(t0 + 2.05);
+      o.type = type; o.frequency.value = f; g.gain.value = g0; o.connect(g).connect(am); o.start(t0); o.stop(t0 + len + .05);
     }
-    ws.connect(lp).connect(out).connect(a.destination);
+    lfo.start(t0); lfo.stop(t0 + len + .05);
+    am.connect(ws).connect(hp).connect(lp).connect(out).connect(a.destination);
   },
   boing: () => { for (let i = 0; i < 3; i++) tone(1100, .16, 'square', .22, 0, i * .22); tone(520, .5, 'triangle', .3, 70, .66); },
   chime: () => { tone(660, .18, 'sine', .2); tone(990, .32, 'sine', .2, 0, .12); },
@@ -2704,7 +2701,7 @@ function expireAlert() {
   if (alerts.buzz) vibe([200, 80, 200, 80, 300]);
 }
 const alertSummary = () => {
-  if (alerts.style === 'horn') return 'Air horn when time runs out';
+  if (alerts.style === 'horn') return 'Buzzer when time runs out';
   const on = [alerts.beep && 'beeps', alerts.flash && 'flashes', alerts.buzz && 'buzzes'].filter(Boolean);
   if (!alerts.from || !on.length) return 'Countdown alerts off';
   const list = on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on[on.length - 1] : on[0];
@@ -2851,7 +2848,7 @@ function sAlerts() {
   const multiOn = S && S.mode !== 'solo';
   return `<p class="hint" style="margin-top:0">These settings are just for this phone.</p>
   <div><h3 style="margin:0 0 8px">Sound at the end</h3>
-    <div class="seg"><button class="${alerts.style !== 'horn' ? 'on' : ''}" data-act="alertStyle" data-v="count">Countdown<small>Ticks, then an alarm</small></button><button class="${alerts.style === 'horn' ? 'on' : ''}" data-act="alertStyle" data-v="horn">Air horn<small>Quiet until time is up</small></button></div></div>
+    <div class="seg"><button class="${alerts.style !== 'horn' ? 'on' : ''}" data-act="alertStyle" data-v="count">Countdown<small>Ticks, then an alarm</small></button><button class="${alerts.style === 'horn' ? 'on' : ''}" data-act="alertStyle" data-v="horn">Buzzer<small>Quiet until time is up</small></button></div></div>
   ${alerts.style === 'horn' ? '' : `<div><h3 style="margin:0 0 8px">Start the countdown</h3>
     <div class="chips">${[[0, 'Off'], [3, '3s'], [5, '5s'], [10, '10s'], [15, '15s'], [30, '30s']].map(([v, l]) => `<button class="chip ${alerts.from === v ? 'on' : ''}" data-act="alertFrom" data-v="${v}">${l}</button>`).join('')}${![0, 3, 5, 10, 15, 30].includes(alerts.from) ? `<span class="chip on">${alerts.from}s</span>` : ''}</div>
     <form class="add" data-form="alertFrom"><input class="field" id="al-from" data-draft type="number" inputmode="numeric" min="0" max="600" placeholder="Custom: seconds before the end" aria-label="Custom countdown start in seconds"><button class="btn leaf" aria-label="Set">${ico('check')}</button></form>
