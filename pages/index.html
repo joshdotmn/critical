@@ -940,6 +940,51 @@ html { touch-action: manipulation; }
   :root[data-theme="night"] .game.mine .turn .now-name { color: var(--sun); text-shadow: 0 3px 10px rgba(0,0,0,.5); }
 }
 @media (max-width: 699px) and (orientation: portrait) { .turn .nextline .ava { display: block; } }
+
+/* ============ points ============ */
+.score-strip { display: flex; align-items: center; gap: 8px; background: var(--paper); border-radius: 22px; padding: 6px; box-shadow: 0 4px 0 var(--lip); min-width: 0; }
+.sc-who { appearance: none; border: 0; background: var(--field); border-radius: 16px; display: flex; align-items: center; gap: 6px; padding: 4px 12px 4px 6px; min-height: 48px; flex: none; color: var(--ink); cursor: pointer; }
+.sc-who .ava { width: 34px; height: 34px; }
+.sc-who b { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; min-width: 1.2ch; text-align: right; }
+.sc-chips { display: flex; gap: 6px; overflow-x: auto; flex: 1; min-width: 0; scrollbar-width: none; padding: 2px 2px 5px; -webkit-overflow-scrolling: touch; }
+.sc-chips::-webkit-scrollbar { display: none; }
+.sc-chips.wrap { flex-wrap: wrap; overflow: visible; }
+.chip.pt { flex: none; min-width: 50px; justify-content: center; font-size: 17px; font-weight: 800; background: var(--leaf); color: #fff; box-shadow: 0 3px 0 var(--leaf-d); padding: 8px 12px; }
+.chip.pt.neg { background: var(--tomato); box-shadow: 0 3px 0 var(--tomato-d); }
+.chip.pt.pad { background: var(--chip); color: var(--ink); box-shadow: 0 3px 0 var(--chip-d); margin-bottom: 3px; }
+.chip.pt:active { transform: translateY(3px); box-shadow: none; }
+.scb { position: absolute; left: -6%; top: -4%; min-width: 22px; height: 22px; border-radius: 999px; background: var(--leaf); color: #fff; font-weight: 800; font-size: 12px; line-height: 22px; text-align: center; padding: 0 5px; border: 2px solid #fff; z-index: 2; }
+.scb:empty { display: none; }
+.spts { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; background: var(--leaf); color: #fff; border-radius: 12px; padding: 0 9px; line-height: 1.5; white-space: nowrap; }
+.spts small { font-size: 11px; font-weight: 700; margin-left: 3px; opacity: .85; }
+.pts-box { background: var(--field); border-radius: 20px; padding: 12px; }
+.pts-big { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.pts-big b { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; }
+.pts-big span { font-weight: 700; color: var(--ink2); }
+.pad-who { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; }
+.pw { appearance: none; border: 0; background: var(--row); border-radius: 16px; padding: 6px 6px 4px; min-width: 64px; flex: none; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--row-lip); }
+.pw .ava { width: 40px; height: 40px; margin: 0 auto; display: block; }
+.pw small { display: block; font-weight: 800; font-size: 12px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pw.on { box-shadow: 0 0 0 4px var(--sun), 0 3px 0 var(--row-lip); }
+.pad-out { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; background: var(--field); border-radius: 18px; padding: 8px 16px; }
+.pad-out span { font-weight: 700; color: var(--ink2); }
+.pad-out b { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 46px; line-height: 1.1; color: var(--leaf); }
+.pad-out b.neg { color: var(--tomato); }
+.pad-keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pad-keys .btn { min-height: 58px; font-size: 26px; font-family: 'Baloo 2', sans-serif; }
+.brow .rank { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 20px; width: 26px; text-align: center; color: var(--ink2); flex: none; }
+.brow.win { box-shadow: 0 0 0 4px var(--sun), 0 3px 0 var(--row-lip); }
+.k-score { background: var(--leaf) !important; }
+@media (max-height: 700px) and (orientation: portrait) { .score-strip { padding: 4px; border-radius: 18px; } .sc-who { min-height: 44px; } }
+.turn .nextline .ava { margin: 0; }
+@media (max-height: 600px) and (orientation: portrait) {
+  .game .btn.huge { min-height: 54px; font-size: 21px; }
+  .game .btn.huge small { display: none; }
+  .game .dock { gap: 8px; }
+  .nextline { min-height: 26px; font-size: 15px; }
+  .nextline .ava { display: none !important; }
+  .turn .now-name { font-size: 24px; }
+}
 </style>
 </head>
 <body>
@@ -1394,7 +1439,7 @@ const multi = () => role === 'host' || role === 'client';
 const isHost = () => role === 'solo' || role === 'host';
 
 function newGame(mode) {
-  return { v: 1, id: rnd(8), mode, room: null, title: '', players: [], limit: 60, bank: 0, bonus: 0, roundLimit: 0, rounds: 0, rotate: false, banks: {}, rclock: null, roundStarter: null, roundsDone: [], onExpire: 'pass', status: 'setup', round: 1, turnN: 0, turn: null, turns: [], log: [], claims: {}, hostId: CID, seq: 0, nudge: null, undo: null, online: [], created: Date.now() };
+  return { v: 1, id: rnd(8), mode, room: null, title: '', players: [], limit: 60, bank: 0, bonus: 0, roundLimit: 0, rounds: 0, rotate: false, banks: {}, rclock: null, roundStarter: null, roundsDone: [], scoring: false, presets: null, scores: {}, points: [], onExpire: 'pass', status: 'setup', round: 1, turnN: 0, turn: null, turns: [], log: [], claims: {}, hostId: CID, seq: 0, nudge: null, undo: null, online: [], created: Date.now() };
 }
 function mkPlayer(s, name) {
   const used = new Set(s.players.map(p => p.color));
@@ -1425,6 +1470,8 @@ function allowed(s, a, cid) {
   switch (a.type) {
     case 'add': return a.claim === cid;
     case 'look': return s.claims[a.pid] === cid;
+    case 'score': return s.claims[a.pid] === cid;
+    case 'unscore': return (s.points || []).some(e => e.id === a.id && e.by === cid);
     case 'ready': return s.claims[a.pid] === cid;
     case 'away': return s.claims[a.pid] === cid;
     case 'claim': return true;
@@ -1502,7 +1549,7 @@ function apply(s, a, cid) {
       if (wasActive) closeTurn(s, t, 'skipped', { by: by || null });
       if (s.roundStarter === a.pid && s.players.length > 1) s.roundStarter = s.players[(i + 1) % s.players.length].id;
       s.players.splice(i, 1);
-      delete s.claims[a.pid]; if (s.banks) delete s.banks[a.pid];
+      delete s.claims[a.pid]; if (s.banks) delete s.banks[a.pid]; if (s.scores) delete s.scores[a.pid];
       L('leave', `${p.name} left the table`, { pid: p.id });
       if (wasActive) {
         if (!s.players.length || !info || info.pid === a.pid) s.turn = null;
@@ -1532,6 +1579,24 @@ function apply(s, a, cid) {
         L('away', self || !by ? `${p.name} is back in` : `${p.name} was brought back by ${by}`, { pid: p.id });
         if (running() && !s.turn) { s.roundStarter = s.roundStarter || p.id; startTurn(s, p.id, t, L); }
       }
+      return true;
+    }
+    case 'score': {
+      const p = P(s, a.pid), v = clamp(Math.round(+a.v || 0), -99999, 99999);
+      if (!p || !v || !s.scoring || s.status === 'setup') return false;
+      const label = String(a.label || '').trim().slice(0, 20);
+      s.scores ||= {}; s.points ||= [];
+      s.scores[p.id] = (s.scores[p.id] || 0) + v;
+      s.points.push({ id: String(a.id || rnd(8)), t, pid: p.id, v, label, round: s.round, by: cid });
+      const helper = by && s.claims[p.id] !== cid && s.mode !== 'solo' ? `, by ${by}` : '';
+      L('score', `${p.name} ${v > 0 ? '+' : ''}${v}${label ? ` for ${label}` : ''}, now ${s.scores[p.id]}${helper}`, { pid: p.id });
+      return true;
+    }
+    case 'unscore': {
+      const i = (s.points || []).findIndex(e => e.id === a.id); if (i < 0) return false;
+      const e = s.points[i]; s.points.splice(i, 1);
+      s.scores[e.pid] = (s.scores[e.pid] || 0) - e.v;
+      L('undo', `Took back ${e.v > 0 ? '+' : ''}${e.v} from ${nameOf(s, e.pid)}, now ${s.scores[e.pid]}`, { pid: e.pid });
       return true;
     }
     case 'ready': {
@@ -1593,6 +1658,8 @@ function apply(s, a, cid) {
         const v = clamp(a.rounds | 0, 0, 99);
         if (v !== s.rounds) { s.rounds = v; changed = true; L('settings', v ? `Playing ${v} round${v === 1 ? '' : 's'}` : 'No round limit'); }
       }
+      if (a.scoring !== undefined && !!a.scoring !== !!s.scoring) { s.scoring = !!a.scoring; changed = true; L('settings', s.scoring ? 'Keeping score' : 'Score keeping turned off'); }
+      if (a.presets !== undefined) { const ps = parsePresets(a.presets); if (JSON.stringify(ps) !== JSON.stringify(s.presets)) { s.presets = ps; changed = true; L('settings', `Point buttons: ${presetsOf(s).map(presetLabel).join(', ')}`); } }
       if (a.rotate !== undefined && !!a.rotate !== !!s.rotate) { s.rotate = !!a.rotate; changed = true; L('settings', s.rotate ? 'First player now rotates each round' : 'Same first player every round'); }
       if (a.onExpire !== undefined && a.onExpire !== s.onExpire) { s.onExpire = a.onExpire === 'overtime' ? 'overtime' : 'pass'; changed = true; L('settings', s.onExpire === 'pass' ? 'Running out now passes the turn' : 'Running out now goes to overtime'); }
       return changed;
@@ -1705,13 +1772,29 @@ function apply(s, a, cid) {
     }
     case 'again': {
       s.status = 'setup'; s.turn = null; s.turns = []; s.round = 1; s.turnN = 0; s.nudge = null; s.undo = null;
-      s.roundsDone = []; s.banks = {}; s.rclock = null; s.roundStarter = null; s.ready = {};
+      s.roundsDone = []; s.banks = {}; s.rclock = null; s.roundStarter = null; s.ready = {}; s.scores = {}; s.points = [];
       s.log = [{ t, kind: 'start', text: 'New game, same crew' }];
       return true;
     }
   }
   return false;
 }
+const DEFAULT_PRESETS = [{ v: 1 }, { v: 2 }, { v: 3 }, { v: 5 }, { v: 10 }];
+const presetsOf = s => (s.presets && s.presets.length ? s.presets : DEFAULT_PRESETS);
+const presetLabel = q => `${q.l ? q.l + ' ' : ''}${q.v > 0 ? '+' : ''}${q.v}`;
+const presetText = s => presetsOf(s).map(q => (q.l ? `${q.l}=${q.v}` : String(q.v))).join(', ');
+function parsePresets(txt) {
+  if (Array.isArray(txt)) txt = txt.map(q => (q.l ? `${q.l}=${q.v}` : q.v)).join(',');
+  const out = [];
+  for (const tok of String(txt || '').split(/[,;\n]+/)) {
+    const m = tok.trim().match(/^(?:(.*?)\s*[=:]\s*|(.*?)\s+)?([+-]?\d{1,5})$/);
+    if (!m) continue;
+    const v = parseInt(m[3], 10), l = (m[1] ?? m[2] ?? '').trim().slice(0, 14);
+    if (v && out.length < 8) out.push(l ? { v, l } : { v });
+  }
+  return out.length ? out : null;
+}
+const scoreOf = (s, pid) => (s.scores && s.scores[pid]) || 0;
 function closeTurn(s, t, outcome, x = {}) {
   const u = s.turn; if (!u) return;
   const ms = x.ms ?? elapsed(s, t);
@@ -1778,6 +1861,7 @@ function doUndo(cid) {
   const log = S.log, players = S.players, claims = S.claims, hostId = S.hostId, seq = S.seq;
   const restored = undoSnap.s;
   restored.log = log; restored.players = players; restored.claims = claims; restored.hostId = hostId; restored.seq = seq + 1;
+  restored.scores = S.scores; restored.points = S.points; restored.scoring = S.scoring; restored.presets = S.presets;
   restored.log.push({ t: now(), kind: 'undo', text: `${actor(S, cid) || 'Someone'} undid that: ${S.undo.label}` });
   restored.undo = null;
   S = restored; undoSnap = null;
@@ -2178,6 +2262,14 @@ function roundsPanel() {
     <p class="hint" style="margin-top:0">${n ? `The game wraps up by itself after round ${n}.` : 'Play as many rounds as you like, then end the game from the menu.'}</p>
     <div class="tog"><div>Rotate who goes first<small>${S.players.length > 1 ? `Round 1 starts with ${esc(S.players[0].name)}, round 2 with ${esc(S.players[1].name)}, and so on` : 'The first seat moves one along each round'}</small></div><button class="sw" data-act="rotate" aria-pressed="${!!S.rotate}" aria-label="Rotate who goes first"></button></div></div>`;
 }
+function scorePanel() {
+  return `<div class="panel p-side"><h2>Points</h2>
+    <div class="tog"><div>Keep score<small>One-tap point buttons on the game screen</small></div><button class="sw" data-act="scoring" aria-pressed="${!!S.scoring}" aria-label="Keep score"></button></div>
+    ${S.scoring ? `<h3 style="margin-top:12px">Point buttons</h3>
+    <div class="chips">${presetsOf(S).map(q => `<span class="chip">${esc(presetLabel(q))}</span>`).join('')}</div>
+    <form class="add" data-form="presets"><input class="field" id="f-presets" data-draft value="${esc(presetText(S))}" maxlength="120" autocomplete="off" autocapitalize="off" aria-label="Point buttons"><button class="btn leaf" aria-label="Save point buttons">${ico('check')}</button></form>
+    <p class="hint">Separate with commas. Add a name for a specific thing, like Road=2, City=2, -1. Up to 8.</p>` : ''}</div>`;
+}
 function clockSummary(s) {
   const parts = [];
   parts.push(s.limit ? `${fmt(s.limit * 1000)} per go` : 'No limit per go');
@@ -2209,6 +2301,7 @@ function vSetup() {
   <div class="panel p-side"><h2 style="margin-bottom:10px">What are we playing?</h2><input class="field" id="f-title" data-title value="${esc(S.title)}" placeholder="Optional" maxlength="40" autocomplete="off"></div>
   ${limitPanel()}
   ${roundsPanel()}
+  ${scorePanel()}
   <div class="dock"><button class="btn huge tomato" data-act="start" ${need ? 'disabled' : ''}>Start the game<small>${need ? 'Add at least one player' : `${esc(S.players[0].name)} goes first`}</small></button></div>`;
 }
 
@@ -2311,7 +2404,7 @@ function updateGame() {
       el = document.createElement('div');
       el.className = 'seat'; el.dataset.act = 'openPlayer'; el.dataset.pid = p.id;
       el.style.setProperty('--a', i * step + 'deg');
-      el.innerHTML = `<div class="seat-in">${blob(p, '', 'w')}<span class="live"></span><span class="nx">Next</span><div class="seat-name"></div></div>`;
+      el.innerHTML = `<div class="seat-in">${blob(p, '', 'w')}<span class="live"></span><span class="scb"></span><span class="nx">Next</span><div class="seat-name"></div></div>`;
       wheel.appendChild(el); seats.set(p.id, el); el._sig = JSON.stringify(lookOf(p)) + SPR.gen;
     }
     const sig = JSON.stringify(lookOf(p)) + SPR.gen;
@@ -2323,6 +2416,8 @@ function updateGame() {
     el.classList.toggle('on', s.turn?.pid === p.id);
     el.classList.toggle('away', !!p.away);
     el.classList.toggle('nextup', p.id === nextPid);
+    const scb = el.querySelector('.scb'), scv = s.scoring ? String(scoreOf(s, p.id)) : '';
+    if (scb && scb.textContent !== scv) scb.textContent = scv;
     const c = s.claims[p.id];
     el.classList.toggle('online', s.mode !== 'solo' && !!c && ((s.online || []).includes(c) || c === CID));
     el.setAttribute('aria-label', `${p.name}, open history`);
@@ -2375,7 +2470,7 @@ function sideHTML() {
     const last = st.ts[st.ts.length - 1];
     const status = p.away ? 'Sitting out' : on ? `Up now, <b data-live="side">${fmt(elapsed(s))}</b>` : played.has(p.id) ? `Done this round${last ? `, ${fmt(last.ms)}` : ''}` : 'Waiting';
     const extra = s.bank ? `<small ${on ? `data-sbank="${bankOf(s, p.id)}"` : ''}>bank ${fmt(Math.max(0, bankOf(s, p.id) - (on ? elapsed(s) : 0)), true)}</small>` : `<small>${st.n} go${st.n === 1 ? '' : 'es'}</small>`;
-    return `<div class="srow ${on ? 'on' : ''} ${p.away ? 'away' : ''}" data-act="openPlayer" data-pid="${p.id}"><span class="ava">${blob(p, '', 'sd')}</span><div class="sn"><b>${esc(p.name)}</b><small>${status}${st.expired ? `, ${st.expired} expired` : ''}${st.skipped ? `, ${st.skipped} skipped` : ''}</small></div><div class="st" ${on ? `data-tot="${st.total}"` : ''}>${fmt(st.total + (on ? elapsed(s) : 0))}${extra}</div></div>`;
+    return `<div class="srow ${on ? 'on' : ''} ${p.away ? 'away' : ''}" data-act="openPlayer" data-pid="${p.id}"><span class="ava">${blob(p, '', 'sd')}</span><div class="sn"><b>${esc(p.name)}</b><small>${status}${st.expired ? `, ${st.expired} expired` : ''}${st.skipped ? `, ${st.skipped} skipped` : ''}</small></div>${s.scoring ? `<div class="spts">${scoreOf(s, p.id)}<small>pts</small></div>` : ''}<div class="st" ${on ? `data-tot="${st.total}"` : ''}>${fmt(st.total + (on ? elapsed(s) : 0))}${extra}</div></div>`;
   }).join('');
 }
 function offlineBanner() {
@@ -2389,7 +2484,20 @@ function unclaimedBanner() {
   if (role !== 'client' || myPlayers(S).length) return '';
   return `<div class="banner"><span>You're watching. Tap "That's me" to play from this phone.</span><button class="btn slim" data-act="openClaim">That's me</button></div>`;
 }
-function dockHTML() {
+function scoreTarget() {
+  const s = S, cur = P(s, s.turn?.pid);
+  if (!s.scoring || (s.status !== 'running' && s.status !== 'paused')) return null;
+  if (s.mode === 'solo' || isHost()) return cur || s.players[0] || null;
+  const mine = myPlayers(s);
+  return mine.find(p => p.id === cur?.id) || mine[0] || null;
+}
+const ptsChips = pid => presetsOf(S).map(q => `<button class="chip pt ${q.v < 0 ? 'neg' : ''}" data-act="pts" data-pid="${pid}" data-v="${q.v}" data-l="${esc(q.l || '')}">${esc(presetLabel(q))}</button>`).join('');
+function scoreStrip() {
+  const p = scoreTarget(); if (!p) return '';
+  return `<div class="score-strip"><button class="sc-who" data-act="pad" data-pid="${p.id}" aria-label="${esc(p.name)} has ${scoreOf(S, p.id)} points. Type points"><span class="ava">${blob(p, '', 'sc')}</span><b>${scoreOf(S, p.id)}</b></button><div class="sc-chips">${ptsChips(p.id)}</div><button class="chip pt pad" data-act="pad" data-pid="${p.id}" aria-label="Type any number of points">123</button></div>`;
+}
+function dockHTML() { return scoreStrip() + dockMain(); }
+function dockMain() {
   const s = S, cur = P(s, s.turn?.pid);
   const mineAway = s.mode !== 'solo' ? myPlayers(s).filter(p => p.away) : [];
   const back = mineAway.length ? `<button class="btn huge leaf" data-act="awaySet" data-pid="${mineAway[0].id}" data-v="0">Rejoin the game<small>${esc(mineAway[0].name)} is sitting out</small></button>` : '';
@@ -2560,6 +2668,7 @@ function roundBreakdown() {
 }
 function vOver() {
   const rows = S.players.map(p => ({ p, st: stats(S, p.id) })).sort((a, b) => b.st.total - a.st.total);
+  const ranked = S.scoring ? [...S.players].sort((a, b) => scoreOf(S, b.id) - scoreOf(S, a.id)) : [];
   const played = rows.filter(r => r.st.n);
   const awards = [];
   if (played.length > 1) {
@@ -2576,6 +2685,7 @@ function vOver() {
   <h1 class="wrap-title">That's a wrap</h1>
   <p class="hint" style="text-align:center;margin-top:-4px;color:var(--ink);font-weight:700">${S.round} round${S.round === 1 ? '' : 's'}, ${S.turns.length} go${S.turns.length === 1 ? '' : 'es'}${dur ? `, ${dur} on the clock` : ''}</p>
   ${awards.length ? `<div class="awards">${awards.map(([a, b]) => `<div class="award"><b>${a}</b><span>${esc(b)}</span></div>`).join('')}</div>` : ''}
+  ${S.scoring && ranked.length ? `<div class="panel"><h2 style="margin-bottom:10px">Final score</h2><div class="board">${ranked.map((p, i) => `<div class="brow ${i === 0 && scoreOf(S, p.id) > scoreOf(S, ranked[1]?.id ?? '') ? 'win' : ''}" data-act="openPlayer" data-pid="${p.id}"><span class="rank">${i + 1}</span><span class="ava">${blob(p, '', 'f')}</span><div class="info"><b>${esc(p.name)}</b><span>${(S.points || []).filter(e => e.pid === p.id).length} entries</span></div><div class="tot">${scoreOf(S, p.id)}</div></div>`).join('')}</div></div>` : ''}
   <div class="panel"><h2 style="margin-bottom:10px">Time at the table</h2><div class="board">${rows.map(({ p, st }) => `<div class="brow" data-act="openPlayer" data-pid="${p.id}"><span class="ava">${blob(p, '', 'o')}</span><div class="info"><b>${esc(p.name)}</b><span>${st.n} go${st.n === 1 ? '' : 'es'}, ${fmt(st.avg)} average${st.expired ? `, ${st.expired} expired` : ''}${st.skipped ? `, ${st.skipped} skipped` : ''}</span></div><div class="tot">${fmt(st.total)}</div></div>`).join('')}</div></div>
   ${roundBreakdown()}
   <div class="dock">${isHost() ? `<button class="btn huge leaf" data-act="again">Run it back<small>Same people, fresh clocks</small></button>` : ''}<button class="btn paper" data-act="home">Back to the start</button></div>`;
@@ -2629,6 +2739,8 @@ function sPlayer(pid) {
     <div style="flex:1;min-width:0">${canRename ? `<input class="nm-in" id="sp-${pid}" value="${esc(p.name)}" data-rename="${pid}" maxlength="20" aria-label="Name">` : `<div class="nm-in">${esc(p.name)}</div>`}
     <div class="hint" style="margin:0 4px">${going ? `Up now, <b data-live="el">${fmt(elapsed(S))}</b> so far` : st.n ? `Last go ${fmt(st.ts[st.ts.length - 1].ms)}` : 'Waiting for a first go'}${!solo && c ? (c === S.hostId ? ', game master' : '') : ''}</div></div></div>
   ${S.bank && S.status !== 'setup' ? `<div class="crow" style="border:0;padding-top:0"><div>Time bank<small>${S.bonus ? `Gets ${fmt(S.bonus * 1000)} back after each finished go` : 'No bonus per go'}</small></div><span class="chip on">${fmt(Math.max(0, bankOf(S, pid) - (going ? elapsed(S) : 0)), true)}</span></div>` : ''}
+  ${S.scoring && S.status !== 'setup' ? `<div class="pts-box"><div class="pts-big"><b>${scoreOf(S, pid)}</b><span>points</span></div>${(gm || c === CID) && S.status !== 'over' ? `<div class="sc-chips wrap">${ptsChips(pid)}<button class="chip pt pad" data-act="pad" data-pid="${pid}" aria-label="Type any number of points">123</button></div>` : ''}
+    ${(S.points || []).some(e => e.pid === pid) ? `<ol class="hist">${(S.points || []).filter(e => e.pid === pid).slice(-6).reverse().map(e => `<li><span class="dur">${e.v > 0 ? '+' : ''}${e.v}</span>${e.label ? `<span class="badge b-skipped">${esc(e.label)}</span>` : ''}<span class="when">Round ${e.round}, ${clockShort(e.t)}</span></li>`).join('')}</ol>` : ''}</div>` : ''}
   <div class="stats"><div class="stat"><b>${st.n}</b><span>goes</span></div><div class="stat"><b>${fmt(st.total)}</b><span>total</span></div><div class="stat"><b>${fmt(st.avg)}</b><span>average</span></div><div class="stat"><b>${fmt(st.max)}</b><span>longest</span></div></div>
   ${st.n ? `<div class="tally">${['done', 'late', 'skipped', 'expired'].filter(o => st[o]).map(o => `<span class="badge ${OUT[o][1]}">${st[o]} ${OUT[o][0].toLowerCase()}</span>`).join('')}</div>` : ''}
   ${p.away ? `<div class="banner warn"><span>${esc(p.name)} is sitting out. Turns skip them until they rejoin.</span></div>` : ''}
@@ -2653,7 +2765,7 @@ function sMenu() {
     ${!solo && role === 'host' ? roomPanel() : ''}
     ${solo && gm && !SOLO_ONLY ? `<button class="btn sky" data-act="goMulti">${ico('phone')}Put everyone on their own phone</button>` : ''}
     ${gm && !solo ? `<div><h3 style="margin:4px 0 8px">Game master</h3><p class="hint" style="margin:-4px 0 8px">The game master's phone keeps the clock and the log. Hand it to a phone that will stay awake.</p>${gmList}</div>` : ''}
-    ${gm ? `<div>${limitPanel()}</div><div>${roundsPanel()}</div>` : ''}
+    ${gm ? `<div>${limitPanel()}</div><div>${roundsPanel()}</div><div>${scorePanel()}</div>` : ''}
     ${gm && running ? `<button class="btn tomato" data-act="end">${ico('flag')}${Date.now() - confirmEnd < 3000 ? 'Tap again to end the game' : 'End the game'}</button>` : ''}
     ${multi() && running ? myPlayers(S).map(p => `<button class="btn paper" data-act="awaySet" data-pid="${p.id}" data-v="${p.away ? 0 : 1}" data-close="1">${ico(p.away ? 'play' : 'pause')}${p.away ? `Rejoin as ${esc(p.name)}` : `Drop out${myPlayers(S).length > 1 ? ` (${esc(p.name)})` : ''}`}</button>`).join('') : ''}
     <div><h3 style="margin:4px 0 8px">Look</h3>${themeSeg()}</div>
@@ -2742,6 +2854,25 @@ function applyBuddy(b) {
   else if (m === 'add') dispatch({ type: 'add', name: b.name, look: b.look });
   else if (m === 'addSelf') { dispatch({ type: 'add', name: b.name, look: b.look, claim: CID }); if (!store.get('turnip:me')) store.set('turnip:me', b.id); }
   closeSheet();
+}
+let pad = { pid: null, val: '', neg: false };
+function sPad() {
+  const p = P(S, pad.pid); if (!p) return null;
+  const can = q => S.mode === 'solo' || isHost() || S.claims[q.id] === CID;
+  const who = S.players.filter(can);
+  const n = pad.val || '0';
+  return `${who.length > 1 ? `<div class="pad-who">${who.map(q => `<button class="pw ${q.id === p.id ? 'on' : ''}" data-act="padWho" data-pid="${q.id}" aria-label="${esc(q.name)}"><span class="ava">${blob(q, '', 'pw')}</span><small>${esc(q.name)}</small></button>`).join('')}</div>` : ''}
+  <div class="pad-out"><span>${esc(p.name)} has ${scoreOf(S, p.id)}</span><b class="${pad.neg ? 'neg' : ''}">${pad.neg ? '−' : '+'}${n}</b></div>
+  <div class="pad-keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '±', '0', '⌫'].map(k => `<button class="btn paper" data-act="padKey" data-k="${k}">${k}</button>`).join('')}</div>
+  <button class="btn huge leaf" data-act="padAdd" ${+n ? '' : 'disabled'}>${pad.neg ? 'Take away' : 'Add'} ${n}<small>${esc(p.name)} goes to ${scoreOf(S, p.id) + (pad.neg ? -1 : 1) * +n}</small></button>`;
+}
+let lastScoreId = '';
+function addPoints(pid, v, label) {
+  if (!v) return;
+  lastScoreId = rnd(8);
+  dispatch({ type: 'score', pid, v, label, id: lastScoreId });
+  vibe(12); sfx.pop();
+  toast(`${esc(nameOf(S, pid))} ${v > 0 ? '+' : ''}${v}${label ? ` ${esc(label)}` : ''}`, { label: 'Undo', act: 'scoreUndo', ms: 4000 });
 }
 const TIME_META = {
   limit: ['Time per go', [15, 30, 45, 60, 90, 120, 180, 300, 600]],
@@ -2894,6 +3025,17 @@ const H = {
   openAlerts: () => openSheet('Countdown alerts', sAlerts),
   openPicker: el => openPicker(el.dataset.mode),
   noop: () => {},
+  scoring: () => dispatch({ type: 'settings', scoring: !S.scoring }),
+  pts: el => addPoints(el.dataset.pid, +el.dataset.v, el.dataset.l || ''),
+  scoreUndo: () => { if (lastScoreId) dispatch({ type: 'unscore', id: lastScoreId }); lastScoreId = ''; $('#toast-root').innerHTML = ''; },
+  pad: el => { pad = { pid: el.dataset.pid, val: '', neg: false }; openSheet('Add points', sPad); },
+  padWho: el => { pad.pid = el.dataset.pid; renderSheet(); },
+  padKey: el => {
+    const k = el.dataset.k;
+    if (k === '±') pad.neg = !pad.neg; else if (k === '⌫') pad.val = pad.val.slice(0, -1); else if (pad.val.length < 5) pad.val = (pad.val === '0' ? '' : pad.val) + k;
+    renderSheet();
+  },
+  padAdd: () => { const v = (pad.neg ? -1 : 1) * (parseInt(pad.val, 10) || 0); const pid = pad.pid; closeSheet(); addPoints(pid, v, ''); },
   markTog: el => { const v = el.dataset.v === 'half' ? 'half' : +el.dataset.v; alerts.marks ||= []; const i = alerts.marks.indexOf(v); if (i >= 0) alerts.marks.splice(i, 1); else alerts.marks.push(v); saveAlerts(); renderSheet(); },
   toastX: () => { clearTimeout(toastTimer); $('#toast-root').innerHTML = ''; },
   readyAll: el => { ac(); sfx.chime(); myPlayers(S).forEach(p => dispatch({ type: 'ready', pid: p.id, v: el.dataset.v === '1' })); },
@@ -2998,6 +3140,7 @@ document.addEventListener('submit', e => {
   const inp = f.querySelector('input'), v = inp?.value.trim() || '';
   const kind = f.dataset.form;
   if (kind === 'join') return joinTable(v);
+  if (kind === 'presets') { dispatch({ type: 'settings', presets: v }); inp.blur(); toast('Point buttons saved'); return; }
   if (kind === 'alertFrom') { if (v === '') return; alerts.from = clamp(parseInt(v, 10) || 0, 0, 600); saveAlerts(); inp.value = ''; renderSheet(); render(); return; }
   if (kind === 'mark') { const n = clamp(parseInt(v, 10) || 0, 0, 3600); inp.value = ''; if (n && !(alerts.marks ||= []).includes(n)) { alerts.marks.push(n); alerts.marks.sort((a, b) => (b === 'half') - (a === 'half') || b - a); saveAlerts(); } renderSheet(); return; }
   if (kind === 'time') {
@@ -3049,7 +3192,13 @@ const endSheetDrag = e => {
 };
 document.addEventListener('pointerup', endSheetDrag);
 document.addEventListener('pointercancel', endSheetDrag);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sheet) return closeSheet();
+  if (sheet?.fn === sPad && !e.target.matches?.('input')) {
+    const k = /^\d$/.test(e.key) ? e.key : e.key === 'Backspace' ? '⌫' : e.key === '-' ? '±' : e.key === 'Enter' ? 'go' : '';
+    if (k === 'go') H.padAdd(); else if (k) H.padKey({ dataset: { k } });
+  }
+});
 
 /* drag to reorder */
 let dragJustEnded = false;
